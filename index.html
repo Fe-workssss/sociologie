@@ -41,6 +41,27 @@ nav a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-vis
 .backbtn:hover{border-color:var(--ink)}
 #toTop{position:fixed;right:18px;bottom:18px;z-index:50;border-radius:999px;min-height:46px;padding:10px 16px;background:var(--brand);color:#fff;border:none;box-shadow:0 4px 14px #0003;opacity:0;pointer-events:none;transition:opacity .2s}
 #toTop.on{opacity:1;pointer-events:auto}
+.navbar{position:sticky;top:0;z-index:40;background:var(--brand);border-bottom:4px solid var(--accent);padding:8px max(5vw,16px) 10px;box-shadow:0 4px 12px #0002}
+header.band{border-bottom:none!important;padding-bottom:10px!important}
+#grp{display:flex;gap:6px;flex-wrap:wrap}
+#grp button{min-height:40px;padding:7px 18px;border-radius:999px;border:none;background:#ffffff1f;color:#fff;font:700 16px Archivo,sans-serif}
+#grp button:hover{background:#ffffff33}
+#grp button.on{background:var(--accent);color:#fff}
+#nav{margin-top:8px;padding-bottom:0;gap:4px}
+#nav a{background:none;padding:6px 12px;font-size:14.5px;opacity:.85;border-radius:999px}
+#nav a:hover{background:#ffffff1f;opacity:1}
+#nav a[aria-current]{background:#fff;color:var(--brand);opacity:1}
+#nav a[hidden]{display:none}
+#nav:empty,#nav.solo{display:none}
+@media(max-width:600px){header p{display:none}header h1{font-size:24px}#grp button{padding:6px 12px;font-size:15px;min-height:36px}}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0 18px}
+.stcard{background:var(--panel);border-radius:14px;padding:16px 18px}
+.stcard h3{margin:0 0 6px;font-size:17px}
+.stbig{font:800 30px Archivo,sans-serif;color:var(--key)}
+.strow{display:grid;grid-template-columns:minmax(0,1fr) 110px 48px;gap:10px;align-items:center;font-size:15px;padding:5px 0;border-bottom:1px solid var(--line)}
+.sbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--sf)}
+.wkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.wkrow .row button{min-height:36px;padding:4px 12px;font-size:14px}section[data-view="start"] .backbar{display:none}
+.chnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 section[data-view]{display:none}
 section[data-view].on{display:block}section[data-view].on{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 1px 2px #0000000a,0 8px 24px #00000008;max-width:1240px;margin-inline:auto}main.band{padding-top:clamp(18px,3vw,32px)}
 :root{--key:light-dark(#233a8a,#9fb4ff)}
@@ -167,11 +188,9 @@ a.add{text-decoration:none}.fxl{display:block;font-size:.92em;line-height:1.45}.
 <div class="wrap">
 <div class="hdr"><h1>Sociologie: niemand is een eiland</h1><button id="themeBtn" aria-label="Wissel tussen licht, donker en automatisch">Automatisch</button></div>
 <p>Alle hoofdstukken uit de colleges (H1 tot H9, H11 en H12), de feedback van het proefexamen, krantenartikels en oefencasussen. Leer, oefen en test jezelf.</p>
-<nav id="nav">
-<a href="#proefexamen">Proefexamen</a><a href="#kaart">Kwadrant</a><a href="#leren">Leren</a><a href="#kaarten">Flashcards</a><a href="#quiz">Quiz</a><a href="#sorteren">Sorteren</a><a href="#oefencasus">Oefencasussen</a><a href="#casus">Artikels</a><a href="#verwar">Verwar niet</a><a href="#begrippen">Begrippen</a><a href="#examen">Examentips</a><a href="#bronnen">Bronnen</a>
-</nav>
 </div>
 </header>
+<div class="navbar" id="navbar"><div class="wrap"><nav id="grp" aria-label="Onderdelen"><button data-g="start">Start</button><button data-g="leren">Leren</button><button data-g="oefenen">Oefenen</button><button data-g="examen">Examen</button></nav><nav id="nav" aria-label="Pagina's"><a href="#start">Start</a><a href="#kaart">Kwadrant</a><a href="#leren">Leren</a><a href="#begrippen">Begrippen</a><a href="#bronnen">Bronnen</a><a href="#kaarten">Flashcards</a><a href="#quiz">Quiz</a><a href="#sorteren">Sorteren</a><a href="#verwar">Verwar niet</a><a href="#oefencasus">Oefencasussen</a><a href="#casus">Artikels</a><a href="#proefexamen">Proefexamen</a><a href="#examen">Examentips</a></nav></div></div>
 
 <main class="band"><div class="wrap">
 
@@ -298,6 +317,11 @@ a.add{text-decoration:none}.fxl{display:block;font-size:.92em;line-height:1.45}.
 </div>
 <div id="csOther"></div>
 </div>
+</section>
+
+<section data-view="start">
+<h2>Start</h2>
+<div id="stBox"></div>
 </section>
 
 <section data-view="proefexamen">
@@ -638,8 +662,9 @@ h11:"slides college 9 (lesweek 9), \"Hoofdstuk 11. Over de gelaagdheid van de sa
 h12:"slides college 10 (herhaling hoofdstuk 11 en hoofdstuk 12).",
 ex:"Feedbackweek: \"Essentie verbetersleutel proefexamen sociologie\"."
 };
-function lrRender(){const c=lrSel.value;const ls=L.filter(l=>c==='all'||l[0]===c);document.getElementById('toc').innerHTML=ls.map(l=>`<a href="#leren" data-j="${l[1]}">${l[2]}</a>`).join('');let last='';document.getElementById('lessen').innerHTML=ls.map(l=>{const h=l[0]!==last?`<h2 style="margin-top:28px">${CHN[l[0]]}</h2>${CHSRC[l[0]]?`<p class="mut small" style="margin:-4px 0 14px"><b>Bron:</b> ${CHSRC[l[0]]}</p>`:''}`:'';last=l[0];return `${h}<article class="les" id="${l[1]}"><h3>${l[2]}</h3>${l[3]}</article>`}).join('')}
-lrSel.onchange=lrRender;lrRender();
+function lrRender(){const c=lrSel.value;const ls=L.filter(l=>c==='all'||l[0]===c);document.getElementById('toc').innerHTML=ls.map(l=>`<a href="#leren" data-j="${l[1]}">${l[2]}</a>`).join('');let last='';document.getElementById('lessen').innerHTML=ls.map(l=>{const h=l[0]!==last?`<h2 style="margin-top:28px">${CHN[l[0]]}</h2>${CHSRC[l[0]]?`<p class="mut small" style="margin:-4px 0 14px"><b>Bron:</b> ${CHSRC[l[0]]}</p>`:''}`:'';last=l[0];return `${h}<article class="les" id="${l[1]}"><h3>${l[2]}</h3>${l[3]}</article>`}).join('')+(c!=='all'?(()=>{const ids=CH.map(x=>x[0]);const i=ids.indexOf(c);const p=ids[i-1],n=ids[i+1];return `<div class="chnav">${p?`<button data-ch="${p}">← ${CHN[p]}</button>`:'<span></span>'}${n?`<button class="pri" data-ch="${n}">${CHN[n]} →</button>`:''}</div>`})():'');document.querySelectorAll('#lessen .chnav button').forEach(bt=>bt.onclick=()=>{lrSel.value=bt.dataset.ch;lrSel.onchange()})}
+{const l0=(()=>{try{const v=JSON.parse(localStorage.getItem('soc_last')||'null');return v&&v.ch}catch(e){return null}})();lrSel.value=l0&&CHN[l0]?l0:'h1'}
+lrSel.onchange=()=>{lrRender();try{localStorage.setItem('soc_last',JSON.stringify({v:'leren',ch:lrSel.value}))}catch(e){}window.scrollTo(0,0)};lrRender();
 document.getElementById('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:'smooth'})});
 
 const st={get(k,d){try{const v=localStorage.getItem('soc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('soc_'+k,JSON.stringify(v))}catch(e){}}};
@@ -2500,8 +2525,8 @@ function arm(id,fn){const b=document.getElementById(id),t=b.textContent;let on=f
 arm('fcReset',()=>{for(const k in know)delete know[k];st.set('know2',know);fcBuild()});
 arm('qzReset',()=>{for(const k in best)delete best[k];st.set('best3',best);qzStart()});
 arm('exReset',()=>{for(const k in exT)delete exT[k];st.set('ex2',exT);st.set('casus','');ct.value='';for(const k in ocAns)delete ocAns[k];st.set('oc',ocAns);exShow();ocShow()});
-const views=['bronnen','proefexamen','verwar','begrippen','kaart','leren','kaarten','quiz','sorteren','oefencasus','casus','examen'];
-function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'kaart';document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+const views=['start','bronnen','proefexamen','verwar','begrippen','kaart','leren','kaarten','quiz','sorteren','oefencasus','casus','examen'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'start';document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 const SRC={
 os35:["OpenStax, Introduction to Sociology 3e, 5.3 Agents of Socialization","https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization"],
 os5k:["OpenStax, Introduction to Sociology 3e, H5 Key Terms (nature, nurture, anticipatory socialization)","https://openstax.org/books/introduction-sociology-3e/pages/5-key-terms"],
@@ -2677,10 +2702,45 @@ function brRender(){const el=document.getElementById('brList');if(!el)return;con
 brRender();
 
 window.addEventListener('hashchange',route);route();
+
+const GROUPS={start:['start'],leren:['kaart','leren','begrippen','bronnen'],oefenen:['kaarten','quiz','sorteren','verwar','oefencasus','casus'],examen:['proefexamen','examen']};
+const VNAME={start:'Start',kaart:'Kwadrant',leren:'Leren',begrippen:'Begrippen',bronnen:'Bronnen',kaarten:'Flashcards',quiz:'Quiz',sorteren:'Sorteren',verwar:'Verwar niet',oefencasus:'Oefencasussen',casus:'Artikels',proefexamen:'Proefexamen',examen:'Examentips'};
+const grpOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v))||'start';
+const lastIn=st.get('lastin',{});
+function navSync(){let v=location.hash.slice(1);if(!views.includes(v))v='start';const g=grpOf(v);document.querySelectorAll('#grp button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));const nav=document.getElementById('nav');nav.querySelectorAll('a').forEach(a=>{a.hidden=!GROUPS[g].includes(a.getAttribute('href').slice(1))});nav.classList.toggle('solo',GROUPS[g].length<2);
+ if(v!=='start'){lastIn[g]=v;st.set('lastin',lastIn);st.set('last',{v,ch:v==='leren'?lrSel.value:null})}else stRender()}
+document.getElementById('grp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;location.hash=lastIn[g]&&GROUPS[g].includes(lastIn[g])?lastIn[g]:GROUPS[g][0]});
+window.addEventListener('hashchange',()=>{navSync();window.scrollTo(0,0)});
+function pct(a,b){return b?Math.round(a/b*100):0}
+function stRender(){const box=document.getElementById('stBox');if(!box)return;const chs=CH.map(c=>c[0]).filter(c=>c!=='ex');
+ const fc=chs.map(c=>{const fs=F.filter(f=>f[0]===c);const k=fs.filter(f=>know[fkey(f)]===1).length;return{c,k,n:fs.length}});
+ const fk=fc.reduce((a,x)=>a+x.k,0),fn=fc.reduce((a,x)=>a+x.n,0);
+ const qb=chs.map(c=>{const vals=['all','b','v'].map(t=>best[c+'|'+t]).filter(x=>x!=null);return{c,b:vals.length?Math.max(...vals):null}});
+ const qAll=['all','b','v'].map(t=>best['all|'+t]).filter(x=>x!=null);
+ const pe=peHist[peHist.length-1];
+ const last=st.get('last',null);
+ const weak=chs.map(c=>{const f=fc.find(x=>x.c===c),q=qb.find(x=>x.c===c);const fp=pct(f.k,f.n);const sc=q.b!=null?(fp+q.b)/2:fp;return{c,sc,fp,qb:q.b}}).sort((a,b)=>a.sc-b.sc).slice(0,3);
+ const cont=last&&last.v&&VNAME[last.v]?`<button class="pri" id="stGo">Ga verder: ${VNAME[last.v]}${last.ch&&last.ch!=='all'&&CHN[last.ch]?', '+CHN[last.ch]:''}</button>`:`<button class="pri" id="stGo">Begin met hoofdstuk 1</button>`;
+ box.innerHTML=`<div class="row">${cont}<button data-go="proefexamen">Proefexamen maken</button></div>
+ <div class="stgrid">
+ <div class="stcard"><h3>Flashcards gekend</h3><div class="stbig">${fk} / ${fn}</div><div class="sbar" style="margin-top:8px"><i style="width:${pct(fk,fn)}%"></i></div><p class="mut small" style="margin-top:6px">${pct(fk,fn)}% van alle kaarten</p></div>
+ <div class="stcard"><h3>Beste quizscore</h3><div class="stbig">${qAll.length?Math.max(...qAll)+'%':'nog geen'}</div><p class="mut small" style="margin-top:6px">over alle hoofdstukken samen</p></div>
+ <div class="stcard"><h3>Laatste proefexamen</h3><div class="stbig">${pe?pe.tot+'%':'nog geen'}</div><p class="mut small" style="margin-top:6px">${pe?pe.d+' · meerkeuze '+pe.mc+'%':'Doe er een als test van alles samen.'}</p></div>
+ </div>
+ <h3>Je zwakste hoofdstukken</h3><p class="mut small">Op basis van je gekende flashcards en je beste quizscore per hoofdstuk. Nog niets geoefend? Dan staan de eerste hoofdstukken hier.</p>
+ ${weak.map(w=>`<div class="wkrow"><div><b>${CHN[w.c]}</b><br><span class="mut small">flashcards ${w.fp}%${w.qb!=null?' · quiz '+w.qb+'%':' · nog geen quiz'}</span></div><div class="row" style="gap:6px"><button data-les="${w.c}">Leren</button><button data-fc="${w.c}">Flashcards</button></div></div>`).join('')}
+ <h3>Voortgang per hoofdstuk</h3>
+ ${fc.map(x=>{const q=qb.find(y=>y.c===x.c);return `<div class="strow"><span>${CHN[x.c]}</span><div class="sbar"><i style="width:${pct(x.k,x.n)}%"></i></div><span class="small">${pct(x.k,x.n)}%</span></div>`}).join('')}
+ <p class="mut small" style="margin-top:10px">De balken tonen het aandeel flashcards dat je als gekend markeerde. Je voortgang staat alleen in deze browser.</p>`;
+ document.getElementById('stGo').onclick=()=>{if(last&&last.v){if(last.v==='leren'&&last.ch){lrSel.value=last.ch;lrRender()}location.hash=last.v}else{lrSel.value='h1';lrRender();location.hash='leren'}};
+ box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+ box.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>{lrSel.value=b.dataset.les;lrRender();location.hash='leren'});
+ box.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{const s=document.getElementById('fcSet');s.value=b.dataset.fc;s.dispatchEvent(new Event('change'));location.hash='kaarten'})}
+navSync();
 let navStack=[];
-document.querySelectorAll('section[data-view]').forEach(sec=>{const bar=document.createElement('div');bar.className='backbar';bar.innerHTML='<button class="backbtn" type="button">← Terug</button>';sec.prepend(bar);bar.querySelector('button').onclick=()=>{if(navStack.length>1){history.back()}else{location.hash='kaart'}}});
-window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(!views.includes(h))h='kaart';if(navStack[navStack.length-1]===h)return;if(navStack[navStack.length-2]===h)navStack.pop();else navStack.push(h)});
-{const h=location.hash.slice(1);navStack.push(views.includes(h)?h:'kaart')}
+document.querySelectorAll('section[data-view]').forEach(sec=>{const bar=document.createElement('div');bar.className='backbar';bar.innerHTML='<button class="backbtn" type="button">← Terug</button>';sec.prepend(bar);bar.querySelector('button').onclick=()=>{if(navStack.length>1){history.back()}else{location.hash='start'}}});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(!views.includes(h))h='start';if(navStack[navStack.length-1]===h)return;if(navStack[navStack.length-2]===h)navStack.pop();else navStack.push(h)});
+{const h=location.hash.slice(1);navStack.push(views.includes(h)?h:'start')}
 const toTop=document.getElementById('toTop');window.addEventListener('scroll',()=>toTop.classList.toggle('on',window.scrollY>600),{passive:true});toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
 }
