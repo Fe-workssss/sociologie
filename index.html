@@ -63,6 +63,11 @@ header.band{border-bottom:none!important;padding-bottom:10px!important}
 .wkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.wkrow .row button{min-height:36px;padding:4px 12px;font-size:14px}section[data-view="start"] .backbar{display:none}
 .zt{margin:14px 0 6px;padding:14px 16px;border:1.5px dashed var(--line);border-radius:12px;background:var(--bg)}.zth{font-weight:700;margin-bottom:6px;color:var(--co)}.ztq{margin:10px 0 4px}.ztq>p{margin:0 0 8px}.ztopts{display:flex;flex-wrap:wrap;gap:6px}.ztopts button{min-height:38px;padding:6px 12px;font-size:15px;text-align:left}.ztopts button.good{border-color:var(--ok);border-width:2.5px}.ztopts button.wrong{border-color:var(--bad);border-width:2.5px;text-decoration:line-through}.ztfb{margin:8px 0 0;font-size:15px}
 .exb{border-left:5px solid var(--accent);padding-left:20px!important}.exv{margin-top:12px}.exv select,.exv textarea{width:100%;margin:6px 0}.exChk{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;font-size:15px}.exChk label{display:flex;gap:8px;align-items:flex-start}.exOut{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg)}.exgen{margin:14px 0 6px}.exgen summary{cursor:pointer;font-weight:700}
+.vnbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}.vnbar input{flex:1;min-width:180px}.vngh{margin:22px 0 8px;font-size:18px}
+.vn2{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--bg)}.vn2>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px}.vn2>summary::-webkit-details-marker{display:none}.vn2>summary::before{content:'▸';color:var(--accent);font-weight:700;margin-right:2px}.vn2[open]>summary::before{content:'▾'}.vn2>summary:hover{background:var(--panel);border-radius:12px}
+.vnpair{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.vnvs{color:var(--mut);font-size:14px}.vntag{font-size:13px;color:var(--mut);white-space:nowrap}
+.vnbody{padding:4px 16px 14px;border-top:1px solid var(--line)}.vnc2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}.vnside{background:var(--panel);border-radius:10px;padding:12px 14px}.vnname{font-weight:700;color:var(--co);font-size:17px}.vndef{margin:6px 0 8px;font-weight:600}.vnex{margin:0;padding-left:18px;font-size:15px}.vnex li{margin:3px 0}
+@media (max-width:700px){.vnc2{grid-template-columns:1fr}}
 .chnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 section[data-view]{display:none}
 section[data-view].on{display:block}section[data-view].on{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 1px 2px #0000000a,0 8px 24px #00000008;max-width:1240px;margin-inline:auto}main.band{padding-top:clamp(18px,3vw,32px)}
@@ -346,6 +351,7 @@ a.add{text-decoration:none}.fxl{display:block;font-size:.92em;line-height:1.45}.
 <p class="mut">De begrippenparen die het vaakst door elkaar gehaald worden, telkens met het verschil en voorbeelden. Test één paar, of doe een minitest van 12 vragen over alle paren.</p>
 <div class="row"><button class="pri" id="vnStart">Minitest over alle paren</button></div>
 <div id="vnTest" class="qz" style="margin:14px 0"></div>
+<div class="vnbar"><select id="vnCh" aria-label="Kies een hoofdstuk"></select><input id="vnQ" type="search" placeholder="Zoek een begrip..." aria-label="Zoek een begrip"><button id="vnAll">Alles openklappen</button><span class="mut small" id="vnN"></span></div>
 <div id="vnList"></div>
 </div>
 </section>
@@ -2428,7 +2434,22 @@ const VNX2={
 
 VN.push(...VN12);
 const vnList=document.getElementById('vnList');
-vnList.innerHTML=VN.map((p,i)=>`<div class="vn"><div class="vnh"><span class="mut small">${p[2]}</span></div><div class="vnc"><div><b>${p[0]}</b><p>${p[3]}</p><p class="mut small">Vb. ${p[5].filter(e=>e[1]===0).map(e=>e[0]).join(' ')}</p></div><div><b>${p[1]}</b><p>${p[4]}</p><p class="mut small">Vb. ${p[5].filter(e=>e[1]===1).map(e=>e[0]).join(' ')}</p></div></div><button class="vnt" data-i="${i}">Test dit paar</button></div>`).join('');
+const vnTags=p=>p[2].split(/,\s*/);const vnNum=t=>parseInt(t.slice(1))||99;
+const vnChs=[...new Set(VN.flatMap(vnTags))].sort((a,b)=>vnNum(a)-vnNum(b));
+const vnChS=document.getElementById('vnCh'),vnQi=document.getElementById('vnQ');
+vnChS.innerHTML='<option value="all">Alle hoofdstukken</option>'+vnChs.map(c=>`<option value="${c}">${CHN[c.toLowerCase()]||c}</option>`).join('');
+const vnEx=(p,k)=>p[5].filter(e=>e[1]===k).map(e=>e[0]);
+const vnCol=(p,i,k)=>{const ex=vnEx(p,k);return `<div class="vnside"><div class="vnname">${p[k]}</div><p class="vndef">${p[3+k]}</p><ul class="vnex">${ex.map((e,j)=>`<li${j>=3?' hidden':''}>${e}</li>`).join('')}</ul></div>`};
+function vnItem(p,i){const ex=Math.max(vnEx(p,0).length,vnEx(p,1).length);return `<details class="vn2" data-i="${i}"><summary><span class="vnpair"><b>${p[0]}</b><span class="vnvs">of</span><b>${p[1]}</b></span><span class="vntag">${p[2]}</span></summary><div class="vnbody"><div class="vnc2">${vnCol(p,i,0)}${vnCol(p,i,1)}</div><div class="row" style="gap:8px;margin-top:6px">${ex>3?`<button class="vnmore">Toon alle voorbeelden</button>`:''}<button class="vnt pri" data-i="${i}">Test dit paar</button></div></div></details>`}
+function vnRender(){const c=vnChS.value,q=vnQi.value.trim().toLowerCase();const ix=VN.map((p,i)=>i).filter(i=>{const p=VN[i];return (c==='all'||vnTags(p).includes(c))&&(!q||(p[0]+' '+p[1]).toLowerCase().includes(q))});
+ document.getElementById('vnN').textContent=`${ix.length} ${ix.length===1?'paar':'paren'}`;
+ if(!ix.length){vnList.innerHTML='<p class="mut">Geen paren gevonden.</p>';return}
+ if(c!=='all'||q){vnList.innerHTML=ix.map(i=>vnItem(VN[i],i)).join('');return}
+ const g={};ix.forEach(i=>{const t=vnTags(VN[i])[0];(g[t]=g[t]||[]).push(i)});
+ vnList.innerHTML=Object.keys(g).sort((a,b)=>vnNum(a)-vnNum(b)).map(t=>`<h3 class="vngh">${CHN[t.toLowerCase()]||t}</h3>${g[t].sort((a,b)=>VN[a][0].localeCompare(VN[b][0],'nl')).map(i=>vnItem(VN[i],i)).join('')}`).join('')}
+vnChS.onchange=vnRender;vnQi.oninput=vnRender;vnRender();
+document.getElementById('vnAll').onclick=e=>{const ds=vnList.querySelectorAll('details');const open=[...ds].some(d=>!d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Alles dichtklappen':'Alles openklappen'};
+vnList.addEventListener('click',e=>{const m=e.target.closest('.vnmore');if(!m)return;const d=m.closest('details');const show=m.textContent.startsWith('Toon');d.querySelectorAll('.vnex li').forEach((li,j)=>li.hidden=!show&&j>=3);m.textContent=show?'Minder voorbeelden':'Toon alle voorbeelden'});
 let vnQ=[],vnI=0,vnS=0;
 function vnStart(only){const pool=[];VN.forEach((p,i)=>{if(only!=null&&only!==i)return;p[5].forEach(e=>pool.push([i,e[0],e[1]]))});vnQ=pool.sort(()=>Math.random()-.5).slice(0,only!=null?pool.length:12);vnI=0;vnS=0;vnShow();document.getElementById('vnTest').scrollIntoView({behavior:'smooth',block:'start'})}
 function vnShow(){const b=document.getElementById('vnTest');if(vnI>=vnQ.length){b.innerHTML=`<div class="big">${vnS} / ${vnQ.length}</div><div class="row" style="margin-top:10px"><button class="pri" id="vnAgain">Nieuwe minitest</button></div>`;document.getElementById('vnAgain').onclick=()=>vnStart();return}const [pi,txt,ans]=vnQ[vnI],p=VN[pi];b.innerHTML=`<p class="mut small">Vraag ${vnI+1} van ${vnQ.length}</p><h3 style="margin-top:4px">${txt}</h3><div class="row"><button class="opt" style="width:auto" data-a="0">${p[0]}</button><button class="opt" style="width:auto" data-a="1">${p[1]}</button></div><div id="vnFb"></div>`;b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=+x.dataset.a;b.querySelectorAll('[data-a]').forEach(y=>{y.disabled=true;if(+y.dataset.a===ans)y.classList.add('good')});if(a===ans)vnS++;else x.classList.add('wrong');document.getElementById('vnFb').innerHTML=`<div class="fb"><b>${a===ans?'Juist.':'Niet juist.'}</b> ${ans?p[1]+': '+p[4]:p[0]+': '+p[3]}</div><div class="row" style="margin-top:10px"><button class="pri" id="vnNext">Volgende</button></div>`;document.getElementById('vnNext').onclick=()=>{vnI++;vnShow()}})}
