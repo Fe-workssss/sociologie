@@ -36,6 +36,11 @@ nav a{flex:none;color:#fff;text-decoration:none;font:700 15px Archivo,sans-serif
 nav a:hover{background:#ffffff2a}
 nav a[aria-current]{background:var(--accent);color:#fff}
 nav a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ru);outline-offset:2px}
+.backbar{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 14px}
+.backbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;font-size:15px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.backbtn:hover{border-color:var(--ink)}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:50;border-radius:999px;min-height:46px;padding:10px 16px;background:var(--brand);color:#fff;border:none;box-shadow:0 4px 14px #0003;opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.on{opacity:1;pointer-events:auto}
 section[data-view]{display:none}
 section[data-view].on{display:block}section[data-view].on{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 1px 2px #0000000a,0 8px 24px #00000008;max-width:1240px;margin-inline:auto}main.band{padding-top:clamp(18px,3vw,32px)}
 :root{--key:light-dark(#233a8a,#9fb4ff)}
@@ -369,6 +374,7 @@ a.add{text-decoration:none}.fxl{display:block;font-size:.92em;line-height:1.45}.
 </section>
 
 </div></main>
+<button id="toTop" aria-label="Terug naar boven">↑ Naar boven</button>
 
 <script>
 {
@@ -2671,6 +2677,12 @@ function brRender(){const el=document.getElementById('brList');if(!el)return;con
 brRender();
 
 window.addEventListener('hashchange',route);route();
+let navStack=[];
+document.querySelectorAll('section[data-view]').forEach(sec=>{const bar=document.createElement('div');bar.className='backbar';bar.innerHTML='<button class="backbtn" type="button">← Terug</button>';sec.prepend(bar);bar.querySelector('button').onclick=()=>{if(navStack.length>1){history.back()}else{location.hash='kaart'}}});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(!views.includes(h))h='kaart';if(navStack[navStack.length-1]===h)return;if(navStack[navStack.length-2]===h)navStack.pop();else navStack.push(h)});
+{const h=location.hash.slice(1);navStack.push(views.includes(h)?h:'kaart')}
+const toTop=document.getElementById('toTop');window.addEventListener('scroll',()=>toTop.classList.toggle('on',window.scrollY>600),{passive:true});toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
 }
 </script>
 </body>
