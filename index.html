@@ -267,7 +267,7 @@ a.add{text-decoration:none}.fxl{display:block;font-size:.92em;line-height:1.45}.
 <section data-view="casus">
 <div style="max-width:880px">
 <h2>Casussen</h2>
-<p class="mut small">De artikels uit de lesweken. De vragen en modelantwoorden zijn door Claude opgesteld, niet door je docent. Lees het artikel zelf, beantwoord de vragen op papier en vergelijk dan met het modelantwoord.</p>
+<p class="mut small">De artikels uit de lesweken. De vragen en modelantwoorden zijn oefenmateriaal bij de artikels, niet opgesteld door je docent. Lees het artikel zelf, beantwoord de vragen op papier en vergelijk dan met het modelantwoord.</p>
 <div class="row" id="csNav" style="margin-bottom:18px"></div>
 <div id="csKnack">
 <h3 style="margin-top:0">"Fit is het nieuwe rijk" (Knack, 11/11/2026)</h3>
@@ -337,8 +337,8 @@ a.add{text-decoration:none}.fxl{display:block;font-size:.92em;line-height:1.45}.
 <li>Feedbackweek: Essentie verbetersleutel proefexamen sociologie.</li>
 <li>Artikels: De Morgen, Toegang tot sport krijg je van thuis mee (06/09/2021); De Standaard, Plaats van je wieg bepaalt kansen in het onderwijs (13/12/2023); Knack, Fit is het nieuwe rijk (11/11/2026); De Morgen, Ouders tracken hun kinderen (21/11/2026).</li>
 </ul>
-<h3>Wat Claude zelf schreef</h3>
-<p>Alle oefencasussen, quizvragen, sorteeroefeningen, stellingen, modelantwoorden en de Betekenis/Voorbeeld-uitleg bij flashcards zijn door Claude geschreven om de leerstof uit de slides te oefenen. Ze zijn geen bron op zich. Waar een uitleg verder gaat dan de slides, staat hieronder op welke online bron ze steunt. Waar geen bron staat, is het een eigen omschrijving op basis van algemene sociologische kennis: leg die naast je handboek, dat blijft de maatstaf voor het examen.</p>
+<h3>Oefenmateriaal</h3>
+<p>Alle oefencasussen, quizvragen, sorteeroefeningen, stellingen, modelantwoorden en de Betekenis/Voorbeeld-uitleg bij flashcards zijn geschreven als oefening op de leerstof uit de slides. Ze zijn geen bron op zich. Waar een uitleg verder gaat dan de slides, staat hieronder op welke online bron ze steunt. Waar geen bron staat, is het een eigen omschrijving op basis van algemene sociologische kennis: leg die naast je handboek, dat blijft de maatstaf voor het examen.</p>
 <h3>Online bronnen per onderwerp</h3>
 <p class="mut small">Waar mogelijk zijn Nederlandstalige bronnen gekozen; voor klassieke studies zijn de beste bronnen vaak Engelstalig. Twee nuances: het pygmalionexperiment van Rosenthal en Jacobson kreeg veel kritiek en latere studies vonden een kleiner effect; en het begrip etnocentrisme bestond al vóór Sumner (1906), hij maakte het wel bekend.</p>
 <div id="brList"></div>
@@ -618,7 +618,21 @@ const KL=[
 
 const lrSel=document.getElementById('lrSel');
 lrSel.innerHTML=opts();
-function lrRender(){const c=lrSel.value;const ls=L.filter(l=>c==='all'||l[0]===c);document.getElementById('toc').innerHTML=ls.map(l=>`<a href="#leren" data-j="${l[1]}">${l[2]}</a>`).join('');let last='';document.getElementById('lessen').innerHTML=ls.map(l=>{const h=l[0]!==last?`<h2 style="margin-top:28px">${CHN[l[0]]}</h2>`:'';last=l[0];return `${h}<article class="les" id="${l[1]}"><h3>${l[2]}</h3>${l[3]}</article>`}).join('')}
+const CHSRC={
+h1:"slides college 1 (lesweek 1), \"Niemand is een eiland\"; artikel De Morgen, \"Toegang tot sport krijg je van thuis mee\" (06/09/2021).",
+h2:"slides college 2 (lesweek 2), \"Hoofdstuk 2 en 3\"; artikels De Morgen, \"Toegang tot sport krijg je van thuis mee\" en De Standaard, \"Plaats van je wieg bepaalt nog altijd je kansen in het onderwijs\" (13/12/2023).",
+h3:"slides college 2 (lesweek 2), \"Hoofdstuk 2 en 3\".",
+h4:"slides college 3 (lesweek 3), \"Hoofdstuk 4. De ene bril is de andere niet\".",
+h5:"slides college 4 (lesweek 4), \"Hoofdstuk 5. Verscheidenheid in eenheid (paradigma's)\".",
+h6:"slides college 5 (lesweek 5), \"Hoofdstuk 6. Blokken uit de sociologische blokkendoos\".",
+h7:"slides college 6 (lesweek 6), \"Hoofdstuk 7. Een netwerk is geen groep\".",
+h8:"slides college 7 (lesweek 7), \"Hoofdstuk 8. Moderne samenlevingen zijn altijd multicultureel\"; artikel Knack, \"Fit is het nieuwe rijk\" (11/11/2026).",
+h9:"slides college 8 (lesweek 8), \"Hoofdstuk 9. Levenslang leren, om in het gareel te lopen?\"; artikel De Morgen, \"Ouders tracken hun kinderen\" (21/11/2026).",
+h11:"slides college 9 (lesweek 9), \"Hoofdstuk 11. Over de gelaagdheid van de samenleving\"; samenvatting H11 in college 10.",
+h12:"slides college 10 (herhaling hoofdstuk 11 en hoofdstuk 12).",
+ex:"Feedbackweek: \"Essentie verbetersleutel proefexamen sociologie\"."
+};
+function lrRender(){const c=lrSel.value;const ls=L.filter(l=>c==='all'||l[0]===c);document.getElementById('toc').innerHTML=ls.map(l=>`<a href="#leren" data-j="${l[1]}">${l[2]}</a>`).join('');let last='';document.getElementById('lessen').innerHTML=ls.map(l=>{const h=l[0]!==last?`<h2 style="margin-top:28px">${CHN[l[0]]}</h2>${CHSRC[l[0]]?`<p class="mut small" style="margin:-4px 0 14px"><b>Bron:</b> ${CHSRC[l[0]]}</p>`:''}`:'';last=l[0];return `${h}<article class="les" id="${l[1]}"><h3>${l[2]}</h3>${l[3]}</article>`}).join('')}
 lrSel.onchange=lrRender;lrRender();
 document.getElementById('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:'smooth'})});
 
@@ -2653,7 +2667,7 @@ const BR=[
 ["h12","Galbraith, countervailing power",["gal"]],
 ["h12","Machtsbronnen toegepast, manipulatie",EIGEN]
 ];
-function brRender(){const el=document.getElementById('brList');if(!el)return;const by={};BR.forEach(b=>(by[b[0]]=by[b[0]]||[]).push(b));el.innerHTML=Object.keys(by).map(c=>`<h3 style="margin-top:22px">${CHN[c]}</h3><ul>${by[c].map(b=>`<li><b>${b[1]}</b><br>${b[2]?b[2].map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('<br>'):'<span class="mut small">Eigen omschrijving van Claude op basis van algemene sociologische kennis, geen aparte online bron. Leg ze naast je handboek.</span>'}</li>`).join('')}</ul>`).join('')}
+function brRender(){const el=document.getElementById('brList');if(!el)return;const by={};BR.forEach(b=>(by[b[0]]=by[b[0]]||[]).push(b));el.innerHTML=Object.keys(by).map(c=>`<h3 style="margin-top:22px">${CHN[c]}</h3><ul>${by[c].map(b=>`<li><b>${b[1]}</b><br>${b[2]?b[2].map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('<br>'):'<span class="mut small">Omschrijving op basis van algemene sociologische kennis, geen aparte online bron. Leg ze naast je handboek.</span>'}</li>`).join('')}</ul>`).join('')}
 brRender();
 
 window.addEventListener('hashchange',route);route();
