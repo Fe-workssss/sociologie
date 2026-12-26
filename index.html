@@ -163,15 +163,40 @@ th{font-family:"Bricolage Grotesque",sans-serif}
 .fb{background:var(--panel);padding:14px 16px;border-radius:12px;margin-top:10px}
 .big{font:800 clamp(40px,7vw,64px)/1 "Bricolage Grotesque",sans-serif}
 /* sorteren */
-.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;margin:10px 0 14px}
-.tok{font-weight:400;padding:8px 14px;border-radius:99px;min-height:40px}
-.tok.sel{background:var(--ink);color:var(--bg)}
-.tok.good{border-color:var(--ok);border-width:2.5px}
-.tok.wrong{border-color:var(--bad);border-width:2.5px;text-decoration:line-through}
-.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.bin{border-radius:14px;padding:12px;min-height:120px;border:2px solid transparent;cursor:pointer;background:var(--panel)}
-.bin h4{margin:0 0 8px;font:800 17px "Bricolage Grotesque",sans-serif;color:#fff;padding:6px 10px;border-radius:8px}
-.bin .row{gap:6px}
+.srProg{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.srBar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:60px}
+.srBar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .25s}
+.poolL{font:700 13px "Atkinson Hyperlegible",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:12px;border:1.5px dashed var(--line);border-radius:16px;margin:0 0 16px;align-items:flex-start}
+.tok{font-weight:400;font-size:15px;line-height:1.3;text-align:left;padding:9px 14px;border-radius:12px;min-height:40px;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.tok.sel{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-1px)}
+.tok.good{border-color:var(--ok);border-width:2px;background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.tok.good::before{content:"\2713  ";font-weight:800;color:var(--ok)}
+.tok.wrong{border-color:var(--bad);border-width:2px;background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.tok.wrong::before{content:"\2717  ";font-weight:800;color:var(--bad)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.bin{border-radius:16px;padding:0 0 12px;min-height:130px;border:2px solid var(--line);cursor:pointer;background:var(--panel);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.bins.ready .bin{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 14%,transparent)}
+.bin h4{margin:0 0 10px;font:800 17px "Bricolage Grotesque",sans-serif;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:baseline}
+.bin h4 .sh{font-size:15px}
+.bin h4 .cnt{margin-left:auto;font:700 13px "Atkinson Hyperlegible",sans-serif;opacity:.9}
+.bin .row{gap:6px;padding:0 10px}
+.srDone{margin:12px 0;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--ok) 14%,var(--bg));border:1.5px solid var(--ok);font-weight:700}
+.stFil{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.stFil button{min-height:38px;padding:5px 12px;font-size:15px}
+.stel{background:var(--panel);border-radius:16px;padding:16px 18px;margin:14px 0;border-left:7px solid var(--line)}
+.stel.ok{border-left-color:var(--ok)}.stel.no{border-left-color:var(--bad)}
+.stel .stCh{display:inline-block;font:800 12px "Atkinson Hyperlegible",sans-serif;letter-spacing:.05em;padding:2px 9px;border-radius:99px;background:var(--ink);color:var(--bg);margin-bottom:6px}
+.stel .stQ{font:600 18px/1.4 "Atkinson Hyperlegible",sans-serif;margin:2px 0 12px}
+.stel .stB{display:flex;gap:10px;flex-wrap:wrap}
+.stel .stB button{min-width:130px;font-size:17px}
+.stel .stB button.good{border-color:var(--ok);border-width:2.5px;background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.stel .stB button.wrong{border-color:var(--bad);border-width:2.5px;background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.stel .stA{margin-top:12px;padding-top:12px;border-top:1.5px solid var(--line)}
+.stel .stV{font:800 17px "Bricolage Grotesque",sans-serif;margin:0 0 6px}
+.stel.ok .stV{color:var(--ok)}.stel.no .stV{color:var(--bad)}
+.stel .stA p{margin:0}
+.stel .stX{margin-top:10px;font-size:14px;min-height:34px;padding:3px 10px}
 details{background:var(--panel);border-radius:12px;padding:12px 16px;margin:10px 0}
 summary{cursor:pointer;font-weight:700}
 textarea{width:100%;min-height:120px;font:16px/1.5 "Atkinson Hyperlegible",sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -294,7 +319,7 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 <p>Alle hoofdstukken uit de colleges (H1 tot H9, H11 en H12), de feedback van het proefexamen, krantenartikels en oefencasussen. Leer, oefen en test jezelf.</p>
 </div>
 </header>
-<div class="navbar" id="navbar"><div class="wrap"><nav id="grp" aria-label="Onderdelen"><button data-g="start">Start</button><button data-g="leren">Leren</button><button data-g="oefenen">Oefenen</button><button data-g="examen">Examen</button></nav><nav id="nav" aria-label="Pagina's"><a href="#start">Start</a><a href="#kaart">Kwadrant</a><a href="#leren">Leren</a><a href="#begrippen">Begrippen</a><a href="#bronnen">Bronnen</a><a href="#kaarten">Flashcards</a><a href="#quiz">Quiz</a><a href="#sorteren">Sorteren</a><a href="#verwar">Verwar niet</a><a href="#oefencasus">Oefencasussen</a><a href="#casus">Artikels</a><a href="#proefexamen">Proefexamen</a><a href="#examen">Examentips</a></nav></div></div>
+<div class="navbar" id="navbar"><div class="wrap"><nav id="grp" aria-label="Onderdelen"><button data-g="start">Start</button><button data-g="leren">Leren</button><button data-g="oefenen">Oefenen</button><button data-g="examen">Examen</button></nav><nav id="nav" aria-label="Pagina's"><a href="#start">Start</a><a href="#kaart">Kwadrant</a><a href="#leren">Leren</a><a href="#begrippen">Begrippen</a><a href="#bronnen">Bronnen</a><a href="#kaarten">Flashcards</a><a href="#quiz">Quiz</a><a href="#sorteren">Sorteren</a><a href="#stellingen">Stellingen</a><a href="#verwar">Verwar niet</a><a href="#oefencasus">Oefencasussen</a><a href="#casus">Artikels</a><a href="#proefexamen">Proefexamen</a><a href="#examen">Examentips</a></nav></div></div>
 
 <main class="band"><div class="wrap">
 
@@ -361,12 +386,19 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 
 <section data-view="sorteren">
 <h2>Sorteren</h2>
-<p class="mut">Tik een begrip of voorbeeld aan en tik daarna de juiste bak. Een fout geplaatst item tik je opnieuw aan om het terug te zetten.</p>
-<div class="row"><select id="srSet" aria-label="Kies sorteeroefening"></select><button id="srReset">Opnieuw</button><span class="mut small" id="srScore"></span></div>
+<p class="mut">Tik een begrip of voorbeeld aan en tik daarna de juiste bak. Een fout geplaatst item tik je opnieuw aan om het terug te zetten. Er zijn sets voor bijna elk hoofdstuk.</p>
+<div class="row"><select id="srSet" aria-label="Kies sorteeroefening"></select><button id="srReset">Opnieuw</button></div>
+<div class="srProg"><div class="srBar"><i id="srBarI"></i></div><span class="mut small" id="srScore"></span></div>
+<div class="poolL">Nog te sorteren</div>
 <div class="pool" id="pool"></div>
 <div class="bins" id="bins"></div>
-<h3>Stellingen uit de colleges</h3>
-<p class="mut small">Neem eerst zelf stelling en argumenteer met theorie. Open dan het modelantwoord.</p>
+<div id="srDone"></div>
+</section>
+<section data-view="stellingen">
+<h2>Stellingen</h2>
+<p class="mut">Beslis of de stelling juist of fout is. Daarna zie je altijd de uitleg, ook als je gelijk had. Bij een foute stelling staat er waarom en wat er wel juist is.</p>
+<div class="slFil" id="slFil" role="group" aria-label="Filter op hoofdstuk"></div>
+<div class="row"><span class="mut small" id="slScore"></span><button id="slMix">Door elkaar</button><button id="slReset">Alles opnieuw</button></div>
 <div id="stellingen"></div>
 </section>
 
@@ -1609,28 +1641,207 @@ cul:{n:"H8: onderdelen van het cultuurpatroon",bins:["Waarde","Norm","Doelstelli
 con:{n:"H2: soorten conflict",bins:["Belangenconflict","Waardenconflict"],items:[["Ex-partners ruziën over de verdeling van het huis",0],["Buren botsen over een moskee of kerk in de straat vanuit hun geloofsovertuiging",1],["Twee zussen willen allebei de exclusieve aandacht van de begeleider",0],["Vrijwilligers oneens of mensen meermaals mogen aanschuiven",1]]}
 };
 Object.assign(S,S12);
-const srSel=document.getElementById('srSet');srSel.innerHTML=Object.entries(S).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
-let srPick=null,srPlaced={};
-function srRender(){const set=S[srSel.value];const tok=(it,i)=>{const p=srPlaced[i];const cls=p!=null?(p===it[1]?'good':'wrong'):(srPick===i?'sel':'');return `<button class="tok ${cls}" data-i="${i}">${it[0]}</button>`};document.getElementById('pool').innerHTML=set.items.map((it,i)=>srPlaced[i]!=null?'':tok(it,i)).join('')||'<span class="mut small">Alles geplaatst.</span>';document.getElementById('bins').innerHTML=set.bins.map((b,bi)=>`<div class="bin" data-b="${bi}" role="button" tabindex="0"><h4 style="background:${C4[bi]}">${b}</h4><div class="row">${set.items.map((it,i)=>srPlaced[i]===bi?tok(it,i):'').join('')}</div></div>`).join('');const done=Object.keys(srPlaced).length;const ok=Object.entries(srPlaced).filter(([i,b])=>set.items[i][1]===b).length;document.getElementById('srScore').textContent=`${ok} juist van ${done} geplaatst (${set.items.length} in totaal)`}
+const SX={
+h1a:{n:"H1: sociologische verbeelding (Mills)",bins:["Geschiedenis","Biografie","Sociale structuur"],items:[["De economische crisis van 2008",0],["De coronapandemie en de lockdowns",0],["De naoorlogse welvaartsstaat",0],["Je eigen studiekeuze en schoolloopbaan",1],["Je jeugd in een eenoudergezin",1],["Het ontslag dat jij vorig jaar kreeg",1],["Het onderwijssysteem met zijn watervalsysteem",2],["De arbeidsmarkt en de woningmarkt",2],["De sociale zekerheid",2]]},
+h1b:{n:"H1: de magische driehoek (Berger en Luckmann)",bins:["Samenleving als menselijk product","Samenleving als objectieve werkelijkheid","Mens als sociaal product"],items:[["Een buurt spreekt samen af hoe ze het afval regelt",0],["Mensen bedenken een wet en keuren ze goed",0],["Een nieuwe vereniging stelt haar eigen reglement op",0],["De schoolregels staan er al voor je binnenkomt en je kan ze niet zomaar negeren",1],["Een wet blijft gelden, ook als jij ze niet kent",1],["De taalregels bestaan los van jouw voorkeur",1],["Je leert van je ouders hoe je je hoort te gedragen",2],["Je smaak en opvattingen zijn gevormd door je omgeving",2],["Je identiteit groeit door de rollen die je opneemt",2]]},
+h1c:{n:"H1: functioneel gebruik of statussymbool",bins:["Functioneel gebruik","Statussymbool"],items:[["Een goedkoop horloge om op tijd te komen",0],["Een Rolex om te tonen dat je het gemaakt hebt",1],["Een fitnessabonnement om te sporten",0],["De lidkaart van een luxegym die je op sociale media toont",1],["Een fiets om naar het werk te rijden",0],["Een designerhandtas als teken van rijkdom",1],["Een winterjas voor de kou",0],["Een opvallend logo van een duur merk",1]]},
+h2b:{n:"H2: institutionele of dispositionele drempel",bins:["Institutionele drempel","Dispositionele drempel"],items:[["Een hoog inschrijvingsgeld",0],["Een ingewikkeld aanvraagformulier voor een toelage",0],["Een loket dat enkel tijdens kantooruren open is",0],["'Hoger onderwijs is niets voor mensen zoals ik'",1],["Je durft de sociale dienst niet te bellen uit schaamte",1],["Je denkt dat je niet slim genoeg bent voor een opleiding",1]]},
+h2c:{n:"H2: drie perspectieven op gelijkheid",bins:["Gelijkheid bij de start","Gelijkheid bij aankomst","Gelijke kansen"],items:[["Iedereen heeft recht op onderwijs en mag stemmen",0],["Alle burgers hebben dezelfde wettelijke rechten",0],["Via belastingen en uitkeringen worden inkomen en vermogen voortdurend herverdeeld",1],["Een erfbelasting die vermogen herverdeelt",1],["Extra begeleiding voor leerlingen met minder startkansen",2],["De overheid stuurt voortdurend bij, zonder dat iedereen dezelfde middelen krijgt",2]]},
+h2d:{n:"H2: manifest of latent conflict",bins:["Manifest conflict","Latent conflict"],items:[["Een staking met stakingspost",0],["Een open ruzie op de vergadering",0],["Een betoging in de stad",0],["Collega's die zich ergeren maar niets zeggen",1],["Een spanning tussen buren die nooit uitgesproken wordt",1],["Een onderhuids wantrouwen tussen twee afdelingen",1]]},
+h3a:{n:"H3: verklaren of begrijpen (Comte en Weber)",bins:["Comte: algemene wetten zoeken","Weber: handelen begrijpen"],items:[["Zoeken naar algemene wetten",0],["'Physique sociale'",0],["Kind van zijn tijd: een ontwrichte samenleving na de Revolutie",0],["Van verschijnselen naar wetten",0],["Verstehende methode",1],["Kwalitatieve schakeringen",1],["De mens is meer dan een homo economicus",1],["Handelen begrijpen vanuit de betekenis die mensen eraan geven",1]]},
+h3b:{n:"H3: natuurwetten of sociologische inzichten",bins:["Natuurwetten","Sociologische inzichten"],items:[["Gelden altijd en overal",0],["Universeel",0],["Veranderen niet doordat iemand er onderzoek naar doet",0],["Resultaat van collectief handelen",1],["Veranderen bewust (beleid) en onbewust",1],["Onderzoek kan de werkelijkheid zelf beïnvloeden",1],["Kunnen een self-fulfilling prophecy worden",1]]},
+h4a:{n:"H4: de vijf factoren van selectieve waarneming",bins:["Fysische en sociale beperkingen","Belangen","Informatie","Onderwijs","Voorkeur of afkeer"],items:[["Je ziet weinig vanop de laatste rij van de zaal",0],["Je ontmoet in je buurt enkel mensen van je eigen leeftijd",0],["Als eigenaar let je vooral op de nadelen van huurregels",1],["Een bedrijf benadrukt enkel de cijfers die goed uitkomen",1],["Je leest enkel het nieuws van één krant",2],["Je kreeg nooit informatie over die groep",2],["Je leerde in je opleiding kritisch naar statistieken te kijken",3],["Wie sociologie studeerde, ziet patronen die anderen missen",3],["Je let vooral op berichten over je favoriete club",4],["Je negeert cijfers over een partij die je niet mag",4]]},
+h4b:{n:"H4: voorwaarden voor wetenschappelijke kennis",bins:["Representatief","Betrouwbaar","Valide"],items:[["De steekproef weerspiegelt de bevolking naar leeftijd en geslacht",0],["Alle bevolkingsgroepen zitten in de steekproef naar hun aandeel",0],["Een herhaling van de meting geeft hetzelfde resultaat",1],["Twee onderzoekers komen met dezelfde methode tot dezelfde uitkomst",1],["De vragen meten echt wat je wil meten",2],["Een vragenlijst over tevredenheid meet ook echt tevredenheid",2]]},
+h4c:{n:"H4: begrip herkennen",bins:["Stereotype","Pygmalioneffect","Cognitieve dissonantie","Framing"],items:[["'Alle jongeren zijn onverantwoordelijk'",0],["'Vrouwen zijn nu eenmaal zorgzaam'",0],["Een leerkracht verwacht veel van een leerling, die daardoor beter presteert",1],["Leerlingen presteren slechter omdat de leerkracht weinig van hen verwacht",1],["Je rookt terwijl je weet dat het ongezond is en voelt je daar slecht bij",2],["Je leest een studie die je mening tegenspreekt en voelt ongemak",2],["Werklozen 'profiteurs' noemen in plaats van 'werkzoekenden'",3],["Een krant noemt migratie een 'vloed'",3]]},
+h5b:{n:"H5: self-fulfilling of self-destroying prophecy",bins:["Self-fulfilling prophecy","Self-destroying prophecy"],items:[["Experts voorspellen een beursstijging, mensen kopen aandelen en de koers stijgt echt",0],["Iedereen hoort dat het op de 3e verdieping rustig is en gaat erheen, waardoor het er niet meer rustig is",1],["Een gerucht dat een bank failliet gaat doet mensen hun geld opnemen, waardoor ze echt omvalt",0],["Er wordt een file voorspeld op de ring, iedereen neemt een omweg en er komt geen file",1],["Een peiling voorspelt een grote overwinning, waardoor aanhangers thuisblijven en de winst uitblijft",1],["Een leerkracht verwacht weinig van een leerling, die daardoor minder gaat presteren",0]]},
+h6a:{n:"H6: toegewezen of verworven positie",bins:["Toegewezen positie","Verworven positie"],items:[["Je geslacht",0],["Je afkomst",0],["Je leeftijd",0],["Een diploma",1],["Je beroep na jaren werken",1],["Ervaring die je opbouwt",1]]},
+h6b:{n:"H6: moet, kan, hoort",bins:["Moet (wetten)","Kan (gewoontes, folkways)","Hoort (zeden, mores)"],items:[["Stoppen voor een rood licht",0],["Belastingen betalen",0],["Een gordel dragen in de auto",0],["Op zondag gaan brunchen",1],["Met de fiets naar het werk gaan",1],["Een broodje eten rond de middag",1],["Je ouders niet in de steek laten",2],["Een geheim van een vriend niet doorvertellen",2],["Eerlijk zijn tegenover je vrienden",2]]},
+h7b:{n:"H7: bonding of bridging",bins:["Bonding (getting by)","Bridging (getting ahead)"],items:[["Een gesprekskring met mensen met dezelfde achtergrond",0],["Je familie helpt je met de verhuis",0],["Je vriendengroep van in de lagere school",0],["Een buddyproject tussen studenten en nieuwkomers",1],["Mama Mundi brengt vrouwen uit verschillende groepen samen",1],["Een oud-collega uit een andere sector wijst je op een vacature",1]]},
+h9b:{n:"H9: primaire, secundaire en tertiaire socialisatie",bins:["Primaire socialisatie","Secundaire socialisatie","Tertiaire socialisatie"],items:[["Je leert thuis met mes en vork eten",0],["Je neemt onbewust de normen van je ouders over",0],["Het hidden curriculum op school",1],["Een overgangsritueel bij de start in een organisatie",1],["Virtual peer pressure op sociale media",2],["Normen leren via media en online",2]]},
+h11b:{n:"H11: vier soorten sociale verschillen",bins:["Differentiatie","Ongelijkheid","Fragmentering","Uitsluiting"],items:[["Mensen met verschillende hobby's, zonder breuklijn of rangorde",0],["Een rangorde van functies in een organisatie, zonder breuklijn",1],["Groepen die langs elkaar heen leven zonder dat de ene boven de andere staat",2],["Wie dakloos is, heeft geen toegang tot huisvesting, werk of onderwijs: een breuklijn mét onderschikking",3],["Mensen met verschillende muzieksmaken",0],["Loonverschillen tussen functies in een bedrijf",1],["Twee gemeenschappen naast elkaar zonder contact, zonder dat de ene boven de andere staat",2],["Mensen in armoede die de aanvaarde leefpatronen niet kunnen volgen",3]]},
+h11c:{n:"H11: standen, kasten of klassen",bins:["Standen","Kasten","Klassen"],items:[["Theologische basis en draait om grond",0],["Je erft je plaats, mobiliteit is uitzonderlijk",0],["Religieus en je erft je kaste",1],["Er is geen mobiliteit",1],["Economisch en draait om kapitaal",2],["Je verwerft je klasse en mobiliteit is mogelijk",2]]}
+};
+Object.assign(S,SX);
+S.con.items.push(["Twee collega's willen dezelfde promotie",0],["Twee clubs strijden om de laatste subsidie",0],["Een discussie over religie in de openbare ruimte vanuit morele overtuiging",1],["Gezinnen botsen over opvoeding, elk vanuit de overtuiging dat hun principes juist zijn",1]);
+
+const srSel=document.getElementById('srSet');
+(function(){const g={};Object.entries(S).forEach(([k,v])=>{const m=/^H(\d+)/.exec(v.n);const n=m?+m[1]:99;(g[n]=g[n]||[]).push([k,v])});srSel.innerHTML=Object.keys(g).map(Number).sort((x,y)=>x-y).map(n=>{const c=CH.find(c=>c[0]==='h'+n);return `<optgroup label="${c?c[1]:'Overig'}">${g[n].map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</optgroup>`}).join('')})();
+const SHP=["\u25CF","\u25A0","\u25B2","\u25C6","\u2605","\u2B22"];
+let srPick=null,srPlaced={},srErr=0;
+function srRender(){const set=S[srSel.value];const tok=(it,i)=>{const p=srPlaced[i];const cls=p!=null?(p===it[1]?'good':'wrong'):(srPick===i?'sel':'');return `<button class="tok ${cls}" data-i="${i}">${it[0]}</button>`};const left=set.items.filter((it,i)=>srPlaced[i]==null).length;
+document.getElementById('pool').innerHTML=set.items.map((it,i)=>srPlaced[i]!=null?'':tok(it,i)).join('')||'<span class="mut small">Alles geplaatst.</span>';
+document.getElementById('bins').innerHTML=set.bins.map((b,bi)=>{const n=set.items.filter((it,i)=>srPlaced[i]===bi).length;return `<div class="bin" data-b="${bi}" role="button" tabindex="0" aria-label="Bak: ${b}"><h4 style="background:${C4[bi]}"><span class="sh" aria-hidden="true">${SHP[bi]}</span><span>${b}</span><span class="cnt">${n}</span></h4><div class="row">${set.items.map((it,i)=>srPlaced[i]===bi?tok(it,i):'').join('')}</div></div>`}).join('');
+document.getElementById('bins').classList.toggle('ready',srPick!=null);
+const done=Object.keys(srPlaced).length;const ok=Object.entries(srPlaced).filter(([i,b])=>set.items[i][1]===b).length;
+document.getElementById('srScore').textContent=`${ok} van ${set.items.length} juist, ${done} geplaatst`;
+document.getElementById('srBarI').style.width=(100*ok/set.items.length)+'%';
+document.getElementById('srDone').innerHTML=ok===set.items.length?`<div class="srDone">Klaar. Alles staat juist.${srErr?` Aantal foute pogingen onderweg: ${srErr}.`:' Geen enkele foute poging, goed gedaan.'}</div>`:''}
 document.getElementById('pool').addEventListener('click',e=>{const t=e.target.closest('.tok');if(!t)return;srPick=+t.dataset.i;srRender()});
-function drop(b){if(srPick==null)return;srPlaced[srPick]=b;srPick=null;srRender()}
+function drop(b){if(srPick==null)return;const set=S[srSel.value];if(set.items[srPick][1]!==b)srErr++;srPlaced[srPick]=b;srPick=null;srRender()}
 document.getElementById('bins').addEventListener('click',e=>{const t=e.target.closest('.tok');const set=S[srSel.value];if(t){const i=+t.dataset.i;if(srPlaced[i]!==set.items[i][1]){delete srPlaced[i];srRender()}return}const b=e.target.closest('.bin');if(b)drop(+b.dataset.b)});
 document.getElementById('bins').addEventListener('keydown',e=>{const b=e.target.closest('.bin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();drop(+b.dataset.b)}});
-document.getElementById('srReset').onclick=()=>{srPlaced={};srPick=null;srRender()};
-srSel.onchange=()=>{srPlaced={};srPick=null;srRender()};
+document.getElementById('srReset').onclick=()=>{srPlaced={};srPick=null;srErr=0;srRender()};
+srSel.onchange=()=>{srPlaced={};srPick=null;srErr=0;srRender()};
 srRender();
 
 const ST=[
-["H7","Mensen in armoede hebben instrumenteel gezien minder aan hun onmiddellijke omgeving.","Grotendeels juist. Hun netwerk is vaak homogeen: veel bonding (getting by) maar weinig bridging. Wie in dezelfde situatie zit, heeft minder toegang tot informatie over jobs, huisvesting of instanties. Instrumentele hulp komt vooral via zwakke banden met andere groepen."],
-["H7","Mensen uit kwetsbare sociaal-economische groepen beschikken over veel bonding én bridging sociaal kapitaal.","Niet juist. Vaak wel bonding, weinig bridging. Net dat gebrek maakt vooruitkomen (getting ahead) moeilijk. Initiatieven zoals Mama Mundi proberen bewust bridging te creëren."],
-["H7","Relatieve deprivatie kan net zo goed voorkomen bij een miljonair als bij een dakloze.","Juist. Relatieve deprivatie (Merton) hangt af van de comparatieve referentiegroep, niet van de absolute situatie."],
-["H7","We hebben sterke banden meer nodig dan zwakke banden.","Genuanceerd. Sterke banden geven emotionele steun (bonding). Zwakke banden brengen informatie en kansen (strength of weak ties, bridging). Je hebt beide nodig, voor verschillende doelen."],
-["H11","Als je maar wil en je voldoende inzet, dan geraak je uit de armoede.","Niet juist. Dit is het perspectief van individuele schuld (blaming the victim). Armoede is volgens Vranken een netwerk van uitsluitingen dat niet op eigen kracht te overbruggen is. Institutionele en dispositionele drempels, het mattheuseffect en maatschappelijke oorzaken (conjunctuur, ordening van de samenleving) spelen mee."],
-["H11","Mensen met een armoederisico hebben een lagere functionele gezondheid.","Juist. Armoede is een netwerk van uitsluitingen over meerdere levensdomeinen: slechte huisvesting, energiearmoede, stress en uitgestelde zorg werken door op gezondheid. Omgekeerd kan slechte gezondheid ook tot armoede leiden (individueel ongeval)."],
-["H11","Degelijke kinderopvang kan meer doen dan hoge uitkeringen.","Verdedigbaar. Kinderopvang is een structurele interventie: ouders kunnen werken (werkarme gezinnen zakken anders verder weg) en kinderen krijgen vroeg stimulerende secundaire socialisatie, wat gelijke kansen vergroot. Uitkeringen blijven nodig: zonder sociale transfers zou 53% in een armoederisico leven. Beide zijn complementair."],
-["H11","Er is meer liefdadigheid nodig voor mensen in armoede.","Genuanceerd. Liefdadigheid is warme solidariteit en een niet-structurele interventie: ze lenigt nood maar verandert de oorzaken niet. Structurele interventies op systemisch niveau pakken de breuklijnen zelf aan. Liefdadigheid kan ook afhankelijkheid en schaamte creëren."]
+["H1","Volgens Mills bestaat de sociologische verbeelding uit drie componenten: geschiedenis, biografie en sociale structuur.",1,"Juist. Sociologische verbeelding is het bewustzijn dat je persoonlijke ervaring verband houdt met de samenleving. Om dat verband te zien, kijk je naar je eigen levensverhaal (biografie), naar het historische moment waarin je leeft en naar de structuren waarin je zit."],
+["H1","De sociologische verbeelding betekent dat je problemen vooral verklaart vanuit de keuzes en eigenschappen van het individu.",0,"Fout. Het is net omgekeerd. Mills vraagt je om een persoonlijke ervaring te verbinden met geschiedenis en sociale structuur. Wie enkel naar het individu kijkt, verklaart een maatschappelijk patroon als een persoonlijk falen."],
+["H1","Volgens Berger en Luckmann is de samenleving een menselijk product, een objectieve werkelijkheid én is de mens een sociaal product.",1,"Juist. Dat zijn de drie zijden van de magische driehoek. Mensen maken samen regels en instellingen, die zich daarna als een objectieve werkelijkheid opdringen, en die werkelijkheid vormt op haar beurt de mens."],
+["H1","Volgens Berger en Luckmann is de samenleving een objectieve werkelijkheid en dus niet door mensen gemaakt.",0,"Fout. De samenleving is ook een menselijk product. Ze voelt als een vaststaande werkelijkheid, maar mensen hebben de regels en instellingen samen gemaakt. De drie zijden horen samen."],
+["H1","Een Rolex is een statussymbool omdat ze niet functioneel gebruikt wordt, maar verwijst naar rijkdom, macht of prestige.",1,"Juist. Een statussymbool wijst op status. Een horloge dat enkel dient om de tijd te lezen is functioneel. Een Rolex of de lidkaart van een luxegym toont vooral wie je bent in de sociale ladder."],
+["H1","In een geïndividualiseerde samenleving verdwijnen sociale problemen omdat iedereen zelf verantwoordelijkheid neemt.",0,"Fout. Een geïndividualiseerde samenleving heeft drie gevolgen: problemen worden gepsychologiseerd, er ontstaat een voedingsbodem voor totalitaire systemen en de solidariteit verdwijnt. De problemen verdwijnen niet, ze worden enkel als persoonlijk probleem gezien."],
+["H1","Dat zelfdoding in Vlaanderen vaker voorkomt bij lager opgeleiden, werklozen, alleenstaanden en mannen, toont dat een persoonlijk drama ook sociale patronen heeft.",1,"Juist. Het cijfer verschilt per groep, dus het is niet louter toeval of individuele aanleg. Durkheim zocht in Le suicide net de samenhang in de maatschappij."],
+["H1","Durkheim toonde in Le suicide aan dat zelfdoding enkel door psychische problemen van het individu verklaard kan worden.",0,"Fout. Durkheim zocht de samenhang in de maatschappij. Hij toonde aan dat zelfdoding patronen volgt die met sociale integratie en regulering te maken hebben."],
+["H1","Sociale fenomenen zijn contingent maar niet arbitrair.",1,"Juist. Contingent wil zeggen dat het ook anders had kunnen lopen. Niet arbitrair wil zeggen dat het niet willekeurig is: er zijn redenen en patronen waarom het zo is gelopen."],
+["H1","SES, de sociaaleconomische status, wordt enkel gemeten via inkomen.",0,"Fout. SES wordt gemeten via onderwijsniveau, beroep én inkomen."],
+
+["H2","De middenklasse haalt meer voordeel uit overheidsuitgaven voor onderwijs, zorg en cultuur dan de lagere inkomens voor wie ze bedoeld zijn. Dat heet het mattheuseffect.",1,"Juist. Het mattheuseffect is een pervers effect: wie al meer heeft, krijgt er nog meer bij. De maatregel bereikt zijn doelgroep minder goed dan bedoeld."],
+["H2","Een pervers effect is een neveneffect dat de oorspronkelijke bedoeling van een handeling versterkt.",0,"Fout. Een pervers effect is een gevolg dat ingaat tegen de oorspronkelijke bedoeling van een handeling."],
+["H2","Een hoog inschrijvingsgeld is een institutionele drempel.",1,"Juist. Een institutionele drempel zit in regels of organisaties: kosten, formulieren, openingsuren."],
+["H2","'Hoger onderwijs is niets voor mensen zoals ik' is een voorbeeld van een institutionele drempel.",0,"Fout. Dit is een dispositionele drempel. Die zit in de persoon zelf: houding, zelfbeeld. Een institutionele drempel zit in de regels of in de organisatie."],
+["H2","Een belangenconflict gaat over schaarse sociale goederen. Een waardenconflict vertrekt vanuit de overtuiging dat je moreel gelijk hebt.",1,"Juist. Bij een belangenconflict kan je onderhandelen of verdelen. Bij een waardenconflict zit het conflict in de overtuiging zelf, en dat is veel moeilijker te bemiddelen."],
+["H2","Een staking is een voorbeeld van een latent conflict.",0,"Fout. Een staking is open en zichtbaar en dus een manifest conflict. Een latent conflict sluimert onderhuids."],
+["H2","Structurele solidariteit zie je in de sociale zekerheid, warme solidariteit in acties en vrijwilligerswerk.",1,"Juist. Warme solidariteit is spontaan en persoonlijk. Structurele solidariteit is georganiseerd en hangt samen met een doorgedreven arbeidsdeling."],
+["H2","Gelijkheid bij aankomst betekent dat iedereen bij de start dezelfde rechten heeft.",0,"Fout. Dat is gelijkheid bij de start. Bij gelijkheid bij aankomst zijn er continu transfers van inkomen en vermogen, zodat de uitkomst gelijker wordt."],
+["H2","Een functioneel conflict kan bijdragen aan groei of continuïteit, een disfunctioneel conflict blokkeert het zoeken naar oplossingen.",1,"Juist. Een conflict is dus niet altijd slecht. Een discussie die een team scherper maakt is functioneel. Een ruzie waarin niemand nog luistert is disfunctioneel."],
+["H2","Bij gelijke kansen krijgt iedereen exact dezelfde middelen en doet de overheid niets meer.",0,"Fout. Bij gelijke kansen krijgt niet iedereen gelijke middelen. De overheid treedt voortdurend sturend op om de startpositie bij te sturen."],
+
+["H3","Comte wordt de vader van de sociologie genoemd en wilde van verschijnselen naar algemene wetten gaan, wat hij 'physique sociale' noemde.",1,"Juist. Comte was een kind van zijn tijd: de Franse samenleving was na de Revolutie ontwricht en hij zocht orde en wetmatigheid."],
+["H3","Comte wilde vooral de betekenis begrijpen die mensen aan hun handelen geven.",0,"Fout. Dat is de verstehende methode van Weber. Comte zocht algemene wetten, in de stijl van de natuurwetenschappen."],
+["H3","Volgens Weber is de mens meer dan een homo economicus, daarom gaat het in de sociale wetenschappen om kwalitatieve schakeringen.",1,"Juist. Mensen handelen niet enkel rationeel en winstgericht. Je moet begrijpen welke betekenis zij aan hun handelen geven (verstehen)."],
+["H3","Sociologische inzichten zijn universeel en gelden altijd, net zoals natuurwetten.",0,"Fout. Natuurwetten zijn universeel. De samenleving is het resultaat van collectief handelen en verandert, bewust door beleid en onbewust. Sociologische inzichten gelden dus in een bepaalde tijd en context."],
+["H3","Sociologisch onderzoek kan de werkelijkheid zelf beïnvloeden, via een self-fulfilling of self-destroying prophecy.",1,"Juist. Wie een voorspelling over de samenleving publiceert, kan het gedrag van mensen veranderen. Daardoor kan de voorspelling uitkomen of juist tenietgaan. Dat is een reden waarom sociologie geen natuurwetenschap is."],
+["H3","De samenleving verandert uitsluitend onbewust.",0,"Fout. De samenleving verandert zowel bewust, door beleid, als onbewust."],
+
+["H4","Selectieve waarneming wordt onder meer beïnvloed door belangen, informatie, onderwijs en voorkeur of afkeer.",1,"Juist. Er zijn vijf factoren: fysische en sociale beperkingen, belangen, informatie, onderwijs, en voorkeur of afkeer. Ze vormen samen de bril waardoor je kijkt."],
+["H4","Een stereotype is altijd negatief.",0,"Fout. Een stereotype is een gefixeerde, vereenvoudigde voorstelling over een groep die niet op feiten gebaseerd is. Ze kan positief of negatief zijn."],
+["H4","Een stereotype is een gefixeerde, vereenvoudigde voorstelling over (leden van) een groep die niet gebaseerd is op feiten.",1,"Juist. Het probleem is niet enkel dat ze vereenvoudigt, maar dat ze niet op feiten berust en daarom moeilijk bijgesteld wordt."],
+["H4","Het pygmalioneffect is een self-destroying prophecy.",0,"Fout. Het pygmalioneffect is een self-fulfilling prophecy: de verwachtingen van leerkrachten beïnvloeden de schoolprestaties van leerlingen, waardoor de verwachting uitkomt."],
+["H4","Volgens de contacthypothese vermindert meer contact met een groep de vooroordelen over die groep.",1,"Juist. Positieve of negatieve houdingen zijn sociaal bepaald, en contact kan ze bijsturen."],
+["H4","Een meting is betrouwbaar als je meet wat je wil meten.",0,"Fout. Dat is validiteit. Betrouwbaar betekent dat herhaling hetzelfde resultaat geeft. Representatief betekent dat de groep de populatie weerspiegelt."],
+["H4","Wetenschappelijke kennis moet representatief, betrouwbaar en valide zijn.",1,"Juist. Representatief: de groep weerspiegelt de populatie. Betrouwbaar: herhaling geeft dezelfde resultaten. Valide: je meet wat je wil meten."],
+["H4","Een referentiekader is voortdurend in beweging en bevat geen stereotypes.",0,"Fout. Een referentiekader is relatief stabiel en stereotypes maken er deel van uit. Het stuurt verdere waarnemingen selectief."],
+["H4","Taal is nooit neutraal: framing stelt een sociaal fenomeen in een bepaald kader voor.",1,"Juist. Framing dient een politieke, sociale of economische agenda. Of je spreekt van 'werkzoekenden' of 'profiteurs', maakt uit voor hoe het fenomeen wordt gezien."],
+["H4","Cognitieve dissonantie is het ongemak dat je voelt wanneer informatie botst met je overtuiging.",1,"Juist. Mensen lossen dat vaak op door de informatie te negeren of te herinterpreteren, in plaats van hun overtuiging aan te passen. Dat versterkt selectieve waarneming."],
+
+["H5","Bij paradigmatisch pluralisme bestaan meerdere paradigma's naast elkaar.",1,"Juist. Volgens Kuhn groeit wetenschap via de strijd tussen referentiekaders. Een paradigma is een combinatie van uitgangspunten, theorie en onderzoeksmethodes."],
+["H5","Individueel determinisme stelt dat ons handelen volledig bepaald wordt door de structuren waarin we leven.",0,"Fout. Dat is structureel determinisme. Individueel determinisme stelt dat individuen volledig vrij zijn en door geen enkele structuur gestuurd worden."],
+["H5","Een self-fulfilling prophecy is een verwachting die tot gedrag leidt waardoor ze uitkomt.",1,"Juist. Voorbeeld: experts voorspellen een beursstijging, mensen kopen aandelen en de koers stijgt echt."],
+["H5","Een self-destroying prophecy is een verwachting die tot gedrag leidt waardoor ze uitkomt.",0,"Fout. Dat is een self-fulfilling prophecy. Bij een self-destroying prophecy leidt de verwachting tot gedrag waardoor ze tenietgaat, zoals iedereen die naar de rustige derde verdieping gaat, waardoor het er niet meer rustig is."],
+["H5","Bij Mead is het MIJ de maatschappij in mezelf en het IK het spontane zelfbesef.",1,"Juist. Het MIJ is het geïnternaliseerde beeld van de verwachtingen van anderen. Het IK is de spontane reactie daarop."],
+["H5","Volgens het looking-glass self hangt je zelfbeeld niet af van wat anderen van je denken.",0,"Fout. Je wordt jezelf in de ogen van de ander. Je zelfbeeld ontstaat via hoe je denkt dat anderen je zien."],
+["H5","Een manifeste functie is bedoeld, een latente functie is onbedoeld.",1,"Juist. Dit onderscheid komt van Merton. Een disfunctie is wat het systeem tegenwerkt."],
+["H5","Een disfunctie is een functie die bijdraagt tot het voortbestaan van het systeem.",0,"Fout. Een disfunctie werkt het systeem tegen. Functies dragen bij tot het voortbestaan van het systeem."],
+["H5","Marx ziet de strijd tussen burgerij en proletariaat als een zero-sum game.",1,"Juist. Wat de ene klasse wint, verliest de andere. De arbeider raakt daarbij vervreemd van zijn werk."],
+["H5","Volgens Mills zijn politieke partijen en vakbonden de ware machthebbers.",0,"Fout. Volgens C. Wright Mills (1956) zijn de ondernemingen, het leger en de federale administratie de ware machthebbers."],
+["H5","Bij sociale ruil bepalen de betrokkenen zelf de waarde, en gaat het om vertrouwen en de verwachting van wederkerigheid.",1,"Juist. Economische ruil verloopt via de markt, met regels en een vaste tegenprestatie. Sociale ruil niet."],
+["H5","Etnomethodologie bestudeert vooral de geschreven wetten van een samenleving.",0,"Fout. De etnomethodologie bestudeert de ongeschreven regels van het alledaagse. Ze sluit aan bij het symbolisch interactionisme."],
+["H5","Het structuurfunctionalisme ziet de samenleving als een organisme waarvan de deelsystemen evenwicht nastreven.",1,"Juist. De deelsystemen dragen bij tot het voortbestaan van het systeem."],
+
+["H6","Ook niet-handelen kan sociaal handelen zijn.",1,"Juist. Sociaal handelen is handelen dat zinvol betrokken is op dat van anderen. Een bewuste weigering om te antwoorden is dus ook sociaal handelen."],
+["H6","Volgens Weber komt traditioneel handelen voort uit gevoel.",0,"Fout. Traditioneel handelen komt voort uit gewoonte. Affectief handelen komt voort uit gevoel. Doelrationeel gaat om efficiëntie en waarderationeel om de waarde van het handelen zelf."],
+["H6","We gedragen ons in het publiek (frontstage) anders dan in privé (backstage).",1,"Juist. Op de frontstage speel je de rol die verwacht wordt. Backstage kan je uit je rol vallen."],
+["H6","De intieme zone gaat tot 1 meter.",0,"Fout. De intieme zone gaat tot 30 cm, de persoonlijke zone van 30 cm tot 1 m, de sociale zone van 1 tot 4 m en de publieke zone begint vanaf 4 m."],
+["H6","Een diploma is een verworven positie, je geslacht is een toegewezen positie.",1,"Juist. Een toegewezen positie krijg je op basis van kenmerken waar je geen greep op hebt. Een verworven positie bereik je door eigen inspanning."],
+["H6","Bij statusincongruentie hebben iemands posities allemaal dezelfde status.",0,"Fout. Statusincongruentie betekent dat iemands posities een uiteenlopende status hebben, zoals een hoogopgeleide nieuwkomer die als schoonmaker werkt."],
+["H6","'Moet' verwijst naar wetten, 'kan' naar gewoontes of folkways en 'hoort' naar zeden of mores.",1,"Juist. Hoe zwaarder de norm, hoe zwaarder de sanctie bij overtreding."],
+["H6","Een uniform is een statussymbool.",0,"Fout. Een uniform is een rolattribuut: het dient om iemands positie snel te herkennen. Een statussymbool verwijst naar rijkdom, macht of prestige en dient om afstand te bewaren."],
+["H6","Statusangst is onzekerheid over het behoud van een verworven status.",1,"Juist. Wie iets heeft bereikt, kan het ook weer verliezen en vreest dat."],
+["H6","Een student die moet studeren voor een examen terwijl hij als dochter op een familiefeest verwacht wordt, heeft een intern rolconflict.",0,"Fout. Het gaat om twee posities (student en dochter) met botsende verwachtingen. Dat is een extern rolconflict. Bij een intern rolconflict botsen de verwachtingen binnen één positie, zoals een leerkracht die streng moet evalueren én motiveren."],
+["H6","Doxing is het online openbaar maken van persoonlijke informatie om iemand te intimideren.",1,"Juist. Het gaat niet over het verspreiden van roddels of valse geruchten, maar over het openbaar maken van persoonlijke gegevens."],
+
+["H7","Een collectiviteit heeft gedeelde waarden, maar geen interactie.",1,"Juist. Voorbeeld: de Marokkaanse gemeenschap in Antwerpen of leden van een vakbond. Een primaire groep heeft beide, een samenzijn enkel interactie en een sociale categorie geen van beide."],
+["H7","Een primaire groep heeft interactie, maar geen gedeelde waarden.",0,"Fout. Een primaire groep heeft interactie én gedeelde waarden. Interactie zonder gedeelde waarden is een samenzijn, zoals het publiek op een concert."],
+["H7","Bonding helpt je rondkomen (getting by), bridging helpt je vooruit (getting ahead).",1,"Juist. Bonding zijn sterke banden in een homogene groep. Bridging zijn banden met andere groepen."],
+["H7","Mensen uit kwetsbare sociaal-economische groepen beschikken over veel bonding én bridging sociaal kapitaal.",0,"Fout. Vaak wel bonding, weinig bridging. Net dat gebrek maakt vooruitkomen (getting ahead) moeilijk. Initiatieven zoals Mama Mundi proberen bewust bridging te creëren."],
+["H7","Mensen in armoede hebben instrumenteel gezien minder aan hun onmiddellijke omgeving.",1,"Juist. Hun netwerk is vaak homogeen: veel bonding, weinig bridging. Wie in dezelfde situatie zit, heeft minder toegang tot informatie over jobs, huisvesting of instanties."],
+["H7","We hebben sterke banden meer nodig dan zwakke banden.",0,"Fout. Je hebt beide nodig, voor verschillende doelen. Sterke banden geven emotionele steun (bonding). Zwakke banden brengen informatie en kansen van buiten je kring (strength of weak ties). Geen van beide is dus 'meer' nodig."],
+["H7","Relatieve deprivatie kan net zo goed voorkomen bij een miljonair als bij een dakloze.",1,"Juist. Volgens Merton hangt relatieve deprivatie af van de comparatieve referentiegroep, niet van de absolute situatie."],
+["H7","Met een normatieve referentiegroep vergelijk je je om je eigen situatie te beoordelen.",0,"Fout. Dat is een comparatieve referentiegroep. De normen van een normatieve referentiegroep sturen je gedrag."],
+["H7","Anticiperende socialisatie is het overnemen van de normen van een groep waartoe je wil behoren.",1,"Juist. In een open samenleving is dat een voordeel en een goede zaak voor het ruimere samenlevingsverband."],
+["H7","Volgens Sumner zijn we toleranter voor de zij-groep dan voor de wij-groep.",0,"Fout. We zijn toleranter voor onze eigen groep (in-group). Dat leidt tot stereotypes en etnocentrisme tegenover de out-group."],
+["H7","Nieuwe sociale bewegingen na 1960 hebben vooral economische thema's zoals loon en arbeidsvoorwaarden.",0,"Fout. Hun thema's zijn postmaterialistisch: vrede, samenleven, minderheden, vrouwenrechten, dierenrechten en milieu."],
+["H7","Een sociale beweging is een collectieve actie rond een maatschappelijk thema, buiten de politieke kanalen.",1,"Juist. Ze streeft naar verandering of naar behoud."],
+
+["H8","Cultuur is een samenhangend geheel van waarden, normen, verwachtingen en doeleinden, doorgegeven via socialisatie.",1,"Juist. Ze wordt gedragen door samenlevingsverbanden."],
+["H8","Waarden zijn concrete gedragsregels, normen zijn algemene principes.",0,"Fout. Het is omgekeerd. Waarden zijn algemene, collectieve principes. Normen zijn concrete gedragsregels die waarden invullen."],
+["H8","Bij cultural lag ontwikkelen de materiële en de immateriële cultuur zich aan een verschillend tempo.",1,"Juist. Daardoor zijn ze niet meer op elkaar afgestemd, bijvoorbeeld bij privacy of genetische manipulatie."],
+["H8","Bij folkways is een overtreding ontwrichtend en goed afdwingbaar.",0,"Fout. Dat geldt voor mores. Folkways zijn vrijblijvender en minder afdwingbaar, en een overtreding is minder ontwrichtend."],
+["H8","Juridische controle verloopt via wetten met formele sancties, sociale controle is vrijblijvender en verloopt via de omgeving.",1,"Juist. Een boete is juridische controle. Een afkeurende blik is sociale controle."],
+["H8","Habitus is de bewuste keuze van je smaak en leefstijl.",0,"Fout. Habitus (Bourdieu) zijn diepgewortelde, onbewuste waarnemings- en waarderingsschema's. Die tonen zich wel in je smaak, leefstijl en praktijken."],
+["H8","Cultureel kapitaal kan geobjectiveerd zijn (cultuurgoederen), geïncorporeerd (Bildung) of geïnstitutionaliseerd.",1,"Juist. Bourdieu toont dat cultuur ook materieel is."],
+["H8","Een subcultuur is een progressieve fractie van de samenleving, een tegencultuur wijkt op sommige onderdelen af van de dominante cultuur.",0,"Fout. Het is omgekeerd. Een subcultuur wijkt op sommige onderdelen af van de dominante cultuur. Een tegencultuur is een progressieve fractie, links of rechts."],
+["H8","Volgens Vertovec groeit superdiversiteit in aantal, raakt ze steeds meer versnipperd en wordt ze normaal.",1,"Juist. Dat zijn de drie evoluties die hij beschrijft."],
+["H8","Generatie Z loopt van 1946 tot 1964.",0,"Fout. Dat is de babyboom. Generatie X loopt van 1965 tot 1980, generatie Y van 1981 tot 1992 en generatie Z van 1992 tot 2016."],
+["H8","Het indelen van nationale culturen volgens Hofstede kan tot stereotypering leiden.",1,"Juist. Wie een cultuur in categorieën onderbrengt, loopt het risico mensen te herleiden tot hun nationaliteit."],
+["H8","Volgens Mohanty is de derdewereldvrouw een actieve, mondige en diverse groep die geen hulp nodig heeft.",0,"Fout. Mohanty verzet zich tegen het westerse beeld van de 'derdewereldvrouw': een object, immatuur, deel van een homogene groep en iemand die gered moet worden door ontwikkelingswerk. Haar kritiek is dat dit beeld niet klopt."],
+["H8","Bij transmigratie is migratie niet langer lineair, van A naar B.",1,"Juist. Mensen leven en bewegen tussen meerdere plaatsen."],
+
+["H9","Socialisatie is cultuuroverdracht op microniveau, acculturatie is cultuuroverdracht op macroniveau.",1,"Juist. Socialisatie gaat over individuen en groepen, acculturatie over culturen die elkaar ontmoeten."],
+["H9","Primaire socialisatie gebeurt in formele organisaties zoals de school.",0,"Fout. Primaire socialisatie gebeurt onbewust in het gezin. Secundaire gebeurt in formele organisaties, tertiaire via media en online."],
+["H9","Het hidden curriculum is wat je op school onbedoeld leert, zoals stilzitten en gezag aanvaarden.",1,"Juist. Het hoort bij de secundaire socialisatie, net als overgangsrituelen."],
+["H9","Een boete is een interne negatieve sanctie.",0,"Fout. Een boete is een externe negatieve sanctie. Een interne negatieve sanctie is een schuldgevoel."],
+["H9","Een bediende die stipt alle regels volgt maar niets meer nastreeft, reageert op anomie met ritualisme.",1,"Juist. Bij ritualisme blijven de middelen, maar het doel wordt losgelaten."],
+["H9","Primaire deviantie is de reactie op het label dat de omgeving geeft.",0,"Fout. Primaire deviantie is de normovertreding zelf. Secundaire deviantie volgt op het label, met het risico op een deviant zelfbeeld."],
+["H9","Volgens Durkheim bevestigt deviantie de norm symbolisch (schandpaaleffect).",1,"Juist. Ze heeft ook nog twee andere functies: ze stimuleert conformisme en zorgt voor sociale verandering en innovatie."],
+["H9","Bij een repressief opvoedingspatroon gebruiken ouders vooral positieve en symbolische sancties.",0,"Fout. Dat is het participatieve patroon. Repressieve opvoeding gebruikt negatieve en materiële sancties en houdt het kind afhankelijk."],
+["H9","Een participatief opvoedingspatroon is kindgericht: ouders proberen aan te voelen wat het kind wenst.",1,"Juist. De communicatie is verbaal en interactief en zelfstandigheid wordt gestimuleerd."],
+["H9","De overgangszone bij deviantie is kleiner bij centrale spelregels zoals wetten en zeden.",1,"Juist. Bij minder belangrijke regels, zoals gewoonten, is de marge groter."],
+["H9","Differentiële socialisatie betekent dat jongens en meisjes dezelfde verwachtingen en normen meekrijgen.",0,"Fout. Socialisatie is genderspecifiek. Jongens en meisjes krijgen andere verwachtingen, normen en waarden mee, wat kan leiden tot horizontale en verticale segregatie, zoals het glazen plafond."],
+["H9","Socialisatie disciplineert je met spelregels en orde, maar emancipeert je ook.",1,"Juist. Dat is het Januskop van socialisatie."],
+["H9","Blaming the victim hoort bij het perspectief van individuele schuld.",1,"Juist. Het slachtoffer zelf de schuld geven hangt samen met labeling en een deviant zelfbeeld."],
+
+["H11","Als je maar wil en je voldoende inzet, dan geraak je uit de armoede.",0,"Fout. Dit is het perspectief van individuele schuld (blaming the victim). Armoede is volgens Vranken een netwerk van uitsluitingen dat niet op eigen kracht te overbruggen is. Institutionele en dispositionele drempels, het mattheuseffect en maatschappelijke oorzaken spelen mee."],
+["H11","Mensen met een armoederisico hebben een lagere functionele gezondheid.",1,"Juist. Armoede is een netwerk van uitsluitingen over meerdere levensdomeinen: slechte huisvesting, energiearmoede, stress en uitgestelde zorg werken door op gezondheid. Omgekeerd kan slechte gezondheid ook tot armoede leiden (individueel ongeval)."],
+["H11","Degelijke kinderopvang kan meer doen dan hoge uitkeringen.",1,"Juist, want de stelling zegt 'kan'. Kinderopvang is een structurele interventie: ouders kunnen werken en kinderen krijgen vroeg stimulerende secundaire socialisatie. Uitkeringen blijven nodig: zonder sociale transfers zou 53% in een armoederisico leven. Beide zijn complementair."],
+["H11","Er is meer liefdadigheid nodig om armoede op te lossen.",0,"Fout. Liefdadigheid is warme solidariteit en een niet-structurele interventie: ze lenigt de nood maar verandert de oorzaken niet. Structurele interventies pakken de breuklijnen zelf aan. Liefdadigheid kan ook afhankelijkheid en schaamte creëren."],
+["H11","Armoede is volgens Vranken in de eerste plaats een tekort aan inkomen.",0,"Fout. Armoede is een netwerk van sociale uitsluitingen over meerdere levensdomeinen. Het scheidt mensen van de aanvaarde leefpatronen, en ze kunnen die kloof niet op eigen kracht overbruggen."],
+["H11","Bij uitsluiting zijn er een breuklijn en onderschikking samen.",1,"Juist. Bij differentiatie is er geen van beide, bij ongelijkheid enkel onderschikking en bij fragmentering enkel een breuklijn."],
+["H11","Bij differentiatie is er onderschikking, maar geen breuklijn.",0,"Fout. Bij differentiatie is er geen breuklijn en geen onderschikking. Onderschikking zonder breuklijn is ongelijkheid."],
+["H11","De rijkste 10% van de Belgen bezit bijna de helft van het nettovermogen.",1,"Juist. De minst vermogende 50% bezit 8,8%."],
+["H11","Wilkinson en Pickett tonen dat er in rijke landen met meer ongelijkheid minder volwassenen obees zijn.",0,"Fout. In The Spirit Level (2009) tonen ze het omgekeerde: in rijke landen met meer ongelijkheid zijn er méér volwassenen obees."],
+["H11","Bij standen erf je je plaats, bij klassen verwerf je ze.",1,"Juist. Standen hebben een theologische basis en draaien om grond. Klassen zijn economisch en draaien om kapitaal, en mobiliteit is er mogelijk."],
+["H11","In een kastensysteem is sociale mobiliteit mogelijk.",0,"Fout. Kasten zijn religieus, je erft je kaste en er is geen mobiliteit. Bij standen is mobiliteit uitzonderlijk, bij klassen mogelijk."],
+["H11","Marx beschrijft de overgang van klasse-an-sich naar klasse-für-sich als het bewustzijn dat een groep belangen deelt.",1,"Juist. Een klasse-an-sich deelt een positie. Een klasse-für-sich weet dat ze die positie deelt en handelt daarnaar."],
+["H11","Weber onderscheidt enkel klassen, en geen standen of partijen.",0,"Fout. Weber maakt een onderscheid tussen klasse, stand en partij. Hij heeft het ook over sociale sluiting."],
+["H11","Er zijn vijf soorten breuklijnen: structurele, relationele, institutionele, ruimtelijke en maatschappelijke.",1,"Juist. Een voorbeeld van een ruimtelijke breuklijn is een wijk zonder goede bus, scholen of winkels naast een wijk die alles heeft."],
+
+["H12","Een verpleegkundige die van het ene naar het andere ziekenhuis gaat, maakt horizontale mobiliteit mee.",1,"Juist. Je verandert van positie zonder te stijgen of te dalen. Verticale mobiliteit is stijgen (opwaarts) of dalen (neerwaarts) op de sociale ladder."],
+["H12","Intergenerationele mobiliteit vergelijkt je huidige positie met een eerdere positie in je eigen loopbaan.",0,"Fout. Dat is intragenerationele mobiliteit, bijvoorbeeld van kassamedewerker naar winkelmanager. Intergenerationeel vergelijkt je positie met die van je ouders."],
+["H12","Gezag is gerechtvaardigde beïnvloeding: de leden schikken zich naar legitieme gezagdragers.",1,"Juist. Gezag is dus aanvaard. Macht werkt ook tegen je wil in."],
+["H12","Rationeel-legaal gezag is gebaseerd op de uitzonderlijke persoonlijkheid van de leider.",0,"Fout. Dat is charismatisch gezag. Rationeel-legaal gezag is gebaseerd op regels en wetten en verbonden aan een functie, zoals een directeur of politieagent. Traditioneel gezag is gebaseerd op traditie en gewoonte."],
+["H12","Volgens Weber kan macht ook tegen de wil van anderen in werken.",1,"Juist. Macht is wanneer je de handelingsmogelijkheden van andere actoren kan beperken en ze op een bepaalde manier kan doen handelen, zelfs tegen hun wil in."],
+["H12","Macht is gerechtvaardigd en aanvaard, gezag werkt ook tegen je wil in.",0,"Fout. Het is omgekeerd. Gezag is gerechtvaardigd en aanvaard. Macht werkt ook tegen je wil in."],
+["H12","Diploma's, kennis en prestige horen bij de culturele machtsbron.",1,"Juist. De vier machtsbronnen zijn politiek (wetten), economisch (geld, bezit), sociaal (netwerken) en cultureel (kennis, diploma's, prestige)."],
+["H12","Geld, bezit en productiemiddelen horen bij de sociale machtsbron.",0,"Fout. Dat is de economische machtsbron. Sociale macht zit in netwerken en relaties."],
+["H12","Bij normatieve beïnvloeding pas je je aan om erbij te horen of afkeuring te vermijden.",1,"Juist. Bij informationele beïnvloeding neem je iets over omdat je denkt dat de ander het beter weet."],
+["H12","Bij informationele beïnvloeding pas je je aan om afkeuring te vermijden.",0,"Fout. Dat is normatieve beïnvloeding. Informationeel: je neemt iets over omdat je denkt dat de ander het beter weet."],
+["H12","Galbraith ziet machtsgroepen die elkaar in evenwicht houden, een pluralistisch model van checks and balances.",1,"Juist. Mills denkt net het omgekeerde: een ondoordringbare toplaag van economische, politieke en militaire elite."],
+["H12","Volgens Mills houden verschillende machtsgroepen elkaar in evenwicht.",0,"Fout. Dat is Galbraith. Mills (The Power Elite) beschrijft een ondoordringbare toplaag van economische, politieke en militaire elite. Bourdieu benadrukt de gedeelde belangen en gedeelde habitus."],
+["H12","Ook in een open samenleving bestaan grenzen aan de verticale sociale mobiliteit.",1,"Juist. Het opleidingsniveau van de moeder bepaalt bijvoorbeeld mee of kinderen naar het hoger onderwijs gaan."],
+["H12","Privileges zijn voordelen die mensen hebben omwille van sociale structuren zoals klasse, gender, etniciteit of nationaliteit.",1,"Juist. Privileges voelen vaak vanzelfsprekend aan. Ze kunnen zich cumuleren: cultureel, interpersoonlijk, structureel en in de publieke ruimte."]
 ];
-document.getElementById('stellingen').innerHTML=ST.map(s=>`<details><summary><span class="mut small">${s[0]}</span> ${s[1]}</summary><p style="margin-top:8px">${s[2]}</p></details>`).join('');
+
+const slSt=st.get('stl',{});let slF='all',slOrd=null;
+function slHash(t){let h=5381;for(let k=0;k<t.length;k++)h=((h<<5)+h+t.charCodeAt(k))|0;return 'x'+(h>>>0).toString(36)}
+ST.forEach(x=>{x.id=slHash(x[1])});
+const slBox=document.getElementById('stellingen');
+function slRender(){
+const chs=[...new Set(ST.map(x=>x[0]))];
+document.getElementById('slFil').innerHTML=['all',...chs].map(c=>`<button data-f="${c}" class="${slF===c?'pri':''}">${c==='all'?'Alle':c}</button>`).join('');
+let list=ST.filter(x=>slF==='all'||x[0]===slF);
+if(slOrd)list=list.slice().sort((x,y)=>slOrd[x.id]-slOrd[y.id]);
+const ans=list.filter(x=>slSt[x.id]!=null),good=ans.filter(x=>(slSt[x.id]===1)===(x[2]===1)).length;
+document.getElementById('slScore').textContent=`${ans.length} van ${list.length} beantwoord, ${good} goed`;
+slBox.innerHTML=list.map(x=>{const a=slSt[x.id],has=a!=null,ok=has&&((a===1)===(x[2]===1));
+const bt=(v,l,ic)=>{let c='';if(has){if(x[2]===v)c='good';else if(a===v)c='wrong'}return `<button data-a="${v}" data-id="${x.id}" class="${c}" ${has?'aria-disabled="true"':''}>${has&&x[2]===v?'\u2713 ':(has&&a===v?'\u2717 ':'')}${l}</button>`};
+return `<article class="stel ${has?(ok?'ok':'no'):''}"><span class="stCh">${x[0]}</span><p class="stQ">${x[1]}</p><div class="stB">${bt(1,'Juist')}${bt(0,'Fout')}</div>${has?`<div class="stA" role="status"><p class="stV">${ok?'Goed.':'Niet juist.'} De stelling is ${x[2]===1?'juist':'fout'}.</p><p>${x[3].replace(/^(Juist|Fout)\.\s*/,'')}</p><button class="stX" data-w="${x.id}">Antwoord wissen</button></div>`:''}</article>`}).join('')||'<p class="mut">Geen stellingen voor deze keuze.</p>'}
+slBox.addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(w){delete slSt[w.dataset.w];st.set('stl',slSt);slRender();return}const b=e.target.closest('button[data-a]');if(!b||slSt[b.dataset.id]!=null)return;slSt[b.dataset.id]=+b.dataset.a;st.set('stl',slSt);slRender();const art=slBox.querySelector(`button[data-id="${b.dataset.id}"]`);if(art)art.closest('.stel').scrollIntoView({block:'nearest'})});
+document.getElementById('slFil').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;slF=b.dataset.f;slRender()});
+document.getElementById('slMix').onclick=()=>{const o={};ST.map(x=>x.id).sort(()=>Math.random()-.5).forEach((id,k)=>o[id]=k);slOrd=o;slRender()};
+document.getElementById('slReset').onclick=()=>{Object.keys(slSt).forEach(k=>delete slSt[k]);st.set('stl',slSt);slRender()};
+slRender();
 
 const fb={a:{actor:"Er zitten actor-elementen in (zelfzorg, controle, persoonlijke motivatie), maar het artikel verklaart sporten vooral vanuit maatschappelijke patronen: statussymbolen, sociale ladder, zichtbaarheidscultuur. Kijk nog eens naar de structuurkant.",struct:"Juist. Het artikel zoekt de verklaring in de samenleving: de verschuiving van materiële statussymbolen naar het lichaam, rangschikking op de sociaal-economische ladder, de zichtbaarheidscultuur van sociale media."},b:{cons:"Er is wel een gedeelde norm (fit is goed), maar het artikel draait rond onderscheid: wie geld, kennis en tijd heeft, kan status tonen, en wie aan de norm voldoet krijgt voordelen. Dat is spanning en ongelijkheid.",conf:"Juist. Sport wordt een middel om je te onderscheiden. Toegang tot luxegyms, personal training en een 'norm'-lichaam is ongelijk verdeeld, en wie voldoet krijgt voordelen bij werk en vrienden."}};
 document.querySelectorAll('[data-q]').forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;r.querySelectorAll('button').forEach(x=>x.classList.toggle('pri',x===b));const f=r.nextElementSibling;f.hidden=false;f.textContent=fb[r.dataset.q][b.dataset.v]}));
@@ -2940,7 +3151,7 @@ function arm(id,fn){const b=document.getElementById(id),t=b.textContent;let on=f
 arm('fcReset',()=>{for(const k in know)delete know[k];st.set('know2',know);fcBuild()});
 arm('qzReset',()=>{for(const k in best)delete best[k];st.set('best3',best);qzStart()});
 arm('exReset',()=>{for(const k in exT)delete exT[k];st.set('ex2',exT);st.set('casus','');ct.value='';for(const k in ocAns)delete ocAns[k];st.set('oc',ocAns);exShow();ocShow()});
-const views=['start','bronnen','proefexamen','verwar','begrippen','kaart','leren','kaarten','quiz','sorteren','oefencasus','casus','examen'];
+const views=['start','bronnen','proefexamen','verwar','begrippen','kaart','leren','kaarten','quiz','sorteren','stellingen','oefencasus','casus','examen'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'start';document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 const SRC={
 os35:["OpenStax, Introduction to Sociology 3e, 5.3 Agents of Socialization","https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization"],
@@ -3118,8 +3329,8 @@ brRender();
 
 window.addEventListener('hashchange',route);route();
 
-const GROUPS={start:['start'],leren:['kaart','leren','begrippen','bronnen'],oefenen:['kaarten','quiz','sorteren','verwar','oefencasus','casus'],examen:['proefexamen','examen']};
-const VNAME={start:'Start',kaart:'Kwadrant',leren:'Leren',begrippen:'Begrippen',bronnen:'Bronnen',kaarten:'Flashcards',quiz:'Quiz',sorteren:'Sorteren',verwar:'Verwar niet',oefencasus:'Oefencasussen',casus:'Artikels',proefexamen:'Proefexamen',examen:'Examentips'};
+const GROUPS={start:['start'],leren:['kaart','leren','begrippen','bronnen'],oefenen:['kaarten','quiz','sorteren','stellingen','verwar','oefencasus','casus'],examen:['proefexamen','examen']};
+const VNAME={start:'Start',kaart:'Kwadrant',leren:'Leren',begrippen:'Begrippen',bronnen:'Bronnen',kaarten:'Flashcards',quiz:'Quiz',sorteren:'Sorteren',stellingen:'Stellingen',verwar:'Verwar niet',oefencasus:'Oefencasussen',casus:'Artikels',proefexamen:'Proefexamen',examen:'Examentips'};
 const grpOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v))||'start';
 const lastIn=st.get('lastin',{});
 function navSync(){let v=location.hash.slice(1);if(!views.includes(v))v='start';const g=grpOf(v);document.querySelectorAll('#grp button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));const nav=document.getElementById('nav');nav.querySelectorAll('a').forEach(a=>{a.hidden=!GROUPS[g].includes(a.getAttribute('href').slice(1))});nav.classList.toggle('solo',GROUPS[g].length<2);{const c=nav.querySelector('a[href="#'+v+'"]');if(c)nav.scrollLeft=c.offsetLeft-nav.offsetLeft-40}
