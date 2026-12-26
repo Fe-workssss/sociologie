@@ -2607,6 +2607,25 @@ par:{a:"struct",b:"conf",p:"co",why:"Zorgtaken en carrièrekansen zijn ongelijk 
 q:["Wat is het verschil tussen het rolconflict in fragment a en in fragment b?","In a botsen verwachtingen uit twee verschillende posities (werknemer en dochter): extern rolconflict. In b botsen tegengestelde verwachtingen binnen één positie (HR-manager): intern rolconflict."]}
 );
 
+OC.push(
+{id:"m_deelsteps",lv:2,t:"Deelsteps in de stad",ch:"H2, H8",
+txt:`[[a|De stad zet 500 elektrische deelsteps neer, te huren via een app met een bankkaart. Er bestaan nog geen regels over waar je ze mag parkeren en of je er op het voetpad mee mag rijden.]]
+[[b|Mevrouw Annick (68) heeft geen smartphone en geen bankkaart. Daardoor kan ze de steps niet gebruiken, ook al zou ze haar auto graag laten staan.]]
+[[c|Na enkele weken liggen er steps midden op het voetpad. Buren spreken wie ze daar achterlaat aan, en in de wijkgroep op Facebook wordt de vaste overtreder uitgelachen. Niemand wordt gestraft, toch worden de steps al vaker netjes langs de gevel gezet.]]
+[[d|Jongeren vinden de step een gewoon vervoermiddel. Veel ouderen noemen hem 'gevaarlijk speelgoed' en vragen een verbod.]]
+[[e|Na een jaar voert de stad vaste parkeerzones in, met een boete voor wie zijn step op het voetpad achterlaat.]]`,
+terms:[["Cultural lag",1,"a","De technologie (de step) gaat sneller dan de regels en normen: er zijn nog geen afspraken over parkeren en voetpad."],
+["Institutionele drempel",1,"b","Enkel huren via een app en een bankkaart is een drempel in de organisatie zelf."],
+["Sociale controle",1,"c","De omgeving stuurt gedrag bij via aanspreken en uitlachen, zonder wet of formele straf."],
+["Generatiecultuur",1,"d","Jongeren en ouderen beoordelen dezelfde technologie anders: cultuur verschilt in de tijd."],
+["Juridische controle",1,"e","Een boete is een formele sanctie op basis van een regel."],
+["Dispositionele drempel",0,"","Valkuil. Annick wordt tegengehouden door een eis van de organisatie (app en bankkaart), niet door haar eigen houding of zelfbeeld."],
+["Secundaire deviantie",0,"","Valkuil. Niemand krijgt een blijvend label dat zijn gedrag verder stuurt."],
+["Statusangst",0,"","Niemand vreest zijn verworven status te verliezen."]],
+par:{a:"struct",b:"cons",p:"sf",why:"De technologie verandert sneller dan de cultuur (normen en regels), waarna de samenleving via sociale en juridische controle weer evenwicht zoekt: structuurfunctionalisme. Alternatief: conflictsociologie voor wie door de app wordt uitgesloten."},
+q:["Leg met cultural lag uit waarom er in het begin geen regels over de steps zijn en hoe dat verandert.","Een materiële verandering (de steps) gaat sneller dan de immateriële cultuur (normen, regels, wetten). Eerst vullen buren de leemte op via sociale controle, daarna haalt de stad de achterstand in met parkeerzones en boetes, dus juridische controle."]}
+);
+
 const PN={si:'Symbolisch interactionisme',ru:'Sociale ruil',sf:'Structuurfunctionalisme',co:'Conflictsociologie'};
 const ocSel=document.getElementById('ocSel'),ocLv=document.getElementById('ocLv');const LVN={1:'Makkelijk',2:'Gemiddeld',3:'Moeilijk'};function ocFill(){const v=ocLv.value;const ix=OC.map((c,i)=>i).filter(i=>v==='all'||String(OC[i].lv)===v).sort((a,b)=>OC[a].lv-OC[b].lv||a-b);ocSel.innerHTML=ix.map((i,n)=>`<option value="${i}">${n+1}. ${c2(i)}</option>`).join('')}function c2(i){return `${OC[i].t} (${LVN[OC[i].lv].toLowerCase()})`}ocFill();ocLv.onchange=()=>{ocFill();ocShow()};
 const ocAns=st.get('oc',{});let ocPick=new Set(),ocOrder=[],ocDone=false;
