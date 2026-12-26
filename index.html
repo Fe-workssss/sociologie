@@ -6,11 +6,13 @@
 <title>Sociologie studeerkaart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
+<style>:root{--bg:#ffffff;--page:#a9d3d8;--ink:#0e3a43;--mut:#466169;--line:#c3d9dc;--panel:#eaf4f4;--brand:#0e3a43;--accent:#b3391f;--sea:#0e3a43;--co:#2b4f96;--groen:#2f8f5b;--fok:#b3391f;--ok:#1a7346;--bad:#b3291f;--zand:#f4e3a6;--land0:#e8d28a;--land1:#9cc97e;--land2:#5fb37c;--boom:#12613f;--golf:#7fb9c0;--omtrek:#0e3a43;--key:#0a5c6b;--t0:#ffffff80;--t1:#0e3a43;--t2:#fff;--t3:#ffffff80;--t4:#fff;--t5:#5b3a1c;--t6:#0e3a43;--t7:#0e3a43}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14303a;--page:#0b212a;--ink:#e8f3f4;--mut:#a9c5cb;--line:#33545e;--panel:#1d3c47;--brand:#1d5361;--accent:#ff8f6b;--sea:#1f5665;--co:#3f66b0;--groen:#5fb37c;--fok:#f7c948;--ok:#5fd39a;--bad:#ff8f82;--zand:#a39258;--land0:#6b6242;--land1:#47703a;--land2:#1f6a45;--boom:#0b3a25;--golf:#28505d;--omtrek:#06151b;--key:#8fd6e2;--t0:#ffffff1f;--t1:#f7c948;--t2:#0e3a43;--t3:#ffffff1f;--t4:#e8f3f4;--t5:#2c1c0d;--t6:#fff;--t7:#1d5361}}
+:root[data-theme=dark]{--bg:#14303a;--page:#0b212a;--ink:#e8f3f4;--mut:#a9c5cb;--line:#33545e;--panel:#1d3c47;--brand:#1d5361;--accent:#ff8f6b;--sea:#1f5665;--co:#3f66b0;--groen:#5fb37c;--fok:#f7c948;--ok:#5fd39a;--bad:#ff8f82;--zand:#a39258;--land0:#6b6242;--land1:#47703a;--land2:#1f6a45;--boom:#0b3a25;--golf:#28505d;--omtrek:#06151b;--key:#8fd6e2;--t0:#ffffff1f;--t1:#f7c948;--t2:#0e3a43;--t3:#ffffff1f;--t4:#e8f3f4;--t5:#2c1c0d;--t6:#fff;--t7:#1d5361}
+
 /* Eilandenkaart: elk hoofdstuk is een eiland, hoe meer gekende kaarten, hoe meer bomen.
    Zee, zand, inkt, geel en rood. Koppen in Bricolage Grotesque, leestekst in Atkinson Hyperlegible. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14303a);--page:light-dark(#a9d3d8,#0b212a);--ink:light-dark(#0e3a43,#e8f3f4);--mut:light-dark(#466169,#a9c5cb);--line:light-dark(#c3d9dc,#33545e);--panel:light-dark(#eaf4f4,#1d3c47);--brand:light-dark(#0e3a43,#1d5361);--accent:light-dark(#b3391f,#ff8f6b);--geel:#f7c948;--sea:light-dark(#0e3a43,#1f5665);--seaink:#ffffff;--si:#b3391f;--ru:#855c00;--sf:#17704a;--co:light-dark(#2b4f96,#3f66b0);--groen:light-dark(#2f8f5b,#5fb37c);--fok:light-dark(#b3391f,#f7c948);--ok:light-dark(#1a7346,#5fd39a);--bad:light-dark(#b3291f,#ff8f82);
---zand:light-dark(#f4e3a6,#a39258);--land0:light-dark(#e8d28a,#6b6242);--land1:light-dark(#9cc97e,#47703a);--land2:light-dark(#5fb37c,#1f6a45);--boom:light-dark(#12613f,#0b3a25);--golf:light-dark(#7fb9c0,#28505d);--omtrek:light-dark(#0e3a43,#06151b)}
+:root{color-scheme:light dark;--geel:#f7c948;--seaink:#ffffff;--si:#b3391f;--ru:#855c00;--sf:#17704a}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,12 +44,12 @@ nav a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-vis
 header.band{border-bottom:none!important;padding-bottom:10px!important}
 #grp{display:flex;gap:6px;flex-wrap:wrap}
 #grp button{min-height:40px;padding:7px 18px;border-radius:6px;border:none;background:none;color:var(--ink);font:700 16px "Bricolage Grotesque",sans-serif}
-#grp button:hover{background:light-dark(#ffffff80,#ffffff1f)}
-#grp button.on{background:light-dark(#0e3a43,#f7c948);color:light-dark(#fff,#0e3a43)}
+#grp button:hover{background:var(--t0)}
+#grp button.on{background:var(--t1);color:var(--t2)}
 #nav{margin-top:8px;padding-bottom:0;gap:4px}
 #nav a{background:none;padding:6px 12px;font-size:15px;border-radius:6px}
-#nav a:hover{background:light-dark(#ffffff80,#ffffff1f)}
-#nav a[aria-current]{background:light-dark(#fff,#e8f3f4);color:#0e3a43}
+#nav a:hover{background:var(--t3)}
+#nav a[aria-current]{background:var(--t4);color:#0e3a43}
 #nav a[hidden]{display:none}
 #nav:empty,#nav.solo{display:none}
 @media(max-width:600px){header p{display:none}header h1{font-size:24px}#grp button{padding:6px 12px;font-size:15px;min-height:36px}}
@@ -68,7 +70,7 @@ header.band{border-bottom:none!important;padding-bottom:10px!important}
 .chnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 section[data-view]{display:none}
 section[data-view].on{display:block}section[data-view].on{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 1px 2px #0000000a,0 8px 24px #00000008;max-width:1240px;margin-inline:auto}main.band{padding-top:clamp(18px,3vw,32px)}
-:root{--key:light-dark(#0a5c6b,#8fd6e2)}
+
 .les{border-top:none;background:var(--panel);border-radius:14px;padding:20px 24px 12px;margin:0 0 16px;max-width:860px}
 .les h3{margin-top:0;padding-left:12px;border-left:4px solid var(--accent)}
 .les b,.fb b,.cstxt b,#bgList b,.les strong{color:var(--key)}
@@ -201,15 +203,15 @@ section[data-view="start"]>h2{position:absolute;width:1px;height:1px;overflow:hi
 .eil b{display:block;font:800 17px/1.2 "Bricolage Grotesque",sans-serif;text-wrap:balance}
 .eil[aria-expanded=true] b,.eil:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .eil .zd{fill:var(--zand);stroke:var(--omtrek);stroke-width:4}.eil .l0{fill:var(--land0)}.eil .l1{fill:var(--land1)}.eil .l2{fill:var(--land2)}
-.eil .bm{fill:var(--boom)}.eil .st{stroke:light-dark(#5b3a1c,#2c1c0d);stroke-width:5;stroke-linecap:round}
-.eil text{font:800 42px "Bricolage Grotesque",sans-serif;fill:light-dark(#0e3a43,#fff);text-anchor:middle}
+.eil .bm{fill:var(--boom)}.eil .st{stroke:var(--t5);stroke-width:5;stroke-linecap:round}
+.eil text{font:800 42px "Bricolage Grotesque",sans-serif;fill:var(--t6);text-anchor:middle}
 .boot{position:absolute;left:calc(var(--x) + 62px);top:calc(var(--y) + 8px);width:54px;height:54px;pointer-events:none;z-index:2}
 .keus{position:absolute;z-index:5;left:clamp(134px,var(--x),calc(100% - 134px));top:calc(var(--y) + 82px);width:268px;transform:translateX(-50%);background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:14px 16px 16px}
 .keus b{display:block;font:800 18px/1.2 "Bricolage Grotesque",sans-serif}.keus p{margin:4px 0 12px;font-size:15px;color:var(--mut)}
 .keus .row{gap:8px}.keus .row button{flex:1 1 40%}.keus .dicht{flex-basis:100%!important;border-color:transparent;background:none;min-height:36px;padding:4px}
 .keus .pri,.haven .pri{background:var(--geel);border-color:var(--geel);color:#0e3a43}
 .keus .pri:hover,.haven .pri:hover{background:#ffdc78}
-.haven{background:light-dark(#0e3a43,#1d5361);color:#fff;border-radius:14px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin:6px 0 18px}
+.haven{background:var(--t7);color:#fff;border-radius:14px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin:6px 0 18px}
 .haven>div:first-child{flex:1 1 300px}.haven h3{margin:0;font-size:23px;font-weight:800}.haven p{margin:4px 0 0;color:#d5e9ec}
 .haven button:not(.pri){background:none;border:2px solid #fff;color:#fff}.haven button:not(.pri):hover{background:#ffffff24}
 .haven button:focus-visible{outline-color:#fff}
@@ -221,6 +223,11 @@ section[data-view="start"]>h2{position:absolute;width:1px;height:1px;overflow:hi
 .keus{left:clamp(134px,var(--mx),calc(100% - 134px));top:calc(var(--my) + 72px)}
 .haven{padding:18px}.haven .row,.haven .row button{width:100%}
 }
+
+/* Gsm: compacte balk, veegbaar menu en knoppen die groot genoeg zijn om te tikken */
+.add{font-size:13px!important}summary{padding-block:8px}
+@media(max-width:600px){.hdr{flex-wrap:nowrap}#themeBtn{flex:none}header.band{padding-top:16px!important}
+#grp button{min-height:42px}#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:4px}#nav::-webkit-scrollbar{display:none}#nav a{flex:none;min-height:40px;display:inline-flex;align-items:center}#nav a[hidden]{display:none}}
 </style>
 </head>
 <body>
@@ -2769,7 +2776,7 @@ const GROUPS={start:['start'],leren:['kaart','leren','begrippen','bronnen'],oefe
 const VNAME={start:'Start',kaart:'Kwadrant',leren:'Leren',begrippen:'Begrippen',bronnen:'Bronnen',kaarten:'Flashcards',quiz:'Quiz',sorteren:'Sorteren',verwar:'Verwar niet',oefencasus:'Oefencasussen',casus:'Artikels',proefexamen:'Proefexamen',examen:'Examentips'};
 const grpOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v))||'start';
 const lastIn=st.get('lastin',{});
-function navSync(){let v=location.hash.slice(1);if(!views.includes(v))v='start';const g=grpOf(v);document.querySelectorAll('#grp button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));const nav=document.getElementById('nav');nav.querySelectorAll('a').forEach(a=>{a.hidden=!GROUPS[g].includes(a.getAttribute('href').slice(1))});nav.classList.toggle('solo',GROUPS[g].length<2);
+function navSync(){let v=location.hash.slice(1);if(!views.includes(v))v='start';const g=grpOf(v);document.querySelectorAll('#grp button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));const nav=document.getElementById('nav');nav.querySelectorAll('a').forEach(a=>{a.hidden=!GROUPS[g].includes(a.getAttribute('href').slice(1))});nav.classList.toggle('solo',GROUPS[g].length<2);{const c=nav.querySelector('a[href="#'+v+'"]');if(c)nav.scrollLeft=c.offsetLeft-nav.offsetLeft-40}
  if(v!=='start'){lastIn[g]=v;st.set('lastin',lastIn);st.set('last',{v,ch:v==='leren'?lrSel.value:null})}else stRender()}
 document.getElementById('grp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;location.hash=lastIn[g]&&GROUPS[g].includes(lastIn[g])?lastIn[g]:GROUPS[g][0]});
 window.addEventListener('hashchange',()=>{navSync();window.scrollTo(0,0)});
