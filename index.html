@@ -6,9 +6,9 @@
 <title>Sociologie studeerkaart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>:root{--bg:#ffffff;--page:#a9d3d8;--ink:#0e3a43;--mut:#466169;--line:#c3d9dc;--panel:#eaf4f4;--brand:#0e3a43;--accent:#b3391f;--sea:#0e3a43;--co:#2b4f96;--groen:#2f8f5b;--fok:#b3391f;--ok:#1a7346;--bad:#b3291f;--zand:#f4e3a6;--land0:#e8d28a;--land1:#9cc97e;--land2:#5fb37c;--boom:#12613f;--golf:#7fb9c0;--omtrek:#0e3a43;--key:#0a5c6b;--t0:#ffffff80;--t1:#0e3a43;--t2:#fff;--t3:#ffffff80;--t4:#fff;--t5:#5b3a1c;--t6:#0e3a43;--t7:#0e3a43}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14303a;--page:#0b212a;--ink:#e8f3f4;--mut:#a9c5cb;--line:#33545e;--panel:#1d3c47;--brand:#1d5361;--accent:#ff8f6b;--sea:#1f5665;--co:#3f66b0;--groen:#5fb37c;--fok:#f7c948;--ok:#5fd39a;--bad:#ff8f82;--zand:#a39258;--land0:#6b6242;--land1:#47703a;--land2:#1f6a45;--boom:#0b3a25;--golf:#28505d;--omtrek:#06151b;--key:#8fd6e2;--t0:#ffffff1f;--t1:#f7c948;--t2:#0e3a43;--t3:#ffffff1f;--t4:#e8f3f4;--t5:#2c1c0d;--t6:#fff;--t7:#1d5361}}
-:root[data-theme=dark]{--bg:#14303a;--page:#0b212a;--ink:#e8f3f4;--mut:#a9c5cb;--line:#33545e;--panel:#1d3c47;--brand:#1d5361;--accent:#ff8f6b;--sea:#1f5665;--co:#3f66b0;--groen:#5fb37c;--fok:#f7c948;--ok:#5fd39a;--bad:#ff8f82;--zand:#a39258;--land0:#6b6242;--land1:#47703a;--land2:#1f6a45;--boom:#0b3a25;--golf:#28505d;--omtrek:#06151b;--key:#8fd6e2;--t0:#ffffff1f;--t1:#f7c948;--t2:#0e3a43;--t3:#ffffff1f;--t4:#e8f3f4;--t5:#2c1c0d;--t6:#fff;--t7:#1d5361}
+<style>:root{--examen:#f4e3a6;--bg:#ffffff;--page:#a9d3d8;--ink:#0e3a43;--mut:#466169;--line:#c3d9dc;--panel:#eaf4f4;--brand:#0e3a43;--accent:#b3391f;--sea:#0e3a43;--co:#2b4f96;--groen:#2f8f5b;--fok:#b3391f;--ok:#1a7346;--bad:#b3291f;--zand:#f4e3a6;--land0:#e8d28a;--land1:#9cc97e;--land2:#5fb37c;--boom:#12613f;--golf:#7fb9c0;--omtrek:#0e3a43;--key:#0a5c6b;--t0:#ffffff80;--t1:#0e3a43;--t2:#fff;--t3:#ffffff80;--t4:#fff;--t5:#5b3a1c;--t6:#0e3a43;--t7:#0e3a43}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14303a;--page:#0b212a;--ink:#e8f3f4;--mut:#a9c5cb;--line:#33545e;--panel:#1d3c47;--brand:#1d5361;--accent:#ff8f6b;--sea:#1f5665;--co:#3f66b0;--groen:#5fb37c;--fok:#f7c948;--ok:#5fd39a;--bad:#ff8f82;--zand:#a39258;--land0:#6b6242;--land1:#47703a;--land2:#1f6a45;--boom:#0b3a25;--golf:#28505d;--omtrek:#06151b;--key:#8fd6e2;--t0:#ffffff1f;--t1:#f7c948;--t2:#0e3a43;--t3:#ffffff1f;--t4:#e8f3f4;--t5:#2c1c0d;--t6:#fff;--t7:#1d5361;--examen:#3b3722}}
+:root[data-theme=dark]{--bg:#14303a;--page:#0b212a;--ink:#e8f3f4;--mut:#a9c5cb;--line:#33545e;--panel:#1d3c47;--brand:#1d5361;--accent:#ff8f6b;--sea:#1f5665;--co:#3f66b0;--groen:#5fb37c;--fok:#f7c948;--ok:#5fd39a;--bad:#ff8f82;--zand:#a39258;--land0:#6b6242;--land1:#47703a;--land2:#1f6a45;--boom:#0b3a25;--golf:#28505d;--omtrek:#06151b;--key:#8fd6e2;--t0:#ffffff1f;--t1:#f7c948;--t2:#0e3a43;--t3:#ffffff1f;--t4:#e8f3f4;--t5:#2c1c0d;--t6:#fff;--t7:#1d5361;--examen:#3b3722}
 
 /* Eilandenkaart: elk hoofdstuk is een eiland, hoe meer gekende kaarten, hoe meer bomen.
    Zee, zand, inkt, geel en rood. Koppen in Bricolage Grotesque, leestekst in Atkinson Hyperlegible. */
@@ -225,9 +225,40 @@ section[data-view="start"]>h2{position:absolute;width:1px;height:1px;overflow:hi
 }
 
 /* Gsm: compacte balk, veegbaar menu en knoppen die groot genoeg zijn om te tikken */
-.add{font-size:13px!important}summary{padding-block:8px}
+.add{font-size:13px!important}section[data-view="leren"]>p .add{color:var(--ink);border-color:var(--ink)}summary{padding-block:8px}
 @media(max-width:600px){.hdr{flex-wrap:nowrap}#themeBtn{flex:none}header.band{padding-top:16px!important}
 #grp button{min-height:42px}#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:4px}#nav::-webkit-scrollbar{display:none}#nav a{flex:none;min-height:40px;display:inline-flex;align-items:center}#nav a[hidden]{display:none}}
+
+/* Leren: elk onderdeel is een eilandje op de route */
+section[data-view="leren"].on{background:none;border:0;box-shadow:none;padding:0}
+section[data-view="leren"]>p.mut,#lessen>p.mut{color:var(--ink)}
+.toc.vaart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(156px,1fr);gap:0;overflow-x:auto;margin:14px 0 20px;padding-bottom:6px}
+.vaart a{position:relative;border:0;border-radius:10px;padding:0 6px 6px;text-align:center;font-weight:700;font-size:15px;line-height:1.25}
+.vaart a::before{content:"";position:absolute;z-index:0;left:-50%;width:100%;top:46px;border-top:5px dotted var(--ink)}.vaart a:first-child::before{display:none}
+.vaart svg{position:relative;z-index:1;display:block;width:124px;height:90px;margin:0 auto 2px}
+.vaart a:hover span,.vaart a[aria-current] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.vaart .zd{fill:var(--zand);stroke:var(--omtrek);stroke-width:3}.vaart .l0{fill:var(--land0)}.vaart .l2{fill:var(--land2)}.vaart .bm{fill:var(--boom)}.vaart .st{stroke:var(--t5);stroke-width:4}
+#lessen article.les{background:var(--bg);border:0;border-radius:12px;padding:clamp(20px,4vw,44px) clamp(18px,4.5vw,52px);margin:0 0 18px;max-width:none}
+#lessen article.les>*{max-width:820px}
+#lessen article.les>h3{border:0;padding:0;font-size:clamp(28px,4.4vw,44px);line-height:1.05;font-weight:800;margin-bottom:16px}
+#lessen article.les{font-size:18px}
+#lessen article.exb{background:var(--examen);border:0}
+.zt{border:0;background:var(--panel);padding:20px 22px}.zth{font:800 21px/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.vaarknop{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;min-height:54px;padding:10px 26px;border-radius:8px;background:var(--geel);border-color:var(--geel);color:#0e3a43;font:800 18px "Bricolage Grotesque",sans-serif}
+.vaarknop:hover{background:#ffdc78}.vaarknop.ok{background:none;border-color:var(--groen);color:var(--ink)}
+/* Quiz: het bootje vaart naar de vlag */
+section[data-view="quiz"].on{background:none;border:0;box-shadow:none;padding:0}
+section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{color:var(--ink)}
+.qz .bar{height:78px;background:none;overflow:visible;border-radius:0;position:relative;margin:0 34px}
+.qz .bar::before{content:"";position:absolute;left:0;right:0;bottom:16px;border-top:5px dotted var(--ink)}
+.qz .bar::after{content:"";position:absolute;right:-34px;bottom:0;width:72px;height:72px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' stroke='%230e3a43' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M4 54C4 40 20 34 38 35s31 8 30 20-14 14-32 14S4 66 4 54z' fill='%23f4e3a6'/%3E%3Cpath d='M36 50V6l24 10-24 10' fill='%23f7c948'/%3E%3C/svg%3E") center/contain no-repeat}
+.qz .bar i{position:relative;z-index:1;background:none;height:100%;max-width:calc(100% - 40px);transition:width .5s}
+.qz .bar i::after{content:"";position:absolute;right:-30px;bottom:4px;width:62px;height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -34 72 84' stroke='%230e3a43' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M-26 26h60l-12 18h-38z' fill='%23b3391f'/%3E%3Cpath d='M2 24v-52l28 40H2' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+#qzBox{background:var(--bg);border-radius:12px;padding:clamp(20px,4vw,44px) clamp(18px,4.5vw,52px)}
+#qzBox h3{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin-bottom:20px;font-weight:800}
+#qzBox .opt{min-height:62px;font-size:18px;border-width:2px;margin:10px 0}
+#qzBox .pri{background:var(--geel);border-color:var(--geel);color:#0e3a43;min-height:54px;padding-inline:26px}
+#lessen article.les{scroll-margin-top:130px}
 </style>
 </head>
 <body>
@@ -2869,6 +2900,16 @@ document.getElementById('lessen').addEventListener('click',e=>{const b=e.target.
  const o=e.target.closest('.exOc');if(o){ocLv.value='all';ocFill();ocSel.value=o.dataset.oc;ocShow();location.hash='#oefencasus'}});
 LR_READY=true;lrExtras();
 
+/* Leren: route met eilandjes. Een gelezen onderdeel krijgt bomen, het bootje ligt bij het eerste ongelezen onderdeel. */
+{const gel=new Set(st.get('gelezen',[])),oud=lrRender,toc=document.getElementById('toc');
+const eil=(ok,boot)=>`<svg viewBox="-70 -56 140 100" aria-hidden="true"><path class="zd" d="M-60 6C-62-20-36-38-8-36S46-40 58-16 50 32 18 34-58 32-60 6z"/><path class="${ok?'l2':'l0'}" d="M-46 4C-48-14-28-26-6-25S36-28 44-11 38 22 14 23-44 22-46 4z"/>${ok?'<path class="st" d="M-26 6v8M26 8v8"/><path class="bm" d="M-26-18l12 25h-24zM26-14l11 23H15z"/>':''}${boot?'<path d="M-22 14h50l-10 15h-31z" fill="#b3391f" stroke="var(--omtrek)" stroke-width="2.5"/><path d="M2 12v-44l24 34H2" fill="#fff" stroke="var(--omtrek)" stroke-width="2.5" stroke-linejoin="round"/>':''}</svg>`;
+const route=()=>{const c=lrSel.value;toc.classList.toggle('vaart',c!=='all');if(c==='all')return;const ls=L.filter(l=>l[0]===c),hier=(ls.find(l=>!gel.has(l[1]))||{})[1];
+ toc.innerHTML=ls.map(l=>`<a href="#leren" data-j="${l[1]}"${l[1]===hier?' aria-current="step"':''}>${eil(gel.has(l[1]),l[1]===hier)}<span>${l[2]}</span></a>`).join('')};
+toc.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!e.defaultPrevented){e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:'smooth'})}});
+const knoppen=()=>document.querySelectorAll('#lessen article.les[id]:not(.exb)').forEach((a,i,alle)=>{if(a.querySelector('.vaarknop'))return;const b=document.createElement('button');b.type='button';b.className='vaarknop';
+ const zet=()=>{const ok=gel.has(a.id);b.classList.toggle('ok',ok);b.textContent=ok?'✓ Gelezen':alle[i+1]?'Gelezen, vaar verder':'Gelezen';b.setAttribute('aria-pressed',ok)};zet();
+ b.onclick=()=>{const nieuw=!gel.has(a.id);nieuw?gel.add(a.id):gel.delete(a.id);st.set('gelezen',[...gel]);zet();route();if(nieuw&&alle[i+1])alle[i+1].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};a.append(b)});
+lrRender=function(){oud();route();knoppen()};route();knoppen()}
 }
 </script>
 </body>
