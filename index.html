@@ -319,12 +319,30 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 .ztq>p:not(.ztfb){font-weight:600}
 .zt .ztq>p:not(.ztfb)::before{content:"Vraag " counter(ztn) ". ";color:var(--key);font-weight:800}
 .ztfb{padding:8px 12px;border-radius:8px;background:var(--bg)}
+
+.hbtns{display:flex;gap:8px;align-items:center;flex:none}
+.hico{background:transparent;border:2px solid var(--ink);color:var(--ink);min-height:40px;width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.hico:hover{background:var(--bg)}.hico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hico.on{background:var(--ink);color:var(--bg)}
+#pomo{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25);width:236px;font-size:15px}
+#pomo[hidden]{display:none}
+#pomo .pt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+#pomo .pm{font-size:13px;color:var(--mut);font-weight:600}
+#pomo .pc{font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0}
+#pomo .pbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:10px}#pomo .pbar i{display:block;height:100%;background:var(--accent);width:0}
+#pomo.pauze .pbar i{background:var(--groen)}
+#pomo .pr{display:flex;gap:6px}#pomo .pr button{flex:1;min-height:38px;padding:4px 6px;font-size:14px}
+#pomo .px{background:transparent;border:0;color:var(--ink);font-size:20px;min-height:32px;width:32px;padding:0;line-height:1}
+#pomo details{margin-top:8px;font-size:13px}#pomo label{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+#pomo input{width:64px;min-height:32px;font-size:14px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+#pomo .pn{font-size:12px;color:var(--mut);margin-top:6px;text-align:center}
+@media(max-width:600px){#pomo{left:12px;right:12px;bottom:12px;width:auto}.hdr h1{font-size:20px}.hbtns{gap:6px}.hico{width:40px}}
 </style>
 </head>
 <body>
 <header class="band">
 <div class="wrap">
-<div class="hdr"><h1>Sociologie: niemand is een eiland</h1><button id="themeBtn" aria-label="Wissel tussen licht, donker en automatisch">Automatisch</button></div>
+<div class="hdr"><h1>Sociologie: niemand is een eiland</h1><div class="hbtns"><button id="pomoBtn" class="hico" aria-label="Focustimer openen" title="Focustimer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></button><button id="fsBtn" class="hico" aria-label="Volledig scherm" title="Volledig scherm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="themeBtn" aria-label="Wissel tussen licht, donker en automatisch">Automatisch</button></div></div>
 <p>Alle hoofdstukken uit de colleges (H1 tot H9, H11 en H12), de feedback van het proefexamen, krantenartikels en oefencasussen. Leer, oefen en test jezelf.</p>
 </div>
 </header>
@@ -4547,6 +4565,46 @@ const knoppen=()=>document.querySelectorAll('#lessen article.les[id]:not(.exb)')
  b.onclick=()=>{const nieuw=!gel.has(a.id);nieuw?gel.add(a.id):gel.delete(a.id);st.set('gelezen',[...gel]);zet();route();if(nieuw&&alle[i+1])alle[i+1].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};a.append(b)});
 lrRender=function(){oud();route();knoppen()};route();knoppen()}
 }
+</script>
+<aside id="pomo" hidden aria-label="Focustimer"><div class="pt"><span id="pomoMode">Focus</span><span class="pm" id="pomoCnt"></span><button class="px" id="pomoX" aria-label="Focustimer sluiten">×</button></div>
+<div class="pc" id="pomoClock" role="timer" aria-live="off">25:00</div><div class="pbar"><i id="pomoBar"></i></div>
+<div class="pr"><button id="pomoGo" class="pri">Start</button><button id="pomoSkip">Overslaan</button><button id="pomoRst">Reset</button></div>
+<details><summary>Instellingen</summary><label>Focus (min)<input type="number" id="pomoF" min="1" max="120" value="25"></label><label>Korte pauze (min)<input type="number" id="pomoS" min="1" max="60" value="5"></label><label>Lange pauze (min)<input type="number" id="pomoL" min="1" max="60" value="15"></label><label>Lange pauze na<input type="number" id="pomoN" min="2" max="10" value="4"></label></details>
+<div class="pn" id="pomoNote">De timer loopt door als je van pagina wisselt.</div></aside>
+<script>
+(function(){
+const $=id=>document.getElementById(id);const KEY='soc_pomo';
+let st={mode:'focus',run:false,end:0,left:25*60,done:0,f:25,s:5,l:15,n:4,open:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const dur=m=>60*(m==='focus'?st.f:m==='kort'?st.s:st.l);
+const lab={focus:'Focus',kort:'Korte pauze',lang:'Lange pauze'};
+const baseTitle=document.title;let tick=null;
+function rem(){return st.run?Math.max(0,Math.round((st.end-Date.now())/1000)):st.left}
+function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function beep(){try{const A=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=st.mode==='focus'?660:880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.0001,A.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d+.3);o.start(A.currentTime+d);o.stop(A.currentTime+d+.32)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function next(auto){if(st.mode==='focus'){st.done++;st.mode=st.done%st.n===0?'lang':'kort'}else st.mode='focus';st.left=dur(st.mode);st.run=false;if(auto){beep();$('pomoNote').textContent=st.mode==='focus'?'Pauze voorbij. Klaar voor een nieuwe focusronde?':'Goed gedaan! Tijd voor een pauze.'}save();draw()}
+function draw(){const t=rem();$('pomoClock').textContent=fmt(t);$('pomoMode').textContent=lab[st.mode];$('pomoCnt').textContent=st.done?st.done+(st.done===1?' ronde':' rondes'):'';
+ $('pomoBar').style.width=(100*(1-t/dur(st.mode)))+'%';$('pomo').classList.toggle('pauze',st.mode!=='focus');$('pomoGo').textContent=st.run?'Pauzeer':(t<dur(st.mode)?'Verder':'Start');
+ $('pomoBtn').classList.toggle('on',st.run);document.title=st.run?fmt(t)+' '+lab[st.mode]+' · '+baseTitle:baseTitle;
+ if(st.run&&t<=0)next(true)}
+function loop(){clearInterval(tick);if(st.run)tick=setInterval(draw,500)}
+$('pomoGo').onclick=()=>{if(st.run){st.left=rem();st.run=false}else{st.end=Date.now()+rem()*1000;st.run=true;$('pomoNote').textContent='De timer loopt door als je van pagina wisselt.'}save();loop();draw()};
+$('pomoSkip').onclick=()=>{next(false);loop()};
+$('pomoRst').onclick=()=>{st.run=false;st.mode='focus';st.done=0;st.left=dur('focus');save();loop();draw()};
+const setOpen=o=>{st.open=o;$('pomo').hidden=!o;$('pomoBtn').setAttribute('aria-expanded',o);save()};
+$('pomoBtn').onclick=()=>setOpen($('pomo').hidden);$('pomoX').onclick=()=>setOpen(false);
+[['pomoF','f'],['pomoS','s'],['pomoL','l'],['pomoN','n']].forEach(([id,k])=>{const el=$(id);el.value=st[k];el.onchange=()=>{const v=Math.max(+el.min,Math.min(+el.max,parseInt(el.value)||st[k]));el.value=v;st[k]=v;if(!st.run)st.left=dur(st.mode);save();draw()}});
+setOpen(!!st.open);loop();draw();
+/* volledig scherm */
+const fb=$('fsBtn');const de=document.documentElement;
+const can=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+if(!can){fb.hidden=true}else{
+ const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ fb.onclick=()=>{try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else (de.requestFullscreen||de.webkitRequestFullscreen).call(de)}catch(e){}};
+ const upd=()=>{const on=!!isFs();fb.classList.toggle('on',on);fb.setAttribute('aria-label',on?'Volledig scherm verlaten':'Volledig scherm');fb.title=on?'Volledig scherm verlaten':'Volledig scherm'};
+ document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);upd()}
+})();
 </script>
 </body>
 </html>
