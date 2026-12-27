@@ -337,6 +337,12 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 #pomo input{width:64px;min-height:32px;font-size:14px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
 #pomo .pn{font-size:12px;color:var(--mut);margin-top:6px;text-align:center}
 @media(max-width:600px){#pomo{left:12px;right:12px;bottom:12px;width:auto}.hdr h1{font-size:20px}.hbtns{gap:6px}.hico{width:40px}}
+/* mobiel: lange vaktermen, tikdoelen, geen inzoomen bij invoer */
+.q{overflow-wrap:anywhere}
+@media(max-width:600px){.q{padding:10px}.q b{font-size:clamp(15px,4.4vw,25px);hyphens:auto;-webkit-hyphens:auto}}
+@media(pointer:coarse){#themeBtn,.hico,.vntab,.tok,#nav a,#grp button{min-height:44px}.hico{width:44px}#pomo .px{min-height:44px;width:44px}.wkrow .row button,.bgi button,.keus .dicht{min-height:44px}}
+#pomo input{font-size:16px}
+@media(max-width:420px){.hdr{flex-wrap:wrap!important}.hdr>:first-child{flex:1 1 100%}.hbtns{margin-left:auto}}
 </style>
 </head>
 <body>
