@@ -312,6 +312,13 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 #qzBox .opt{min-height:62px;font-size:18px;border-width:2px;margin:10px 0}
 #qzBox .pri{background:var(--geel);border-color:var(--geel);color:#0e3a43;min-height:54px;padding-inline:26px}
 #lessen article.les{scroll-margin-top:130px}
+
+.zt{counter-reset:ztn}
+.ztq{counter-increment:ztn}
+.ztq+.ztq{border-top:1.5px solid var(--line);margin-top:16px;padding-top:16px}
+.ztq>p:not(.ztfb){font-weight:600}
+.zt .ztq>p:not(.ztfb)::before{content:"Vraag " counter(ztn) ". ";color:var(--key);font-weight:800}
+.ztfb{padding:8px 12px;border-radius:8px;background:var(--bg)}
 </style>
 </head>
 <body>
