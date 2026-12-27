@@ -15,8 +15,18 @@
 :root{color-scheme:light dark;--geel:#f7c948;--seaink:#ffffff;--si:#b3391f;--ru:#855c00;--sf:#17704a}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-:root[data-theme=dark]{--page:#0C3440;--zand:#B38F62;--land0:#C0A070;--land1:#9DB87F;--land2:#7DB896;--omtrek:#3A2A18;--golf:#1D5666;--t6:#0B2A33;--ringc:#46A0AF;--bg:#12404C;--panel:#184A58}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--page:#0C3440;--zand:#B38F62;--land0:#C0A070;--land1:#9DB87F;--land2:#7DB896;--omtrek:#3A2A18;--golf:#1D5666;--t6:#0B2A33;--ringc:#46A0AF;--bg:#12404C;--panel:#184A58}}
+:root[data-theme=dark]{--va:#B8CDD2;--vb:#CDBD94;--bg:#0A2A34;--panel:#103845;--line:#3A6672}
+:root[data-theme=dark] #lessen h4{color:#A9DCE8}
+:root[data-theme=dark] #ocTxt{background:#103845;color:#F2FAFB}
+:root[data-theme=dark] .mut{color:#C3D9DE}
+:root[data-theme=dark] .cstxt mark.on{background:#E4C976;color:#0A2A34}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--va:#B8CDD2;--vb:#CDBD94;--bg:#0A2A34;--panel:#103845;--line:#3A6672}
+:root:not([data-theme=light]) #lessen h4{color:#A9DCE8}
+:root:not([data-theme=light]) #ocTxt{background:#103845;color:#F2FAFB}
+:root:not([data-theme=light]) .mut{color:#C3D9DE}
+:root:not([data-theme=light]) .cstxt mark.on{background:#E4C976;color:#0A2A34}}
+:root[data-theme=dark]{--page:#0C3440;--zand:#B38F62;--land0:#C0A070;--land1:#9DB87F;--land2:#7DB896;--omtrek:#3A2A18;--golf:#1D5666;--t6:#0B2A33;--ringc:#46A0AF;--bg:#0A2A34;--panel:#103845;--line:#3A6672}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--page:#0C3440;--zand:#B38F62;--land0:#C0A070;--land1:#9DB87F;--land2:#7DB896;--omtrek:#3A2A18;--golf:#1D5666;--t6:#0B2A33;--ringc:#46A0AF;--bg:#0A2A34;--panel:#103845;--line:#3A6672}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--page);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -66,8 +76,8 @@ header.band{border-bottom:none!important;padding-bottom:10px!important}
 .exb{border-left:5px solid var(--accent);padding-left:20px!important}.exv{margin-top:12px}.exv select,.exv textarea{width:100%;margin:6px 0}.exChk{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;font-size:15px}.exChk label{display:flex;gap:8px;align-items:flex-start}.exOut{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg)}.exgen{margin:14px 0 6px}.exgen summary{cursor:pointer;font-weight:700}
 /* Verwar niet: tegenover-ontwerp */
 :root{--va:#2b4f96;--vb:#b3391f}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--va:#8fb2ff;--vb:#ff8f6b}}
-:root[data-theme=dark]{--va:#8fb2ff;--vb:#ff8f6b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--va:#B8CDD2;--vb:#CDBD94}}
+:root[data-theme=dark]{--va:#B8CDD2;--vb:#CDBD94}
 .vnA{--c:var(--va)}.vnB{--c:var(--vb)}
 .vnbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 8px}.vnbar input{flex:1;min-width:180px}
 .vngh{margin:30px 0 12px;font-size:19px;display:flex;align-items:center;gap:12px}.vngh::after{content:'';flex:1;height:2px;background:var(--line)}
@@ -232,6 +242,8 @@ input[type=search]{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;
 #peClock{font:800 22px "Bricolage Grotesque",sans-serif}
 #peClock.low{color:var(--bad)}
 .cstxt{background:var(--panel);border-radius:14px;padding:18px 20px;white-space:pre-line;font-size:17px;line-height:1.65}
+#ocTxt{white-space:normal;font-size:18px;line-height:1.8;max-width:72ch;border-left:5px solid var(--accent);border-radius:0 14px 14px 0;padding:20px 24px}#ocTxt p{margin:0 0 16px}#ocTxt p:last-child{margin:0}
+#ocMeta,.cstxt+h3+p{font-size:15px}
 .cstxt mark{background:none;color:inherit;border-radius:4px;padding:0 2px;transition:background .3s}
 .cstxt mark.on{background:color-mix(in srgb,var(--ru) 38%,transparent)}
 .tc.good{border-color:var(--ok);border-width:2.5px;background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
@@ -3975,7 +3987,7 @@ q:["Leg met cultural lag uit waarom er in het begin geen regels over de steps zi
 const PN={si:'Symbolisch interactionisme',ru:'Sociale ruil',sf:'Structuurfunctionalisme',co:'Conflictsociologie'};
 const ocSel=document.getElementById('ocSel'),ocLv=document.getElementById('ocLv');const LVN={1:'Makkelijk',2:'Gemiddeld',3:'Moeilijk'};function ocFill(){const v=ocLv.value;const ix=OC.map((c,i)=>i).filter(i=>v==='all'||String(OC[i].lv)===v).sort((a,b)=>OC[a].lv-OC[b].lv||a-b);ocSel.innerHTML=ix.map((i,n)=>`<option value="${i}">${n+1}. ${c2(i)}</option>`).join('')}function c2(i){return `${OC[i].t} (${LVN[OC[i].lv].toLowerCase()})`}ocFill();ocLv.onchange=()=>{ocFill();ocShow()};
 const ocAns=st.get('oc',{});let ocPick=new Set(),ocOrder=[],ocDone=false;
-function ocShow(){const c=OC[+ocSel.value];document.getElementById('ocMeta').textContent=`${LVN[c.lv]} · ${c.ch}`;document.getElementById('ocTxt').innerHTML=c.txt.replace(/\[\[(\w)\|([\s\S]*?)\]\]/g,'<mark data-k="$1">$2</mark>');ocPick=new Set();ocDone=false;ocOrder=c.terms.map((t,i)=>i).sort(()=>Math.random()-.5);ocTerms();document.getElementById('ocExpl').innerHTML='';document.getElementById('ocScore').textContent='';document.getElementById('ocPar').innerHTML=Object.entries(PN).map(([k,v])=>`<button data-p="${k}">${v}</button>`).join('');document.getElementById('ocParFb').hidden=true;document.querySelector('#ocQ b').textContent=c.q[0];document.getElementById('ocModel').textContent=c.q[1];const a=document.getElementById('ocAns');a.value=ocAns[c.id]||'';document.querySelector('#ocModel').closest('details').open=false}
+function ocShow(){const c=OC[+ocSel.value];document.getElementById('ocMeta').textContent=`${LVN[c.lv]} · ${c.ch}`;document.getElementById('ocTxt').innerHTML=c.txt.replace(/\[\[(\w)\|([\s\S]*?)\]\]/g,'<mark data-k="$1">$2</mark>').split(/\n+/).filter(x=>x.trim()).map(x=>'<p>'+x.trim()+'</p>').join('');ocPick=new Set();ocDone=false;ocOrder=c.terms.map((t,i)=>i).sort(()=>Math.random()-.5);ocTerms();document.getElementById('ocExpl').innerHTML='';document.getElementById('ocScore').textContent='';document.getElementById('ocPar').innerHTML=Object.entries(PN).map(([k,v])=>`<button data-p="${k}">${v}</button>`).join('');document.getElementById('ocParFb').hidden=true;document.querySelector('#ocQ b').textContent=c.q[0];document.getElementById('ocModel').textContent=c.q[1];const a=document.getElementById('ocAns');a.value=ocAns[c.id]||'';document.querySelector('#ocModel').closest('details').open=false}
 function ocTerms(){const c=OC[+ocSel.value];document.getElementById('ocTerms').innerHTML=ocOrder.map(i=>{const t=c.terms[i];let cl='';if(ocDone){cl=t[1]?(ocPick.has(i)?'good':'miss'):(ocPick.has(i)?'wrong':'dim')}else if(ocPick.has(i))cl='sel';return `<button class="tok tc ${cl}" data-i="${i}">${t[0]}</button>`}).join('')}
 document.getElementById('ocTerms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ocDone)return;const i=+b.dataset.i;ocPick.has(i)?ocPick.delete(i):ocPick.add(i);ocTerms()});
 function hl(k){document.querySelectorAll('#ocTxt mark').forEach(m=>m.classList.toggle('on',m.dataset.k===k));const m=document.querySelector(`#ocTxt mark[data-k="${k}"]`);if(m)m.scrollIntoView({behavior:'smooth',block:'center'})}
