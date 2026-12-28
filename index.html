@@ -262,7 +262,7 @@ input[type=search]{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;
 .expl{list-style:none;padding:0;margin:10px 0}
 .expl li{padding:8px 0;border-bottom:1px solid var(--line)}
 .expl li button{min-height:32px;padding:2px 10px;font-size:14px;margin-left:6px}
-a.add{text-decoration:none}.fxl{display:block;font-size:.92em;line-height:1.45}.add{display:inline-block;font:700 12px/1.6 "Atkinson Hyperlegible",sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+a.add{text-decoration:none}.bronref{display:block;margin-top:6px;font-size:.85em;color:var(--mut,#666)}.bronref a{text-decoration:underline}.fxl{display:block;font-size:.92em;line-height:1.45}.add{display:inline-block;font:700 12px/1.6 "Atkinson Hyperlegible",sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px;white-space:nowrap}
 
 :where(main a){color:var(--key)}
 /* Start: de eilandenkaart */
@@ -405,7 +405,7 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 
 <section data-view="leren">
 <h2>Leren</h2>
-<p class="mut small">Alles komt uit je slides, de artikels en de inhoudstabel van het boek. Waar je <a class="add" href="#bronnen">aanvulling</a> ziet, staat uitleg die niet letterlijk in je slides staat. Het staat waarschijnlijk wel in het handboek, maar deze uitleg is gebaseerd op online bronnen of algemene sociologische kennis. Per onderwerp vind je de bron op de pagina <a href="#bronnen">Bronnen</a>.</p>
+<p class="mut small">De lessen zijn vereenvoudigd herschreven op basis van het handboek <i>Niemand is een eiland</i> en je slides. Staat er toch iets in dat niet uit het boek of de slides komt, dan staat de online bron er meteen bij. Een overzicht vind je bij <a href="#bronnen">Bronnen</a>.</p>
 <div class="row" style="margin-bottom:6px"><select id="lrSel" aria-label="Kies een hoofdstuk"></select></div>
 <div class="toc" id="toc"></div>
 <div id="lessen"></div>
@@ -556,17 +556,17 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 <section data-view="bronnen">
 <div style="max-width:880px">
 <h2>Bronnen</h2>
-<h3>Cursusmateriaal (de basis van alles in deze app)</h3>
+<h3>Cursusmateriaal (de basis van de app)</h3>
 <ul>
-<li>Handboek: Vranken, Bode, Claessens en Van Leuvenhaege, <i>Niemand is een eiland</i> (Acco, editie 2026). Inhoudstabel; hoofdstukken 1 tot en met 9, 11 en 12 vormen de basis van de Leren-teksten van die hoofdstukken (vereenvoudigd herschreven, met toestemming van de docent).</li>
+<li>Handboek: Vranken, Bode, Claessens en Van Leuvenhaege, <i>Niemand is een eiland</i> (Acco, editie 2026). Hoofdstukken 1 tot en met 9, 11 en 12 vormen de basis van de Leren-teksten (vereenvoudigd herschreven, met toestemming van de docent).</li>
 <li>Slides lesweek 1 (H1), lesweek 2 (H2 en H3), lesweek 3 (H4), lesweek 4 (H5), lesweek 5 (H6), lesweek 6 (H7), lesweek 7 (H8), lesweek 8 (H9), lesweek 9 (H11), college 10 (samenvatting H11 en H12).</li>
 <li>Feedbackweek: Essentie verbetersleutel proefexamen sociologie.</li>
 <li>Artikels: De Morgen, Toegang tot sport krijg je van thuis mee (06/09/2021); De Standaard, Plaats van je wieg bepaalt kansen in het onderwijs (13/12/2023); Knack, Fit is het nieuwe rijk (11/11/2026); De Morgen, Ouders tracken hun kinderen (21/11/2026).</li>
 </ul>
 <h3>Oefenmateriaal</h3>
-<p>Alle oefencasussen, quizvragen, sorteeroefeningen, stellingen, modelantwoorden en de Betekenis/Voorbeeld-uitleg bij flashcards zijn geschreven als oefening op de leerstof uit de slides. Ze zijn geen bron op zich. Waar een uitleg verder gaat dan de slides, staat hieronder op welke online bron ze steunt. Waar geen bron staat, is het een eigen omschrijving op basis van algemene sociologische kennis: leg die naast je handboek, dat blijft de maatstaf voor het examen.</p>
-<h3>Online bronnen per onderwerp</h3>
-<p class="mut small">Waar mogelijk zijn Nederlandstalige bronnen gekozen; voor klassieke studies zijn de beste bronnen vaak Engelstalig. Twee nuances: het pygmalionexperiment van Rosenthal en Jacobson kreeg veel kritiek en latere studies vonden een kleiner effect; en het begrip etnocentrisme bestond al vóór Sumner (1906), hij maakte het wel bekend.</p>
+<p>Quizvragen, stellingen, casussen, verwar-niet-paren, modelantwoorden en de uitleg bij flashcards zijn oefeningen op het handboek en de slides. Bij een flashcard toont "Cursus" de tekst van de slides en "Handboek" de omschrijving uit het boek; "Betekenis" en "Voorbeeld" zijn een vereenvoudigde uitleg daarvan. Het handboek blijft de maatstaf voor het examen.</p>
+<h3>Aanvullende bronnen (niet uit het boek of de slides)</h3>
+<p class="mut small">Bijna alles in deze app komt nu uit het handboek en de slides. Alleen de onderwerpen hieronder gaan verder: een bekend voorbeeld dat het boek niet geeft, of een begrip dat op de slides staat zonder uitleg in het boek. Waar zo'n onderwerp terugkomt in een les, flashcard, quizvraag of stelling, staat de bron er klikbaar bij. Nuance: het onderzoek van Rosenthal en Jacobson kreeg veel kritiek, latere studies vonden een kleiner effect.</p>
 <div id="brList"></div>
 </div>
 </section>
@@ -600,7 +600,7 @@ section[data-view="quiz"] .qz{max-width:none}section[data-view="quiz"] .mut{colo
 <script>
 {
 {const KEY='soc_theme';const b=document.getElementById('themeBtn');const mq=matchMedia('(prefers-color-scheme:dark)');const nu=()=>document.documentElement.getAttribute('data-theme')||(mq.matches?'dark':'light');const toon=()=>b.setAttribute('aria-checked',nu()==='dark');try{const t=localStorage.getItem(KEY);if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}toon();mq.addEventListener('change',toon);b.onclick=()=>{const n=nu()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem(KEY,n)}catch(e){}toon()}}
-const A=`<a class="add" href="#bronnen" title="Staat niet letterlijk in je slides. Bron: zie Bronnen">aanvulling</a>`;
+const A=`<span class="add" title="Eigen toelichting, niet uit het handboek of de slides">eigen toelichting</span>`;
 const CH=[["h1","H1 Niemand is een eiland"],["h2","H2 Sociologie als wetenschap"],["h3","H3 Veld van tegengestelde krachten"],["h4","H4 De ene bril is de andere niet"],["h5","H5 Paradigma's"],["h6","H6 Handelen, rol en status"],["h7","H7 Netwerken en groepen"],["h8","H8 Cultuur"],["h9","H9 Socialisatie en deviantie"],["h11","H11 Ongelijkheid en armoede"],["h12","H12 Mobiliteit, macht en gezag"],["ex","Proefexamen"]];
 const CHN=Object.fromEntries(CH);
 const opts=(extra)=>`<option value="all">Alle hoofdstukken</option>${CH.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}${extra||''}`;
@@ -1368,7 +1368,7 @@ const L=[
 <li><b>Sociale diskwalificatie</b> (Paugam): banden met de samenleving verzwakken; bijstand krijgen wordt een stigma en verandert je identiteit, via fasen van kwetsbaarheid, afhankelijkheid en het breken van banden.</li>
 <li><b>Marginalisering:</b> naar de rand gedreven worden, met minder macht, stem en kansen, tot zelfisolatie toe. Het eindstation is marginaliteit.</li>
 <li><b>Maatschappelijke kwetsbaarheid</b> (Vettenburg): een groep die in contact met instellingen telkens vooral de negatieve kant krijgt (controle, sancties) en minder van het positieve aanbod.</li></ul>`],
-["h11","l11b","Perspectieven op armoede en armoedebeleid",`<div class="tbl"><table><thead><tr><th></th><th>Oorzaak intern</th><th>Oorzaak extern</th></tr></thead><tbody><tr><th>Micro (individu, gezin)</th><td>Persoonlijke tekorten: <b>individuele schuld</b> (blaming the victim)</td><td>Persoonlijke ongevallen: <b>individueel ongeval</b></td></tr><tr><th>Meso (groepen, instituties)</th><td>Functioneren van de groep of institutie: <b>institutionele schuld</b></td><td>Factoren uit de omgeving: <b>institutioneel ongeval</b></td></tr><tr><th>Macro (samenleving)</th><td>Ordening van de samenleving: <b>maatschappelijke schuld</b></td><td>Veranderingen en conjunctuur: <b>maatschappelijk ongeval</b></td></tr></tbody></table></div><p><b>Drie vormen van interventies:</b> niet-structurele interventies, structurele interventies op individueel niveau en structurele interventies op systemisch niveau. ${A}Bijvoorbeeld noodhulp, begeleiding of opleiding, en de regels of verdeling zelf veranderen.</p>`],
+["h11","l11b","Perspectieven op armoede en armoedebeleid",`<div class="tbl"><table><thead><tr><th></th><th>Oorzaak intern</th><th>Oorzaak extern</th></tr></thead><tbody><tr><th>Micro (individu, gezin)</th><td>Persoonlijke tekorten: <b>individuele schuld</b> (blaming the victim)</td><td>Persoonlijke ongevallen: <b>individueel ongeval</b></td></tr><tr><th>Meso (groepen, instituties)</th><td>Functioneren van de groep of institutie: <b>institutionele schuld</b></td><td>Factoren uit de omgeving: <b>institutioneel ongeval</b></td></tr><tr><th>Macro (samenleving)</th><td>Ordening van de samenleving: <b>maatschappelijke schuld</b></td><td>Veranderingen en conjunctuur: <b>maatschappelijk ongeval</b></td></tr></tbody></table></div><p><b>Drie vormen van interventies:</b> niet-structurele interventies, structurele interventies op individueel niveau en structurele interventies op systemisch niveau. Bijvoorbeeld noodhulp, begeleiding of opleiding, en de regels of verdeling zelf veranderen.</p>`],
 ["h11","b11c","11.5 Slavernij, standen, kasten en klassen",`<p>Is een samenleving zonder lagen mogelijk? Strikt genomen niet: overal zijn er minstens statusverschillen. Een samenleving met enkel <b>universele beginselen van rangtoewijzing</b> (zoals leeftijd, iedereen wordt ooit oud) mogen we egalitair noemen. Wat daar ontbreekt, is het opstapelen van bezit en macht bij enkelen (Aboriginals, pygmeeën, first nations). <b>Gestratificeerde</b> samenlevingen kennen posities toe op basis van bezit of rituele reinheid.</p>
 <p>Het verschil tussen de vier vormen:</p>
 <ul><li><b>Slavernij:</b> gelegitimeerd door eigendom, de mens als koopwaar, posities geërfd, mobiliteit uitzonderlijk, huwen uitgesloten. Overal en altijd, tot vandaag.</li>
@@ -1490,15 +1490,15 @@ const L12=[
 const F12=[
 ["h12","Sociale mobiliteit","Sociale mobiliteit is het stijgen of dalen van een persoon of groep op de sociale ladder, van de ene sociale positie naar de andere."],
 ["h12","Horizontale vs verticale mobiliteit","Aanvulling: horizontaal = van positie veranderen zonder te stijgen of te dalen; verticaal = stijgen of dalen op de sociale ladder."],
-["h12","Inter- vs intragenerationele mobiliteit","Aanvulling: intergenerationeel = je positie vergeleken met die van je ouders; intragenerationeel = verandering binnen je eigen loopbaan."],
+["h12","Inter- vs intragenerationele mobiliteit","Intergenerationeel = je positie vergeleken met die van je ouders; intragenerationeel = verandering binnen je eigen loopbaan."],
 ["h12","Beperkingen van verticale mobiliteit","Ook in een open samenleving zijn er beperkingen. Onderwijs kan helpen, maar in veel scholen is er weinig sociale mix. In 2023-2024 stroomde 67% uit naar het hoger onderwijs, en dat aandeel stijgt met het opleidingsniveau van de moeder."],
 ["h12","Beïnvloeding","Beïnvloeding is het proces waarbij de houdingen of overtuigingen van iemand veranderen door interactie met anderen."],
-["h12","Informationele vs normatieve beïnvloeding","Aanvulling: informationeel = je neemt iets over omdat je denkt dat de ander het beter weet; normatief = je past je aan om erbij te horen."],
+["h12","Informationele vs normatieve beïnvloeding","Informationeel = je neemt iets over omdat je denkt dat de ander het beter weet; normatief = je past je aan om erbij te horen."],
 ["h12","Gezag","Gezag is gerechtvaardigde beïnvloeding door anderen. Leden schikken zich naar legitieme gezagdragers en aanvaarden de bevoegdheden van hun positie."],
-["h12","Drie vormen van gezag","Gezag kan charismatisch, traditioneel of rationeel-legaal zijn. Aanvulling: persoonlijkheid, traditie, regels en functie."],
+["h12","Drie vormen van gezag","Gezag kan charismatisch, traditioneel of rationeel-legaal zijn. Ter verduidelijking: persoonlijkheid, traditie, regels en functie."],
 ["h12","Macht (Weber)","Macht betekent dat je de handelingsmogelijkheden van anderen kan beperken en hen op een bepaalde manier kan doen handelen, zelfs tegen hun wil in."],
 ["h12","Vier machtsbronnen","Er zijn vier machtsbronnen: politieke, economische, sociale en culturele."],
-["h12","Macht vs manipulatie en dominantie","Macht is niet hetzelfde als manipulatie of dominantie. Aanvulling: manipulatie = beïnvloeden zonder dat de ander het doorheeft."],
+["h12","Macht vs manipulatie en dominantie","Macht is niet hetzelfde als manipulatie of dominantie. Ter verduidelijking: manipulatie = beïnvloeden zonder dat de ander het doorheeft."],
 ["h12","Elites","Elites zitten op het knooppunt van veel netwerken en dicht bij veel machtsbronnen. De centrale vraag is: 'who rules?'"],
 ["h12","Elites volgens Mills, Bourdieu, Galbraith","Volgens Mills vormen de economische, politieke en militaire elite een ondoordringbare toplaag. Volgens Bourdieu hangt de elite samen door gedeelde belangen en habitus. Volgens Galbraith houden machtsgroepen elkaar in evenwicht (checks and balances)."],
 ["h12","Sociale mobilisatie","Sociale media hebben een impact op macht, omdat burgers zich snel kunnen organiseren."],
@@ -1524,15 +1524,15 @@ const QV5=[
 ["h12","Sofie begon als kassamedewerker en is nu, tien jaar later, winkelmanager. Welke mobiliteit?",["Intergenerationele","Intragenerationele, opwaarts verticaal","Horizontale","Neerwaartse"],1,"Binnen haar eigen loopbaan stijgt ze."],
 ["h12","Een leerkracht wisselt van school, met hetzelfde loon en dezelfde functie. Welke mobiliteit?",["Horizontale","Verticale","Intergenerationele","Geen enkele"],0,"Andere positie, zelfde niveau."],
 ["h12","Een kaderlid verliest zijn job en werkt nu als koerier. Welke mobiliteit?",["Opwaartse verticale","Neerwaartse verticale (intragenerationeel)","Horizontale","Intergenerationele opwaartse"],1,"Dalen binnen de eigen loopbaan."],
-["h12","Je kiest een studierichting omdat je oudere neef, die er zelf zat, zegt dat ze de beste jobkansen biedt. Welke beïnvloeding?",["Informationele beïnvloeding","Normatieve beïnvloeding","Manipulatie","Dominantie"],0,"Je neemt het over omdat je denkt dat hij het beter weet. (Uitleg is een aanvulling.)"],
-["h12","Je draagt dezelfde sneakers als je vriendengroep, omdat je niet uit de toon wil vallen. Welke beïnvloeding?",["Informationele","Normatieve","Rationeel-legaal gezag","Charismatisch gezag"],1,"Je past je aan om erbij te horen. (Uitleg is een aanvulling.)"],
-["h12","Leerlingen volgen de regels van de directeur omdat hij volgens het schoolreglement die bevoegdheid heeft. Welk gezag?",["Charismatisch","Traditioneel","Rationeel-legaal","Geen gezag"],2,"Gebaseerd op regels en functie. (Uitleg is een aanvulling.)"],
-["h12","Duizenden jongeren volgen een klimaatactiviste omdat ze haar zo bezielend vinden. Welk gezag?",["Charismatisch","Traditioneel","Rationeel-legaal","Economisch"],0,"Gebaseerd op de persoonlijkheid van de leider. (Uitleg is een aanvulling.)"],
-["h12","In een familiebedrijf heeft de oudste zoon altijd het laatste woord, 'omdat dat al generaties zo is'. Welk gezag?",["Charismatisch","Traditioneel","Rationeel-legaal","Normatief"],1,"Gebaseerd op traditie. (Uitleg is een aanvulling.)"],
+["h12","Je kiest een studierichting omdat je oudere neef, die er zelf zat, zegt dat ze de beste jobkansen biedt. Welke beïnvloeding?",["Informationele beïnvloeding","Normatieve beïnvloeding","Manipulatie","Dominantie"],0,"Je neemt het over omdat je denkt dat hij het beter weet."],
+["h12","Je draagt dezelfde sneakers als je vriendengroep, omdat je niet uit de toon wil vallen. Welke beïnvloeding?",["Informationele","Normatieve","Rationeel-legaal gezag","Charismatisch gezag"],1,"Je past je aan om erbij te horen."],
+["h12","Leerlingen volgen de regels van de directeur omdat hij volgens het schoolreglement die bevoegdheid heeft. Welk gezag?",["Charismatisch","Traditioneel","Rationeel-legaal","Geen gezag"],2,"Gebaseerd op regels en functie."],
+["h12","Duizenden jongeren volgen een klimaatactiviste omdat ze haar zo bezielend vinden. Welk gezag?",["Charismatisch","Traditioneel","Rationeel-legaal","Economisch"],0,"Gebaseerd op de persoonlijkheid van de leider."],
+["h12","In een familiebedrijf heeft de oudste zoon altijd het laatste woord, 'omdat dat al generaties zo is'. Welk gezag?",["Charismatisch","Traditioneel","Rationeel-legaal","Normatief"],1,"Gebaseerd op traditie."],
 ["h12","Een huisbaas dreigt een huurder op straat te zetten als die klaagt over schimmel. De huurder zwijgt. Is dit macht of gezag?",["Gezag, want het is legitiem","Macht: hij beperkt de handelingsmogelijkheden van de huurder tegen diens wil in","Geen van beide","Charismatisch gezag"],1,"Macht werkt ook tegen iemands wil in; gezag is aanvaard."],
 ["h12","Een multinational dreigt een fabriek te sluiten als de regering de belasting verhoogt. Welke machtsbron gebruikt ze vooral?",["Economische","Culturele","Sociale","Traditionele"],0,"Geld, bezit en jobs als drukmiddel."],
-["h12","Een bekende tv-presentator beïnvloedt via zijn programma hoe miljoenen mensen over migratie denken. Welke machtsbron?",["Culturele","Economische","Politieke","Geen"],0,"Invloed op ideeën, prestige, media. (Uitleg is een aanvulling.)"],
-["h12","Iemand vindt een job omdat zijn vader golft met de directeur. Welke machtsbron speelt hier?",["Sociale","Politieke","Culturele","Charismatische"],0,"Netwerken en relaties. (Uitleg is een aanvulling.)"],
+["h12","Een bekende tv-presentator beïnvloedt via zijn programma hoe miljoenen mensen over migratie denken. Welke machtsbron?",["Culturele","Economische","Politieke","Geen"],0,"Invloed op ideeën, prestige, media."],
+["h12","Iemand vindt een job omdat zijn vader golft met de directeur. Welke machtsbron speelt hier?",["Sociale","Politieke","Culturele","Charismatische"],0,"Netwerken en relaties."],
 ["h12","Een reclame speelt bewust in op onzekerheid over je lichaam, zonder dat je het doorhebt. Wat is dit eerder dan macht?",["Manipulatie","Gezag","Sociale mobilisatie","Privilege"],0,"De slide stelt dat macht niet hetzelfde is als manipulatie of dominantie."],
 ["h12","De CEO's van grote banken, ministers en legerleiders kennen elkaar, zitten in dezelfde clubs en nemen samen beslissingen. Welke visie op elites past?",["Mills: power elite","Galbraith: checks and balances","Sociale mobilisatie","Normatieve beïnvloeding"],0,"Een ondoordringbare toplaag van economische, politieke en militaire elite."],
 ["h12","Vakbonden, werkgevers, milieuorganisaties en de regering houden elkaar in evenwicht; geen enkele groep beslist alleen. Welke visie?",["Mills","Galbraith: pluralistisch model van checks and balances","Bourdieu","Marx"],1,"Verschillende machtsgroepen houden elkaar in evenwicht."],
@@ -1550,9 +1550,9 @@ mac:{n:"H12: machtsbronnen",bins:["Politiek","Economisch","Sociaal","Cultureel"]
 };
 const VN12=[
 ["Gezag","Macht","H12","Gerechtvaardigde beïnvloeding: de leden aanvaarden de bevoegdheden van de gezagdrager.","De handelingsmogelijkheden van anderen beperken, zelfs tegen hun wil in.",[["Leerlingen volgen de regels van een leerkracht die ze als legitiem zien.",0],["Een werkgever dreigt met ontslag als je je niet stil houdt.",1],["Burgers betalen belastingen omdat de wet dat bepaalt.",0],["Een bende dwingt winkeliers om te betalen.",1]]],
-["Horizontale mobiliteit","Verticale mobiliteit","H12","Andere positie op hetzelfde niveau. (Uitleg is een aanvulling.)","Stijgen of dalen op de sociale ladder. (Uitleg is een aanvulling.)",[["Een verpleegkundige wisselt van ziekenhuis.",0],["Een arbeider wordt ingenieur.",1],["Een bediende verandert van werkgever, met hetzelfde loon.",0],["Een kaderlid wordt na ontslag koerier.",1]]],
-["Intergenerationele mobiliteit","Intragenerationele mobiliteit","H12","Je positie vergeleken met die van je ouders. (Uitleg is een aanvulling.)","Een verandering binnen je eigen leven of loopbaan. (Uitleg is een aanvulling.)",[["De dochter van een arbeider wordt arts.",0],["Een kassamedewerker wordt winkelmanager.",1],["De zoon van een notaris wordt koerier.",0],["Een student werkt zich op van stagiair tot directeur.",1]]],
-["Informationele beïnvloeding","Normatieve beïnvloeding","H12","Je neemt iets over omdat je denkt dat de ander het beter weet. (Uitleg is een aanvulling.)","Je past je aan om erbij te horen of afkeuring te vermijden. (Uitleg is een aanvulling.)",[["Je volgt het advies van een dokter.",0],["Je lacht mee met een grap die je niet grappig vindt, omdat iedereen lacht.",1],["Je kiest een gsm na het lezen van een testrapport.",0],["Je draagt dezelfde kleren als je vriendengroep.",1]]]
+["Horizontale mobiliteit","Verticale mobiliteit","H12","Andere positie op hetzelfde niveau.","Stijgen of dalen op de sociale ladder.",[["Een verpleegkundige wisselt van ziekenhuis.",0],["Een arbeider wordt ingenieur.",1],["Een bediende verandert van werkgever, met hetzelfde loon.",0],["Een kaderlid wordt na ontslag koerier.",1]]],
+["Intergenerationele mobiliteit","Intragenerationele mobiliteit","H12","Je positie vergeleken met die van je ouders.","Een verandering binnen je eigen leven of loopbaan.",[["De dochter van een arbeider wordt arts.",0],["Een kassamedewerker wordt winkelmanager.",1],["De zoon van een notaris wordt koerier.",0],["Een student werkt zich op van stagiair tot directeur.",1]]],
+["Informationele beïnvloeding","Normatieve beïnvloeding","H12","Je neemt iets over omdat je denkt dat de ander het beter weet.","Je past je aan om erbij te horen of afkeuring te vermijden.",[["Je volgt het advies van een dokter.",0],["Je lacht mee met een grap die je niet grappig vindt, omdat iedereen lacht.",1],["Je kiest een gsm na het lezen van een testrapport.",0],["Je draagt dezelfde kleren als je vriendengroep.",1]]]
 ];
 const EX12=[
 ["Intergenerationele mobiliteit",["Ik vergelijk iemands positie met die van zijn of haar ouders","Ik benoem of het stijgen of dalen is","Ik toon wat de verandering mogelijk maakte of belemmerde"],"Mijn buurvrouw is de eerste in haar familie met een diploma hoger onderwijs: haar ouders werkten in de haven, zij is nu maatschappelijk werker. Dat is opwaartse intergenerationele mobiliteit, mogelijk gemaakt door studiebeurzen en een leerkracht die haar aanmoedigde."],
@@ -1563,6 +1563,95 @@ const EX12=[
 
 {const i=L.findIndex(l=>l[0]==='ex');L.splice(i,0,...L12);
  const c=L.find(l=>l[1]==='l11c');if(c)c[3]+=`<p><b>Samenvatting H11 (college 10):</b> sociale posities staan naast elkaar of in een hiërarchie (boven of onder elkaar), en binnen samenlevingen bestaan breuklijnen. Sociale ongelijkheid is niet hetzelfde als sociale uitsluiting. Bij sociale stratificatie wordt ongelijkheid in de samenleving verankerd; vandaag meestal in de vorm van sociale klassen. Armoede is een netwerk van sociale uitsluitingen over meerdere gebieden van het individuele en collectieve bestaan.</p><p class="mut small">Oefening uit de les: zie je in het beeldfragment voorbeelden van in- en uitsluiting, en op welk niveau (micro, meso, macro) situeren die zich?</p>`;}
+const SRC={
+os72:["OpenStax, Introduction to Sociology 3e, 7.2 Theoretical Perspectives on Deviance and Crime","https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"],
+mills:["Simply Psychology: Sociological Imagination (Mills)","https://www.simplypsychology.org/sociological-imagination.html"],
+veb1:["Veblen, The Theory of the Leisure Class (1899), Project Gutenberg","https://www.gutenberg.org/etext/833"],
+veb2:["EBSCO Research Starter: The Theory of the Leisure Class","https://www.ebsco.com/research-starters/literature-and-writing/theory-leisure-class-thorstein-veblen"],
+cont:["Simply Psychology: Intergroup Contact Hypothesis (Allport)","https://www.simplypsychology.org/contact-hypothesis.html"],
+sis:["Open University, digitaal archief: video met het experiment van Sissons","https://www.open.ac.uk/library/digital-archive/video:NINH30093"],
+pyg1:["Wikipedia: Pygmalion in the Classroom (met kritiek)","https://en.wikipedia.org/wiki/Pygmalion_in_the_Classroom"],
+pyg2:["Simply Psychology: Pygmalion Effect","https://www.simplypsychology.org/pygmalion-effect.html"],
+pyg3:["Lee Jussim (Rutgers): The Pygmalion controversy","https://sites.rutgers.edu/lee-jussim/?p=599"],
+hopi1:["Merton (1957), Manifest and Latent Functions, tekstfragment (UMD)","https://www.d.umn.edu/cla/faculty/jhamlin/4111/Merton/Social%20Theory%20and%20Social%20Structure.htm"],
+hopi2:["Merton in zijn eigen woorden: de Hopi-ceremonie (RSU)","https://faculty.rsu.edu/users/f/felwell/www/presentations/MertWords/1968,%20pp.%20118-119.html"],
+bank1:["Wikipedia: Self-fulfilling prophecy (Merton, Last National Bank)","https://en.wikipedia.org/wiki/Self-fulfilling_prophecy"],
+bank2:["M. Biggs (Oxford): Self-Fulfilling Prophecies","https://users.ox.ac.uk/~sfos0060/prophecies.pdf"],
+mead1:["EBSCO Research Starter: Mead, Taking the Role of the Other","https://www.ebsco.com/research-starters/social-sciences-and-humanities/george-herbert-mead-taking-role-other"],
+mead2:["Mead (1934), Mind, Self and Society, sectie 25: The 'I' and the 'Me'","https://brocku.ca/MeadProject/Mead/pubs2/mindself/Mead_1934_25.html"],
+goff1:["Wikipedia: Dramaturgy (sociology), front stage en back stage","https://www.wikipedia.com/wiki/Back_region"],
+goff2:["EBSCO Research Starter: Dramaturgical Analysis (Goffman)","https://www.ebsco.com/research-starters/drama-and-theater-arts/dramaturgical-analysis"],
+put1:["Beyond Intractability: samenvatting van Bowling Alone","https://www.beyondintractability.org/bksum/putnam-bowling"],
+put2:["Harvard Kennedy School: Putnam en sociaal kapitaal","https://www.hks.harvard.edu/faculty-research/policy-topics/social-policy/social-capital-predicting-epidemic-loneliness-and"],
+sto1:["EBSCO Research Starter: Studies in Social Psychology in World War II","https://www.ebsco.com/research-starters/psychology/studies-social-psychology-world-war-ii"],
+sto2:["Harvard Magazine: Samuel Stouffer en relatieve deprivatie","https://harvardmag.com/2019/02/samuel-stouffer"],
+sum1:["Bizumic (2014): Who Coined the Concept of Ethnocentrism?","https://dx.doi.org/10.5964%2Fjspp.v2i1.264"],
+sum2:["Wikipedia: Ethnocentrism (Sumner, Folkways 1906)","https://Www.Wikipedia.org/wiki/Ethnocentric"],
+ogb:["Howard Community College (open textbook): Sources of Social Change, cultural lag","https://pressbooks.howardcc.edu/soci101/chapter/20-2-sources-of-social-change/"],
+beck1:["D. Geldof (2015, NL): terugblik op het oeuvre van Ulrich Beck, Sociologos","https://lirias.kuleuven.be/retrieve/711384"],
+beck2:["Duitsland Instituut (NL): Ulrich Beck, socioloog met hart voor Europa","https://duitslandinstituut.nl/artikel/pdf/9058"],
+sd1:["D. Geldof en R. Vanhaeren (NL): De stad van de 21ste eeuw is superdivers","https://kcgezinswetenschappen.odisee.be/media/23990"],
+sd2:["VRT NWS (2019): Vlaanderen worstelt met superdiversiteit","https://www.vrt.be/vrtnws/nl/2019/06/03/vlaanderen-worstelt-met-superdiversiteit/"],
+sd3:["D. Geldof en S. Oosterlynck (NL): Conviviaal samenleven in de superdiverse stad","https://medialibrary.uantwerpen.be/oldcontent/container30185/files/Geldof%20%26%20Oosterlynck%20-%20Convivialiteit.pdf"],
+suth:["Britannica: White-collar crime (Sutherland, 1939)","https://www.britannica.com/topic/white-collar-crime"],
+ryan:["Wikipedia: Victim blaming (William Ryan, 1971)","https://en.wikipedia.org/wiki/Victim_blaming"],
+en1:["Vlaanderen.be (NL): Wat is energiearmoede","https://www.vlaanderen.be/lokaal-energie-en-klimaatbeleid/energiearmoede/wat-is-energiearmoede"],
+en2:["Koning Boudewijnstichting (NL): Barometer energiearmoede 2024","https://media.kbs-frb.be/nl/media/11815/Barometer%20Energiearmoede%202024"],
+whe:["University of Wisconsin: Wheel of Privilege and Power (Vanderwoerd, Duckworth)","https://kb.wisc.edu/instructional-resources/page.php?id=119380"]
+};
+const EIGEN=null;
+/* Alleen onderwerpen die niet (zo) in het handboek of de slides staan */
+const BR=[
+["h1","Mills' rekenvoorbeeld over werkloosheid (100.000 inwoners, 50 miljoen)",["mills"]],
+["h1","Veblen en de 'leisure class' (het handboek noemt enkel de term conspicuous consumption)",["veb1","veb2"]],
+["h2","Merton: de bank die failliet gaat door een gerucht",["bank1","bank2"]],
+["h4","Rosenthal en Jacobson: de 'laatbloeiers' in de klas (het handboek gebruikt Shaws Pygmalion)",["pyg1","pyg2","pyg3"]],
+["h4","Sissons: het experiment in Paddington Station (plaats en opzet)",["sis"]],
+["h4","Contacthypothese (Allport)",["cont"]],
+["h5","De regendans van de Hopi (Merton, manifeste en latente functie)",["hopi1","hopi2"]],
+["h5","IK en MIJ (Mead): achtergrond bij de slide",["mead1","mead2"]],
+["h5","The personal is political, agency, consumer- en DIY-feminisme (slide-oefening)",EIGEN],
+["h6","Hyperpersonalisering en interconnectedness",EIGEN],
+["h6","Goffman: de ober in de eetzaal en de keuken",["goff1","goff2"]],
+["h7","Putnam: Bowling Alone (het handboek bespreekt bonding en bridging, niet het bowlingvoorbeeld)",["put1","put2"]],
+["h7","Stouffer: de Amerikaanse soldaat (relatieve deprivatie)",["sto1","sto2"]],
+["h7","Het begrip etnocentrisme (Sumner)",["sum1","sum2"]],
+["h8","Vreemdheid als sociale constructie",EIGEN],
+["h8","Ogburn: nieuwe machines en arbeidsongevallen (cultural lag)",["ogb"]],
+["h8","Wereldrisicomaatschappij (Beck)",["beck1","beck2"]],
+["h8","Majority-minority city",["sd1","sd2","sd3"]],
+["h9","Cultuur als tweede natuur, virtual peer pressure",EIGEN],
+["h9","Merton: anomietheorie en de American Dream als verklaring voor deviantie",["os72"]],
+["h9","Sutherland als bedenker van 'witteboordencriminaliteit'",["suth"]],
+["h9","William Ryan als bedenker van 'blaming the victim'",["ryan"]],
+["h11","Energiearmoede",["en1","en2"]],
+["h12","Wheel of power and privilege",["whe"]]
+];
+/* automatische bronvermelding in uitleg en oefeningen */
+const NBREF=[
+[/Rosenthal|laatbloeier/i,["pyg1","pyg2"]],
+[/Paddington/i,["sis"]],
+[/bank.{0,80}(gerucht|failliet)|(gerucht|failliet).{0,80}bank/i,["bank1"]],
+[/\bHopi|regendans/,["hopi1"]],
+[/Goffman.{0,120}\bober\b|\bober\b.{0,120}(keuken|eetzaal|gasten)/i,["goff1"]],
+[/Stouffer|militaire politie|luchtmacht/i,["sto1","sto2"]],
+[/[Bb]owling|alleen bowlen/,["put1"]],
+[/Ogburn.{0,160}(ongeval|machine)|arbeidsongevallen/i,["ogb"]],
+[/anomietheorie|American Dream.{0,160}(devian|anomie)/i,["os72"]],
+[/contacthypothese|Allport/i,["cont"]],
+[/wereldrisicomaatschappij/i,["beck1"]],
+[/majority-minority/i,["sd1"]],
+[/energiearmoede/i,["en1"]],
+[/Wheel of (power|privilege)/i,["whe"]],
+[/etnocentris/i,["sum2"]],
+[/Mills.{0,200}(100\.000|50 miljoen)|(100\.000|50 miljoen).{0,200}werkloos/i,["mills"]],
+[/leisure class/i,["veb2"]],
+[/Sutherland/,["suth"]],
+[/William Ryan|Ryan \(1971\)/,["ryan"]],
+[/\bIK\b.{0,40}\bMIJ\b|\bMIJ\b.{0,40}\bIK\b/,["mead1"]]
+];
+function bronRef(...txt){const t=txt.filter(Boolean).join(' ');const ks=[];NBREF.forEach(([re,k])=>{if(re.test(t))k.forEach(x=>{if(!ks.includes(x))ks.push(x)})});if(!ks.length)return '';return `<span class="bronref">Bron: ${ks.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join(' · ')}</span>`}
+
 const UIT=[
 ["h1","Hyperindividualisme","Een sterk doorgedreven individualisme: het individu, zijn keuzes en zelfontplooiing staan centraal, en banden met anderen verliezen aan belang."],
 ["h1","Magische driehoek: de drie zijden","Menselijk product: mensen maken samen de regels en instellingen. Objectieve werkelijkheid: eenmaal gemaakt, bestaan die buiten ons en leggen ze ons iets op. Mens als sociaal product: wij worden er zelf door gevormd."],
@@ -1638,8 +1727,8 @@ const UIT=[
 ["h11","Sociale sluiting","Een groep schermt haar voordelen af door anderen uit te sluiten, bijvoorbeeld via diploma-eisen, netwerken of lidmaatschap."],
 ["h11","Uitbuiting versus onderdrukking (Wright)","Uitbuiting: de ene groep haalt voordeel uit de arbeid van de andere en heeft die dus nodig. Onderdrukking: de ene groep sluit de andere uit van middelen zonder haar nodig te hebben; extreem: genocide."]
 ];
-{const byC={};UIT.forEach(u=>(byC[u[0]]=byC[u[0]]||[]).push(u));
- for(const c in byC){let last=-1;L.forEach((l,i)=>{if(l[0]===c)last=i});const html=`<p class="mut small">Begrippen die in de slides genoemd worden zonder uitleg. ${A}Niet letterlijk uit je slides; de bron per begrip staat bij Bronnen.</p><ul>${byC[c].map(u=>`<li><b>${u[1]}:</b> ${u[2]}</li>`).join('')}</ul>`;L.splice(last+1,0,[c,'u'+c,'Begrippen uit de slides, uitgelegd',html])}}
+{const UITKEEP=new Set(["The personal is political", "Agency", "Consumer-feminisme en DIY-feminisme", "Hyperpersonalisering", "Interconnectedness", "Etnocentrisme", "Majority-minority city", "Vreemdheid is een sociale constructie", "Wereldrisicomaatschappij", "Cultuur als tweede natuur", "Virtual peer pressure", "Energiearmoede"]);const byC={};UIT.filter(u=>UITKEEP.has(u[1])).forEach(u=>(byC[u[0]]=byC[u[0]]||[]).push(u));
+ for(const c in byC){let last=-1;L.forEach((l,i)=>{if(l[0]===c)last=i});const html=`<p class="mut small">Deze begrippen staan op je slides, maar worden niet uitgelegd in het handboek. De uitleg is een ${A}; waar ze op een online bron steunt, staat die erbij.</p><ul>${byC[c].map(u=>`<li><b>${u[1]}:</b> ${u[2]} ${bronRef(u[1],u[2])}</li>`).join('')}</ul>`;L.splice(last+1,0,[c,'u'+c,'Begrippen uit de slides, uitgelegd',html])}}
 
 const KL=[
 ["h1","Mills: werkloosheid","C. Wright Mills (1959)","Als in een stad van 100.000 inwoners één persoon werkloos is, is dat zijn persoonlijk probleem en zoek je de oorzaak bij hem. Als 15 van de 50 miljoen mensen werkloos zijn, is het een maatschappelijk probleem en ligt de oorzaak in de structuur van de economie.","Sociologische verbeelding"],
@@ -1665,8 +1754,8 @@ const KL=[
 ["h9","Merton: de American Dream","Robert K. Merton (1938)","De Amerikaanse samenleving stelt rijkdom en succes voor iedereen als doel, maar niet iedereen heeft de middelen om dat te bereiken. Die spanning verklaart volgens Merton een deel van de deviantie.","Anomietheorie"],
 ["h9","Becker: outsiders","Howard Becker, Outsiders (1963)","Becker bestudeerde marihuanagebruikers en jazzmuzikanten. Hij toonde dat afwijkend gedrag niet in het gedrag zelf zit, maar ontstaat wanneer anderen het als afwijkend beschouwen en behandelen.","Labeling, secundaire deviantie"]
 ];
-{const byC={};KL.forEach(k=>(byC[k[0]]=byC[k[0]]||[]).push(k));
- for(const c in byC){let last=-1;L.forEach((l,i)=>{if(l[0]===c)last=i});const html=`<p class="mut small">${A}Bekende voorbeelden die in inleidingen tot de sociologie vaak gebruikt worden om de begrippen uit je slides te illustreren. Ze staan niet in je slides; de bronnen staan bij Bronnen.</p><ul>${byC[c].map(k=>`<li><b>${k[1]}</b> <span class="mut small">${k[2]}</span><br>${k[3]}<br><span class="mut small">Begrip: ${k[4]}</span></li>`).join('')}</ul>`;L.splice(last+1,0,[c,'k'+c,'Klassieke voorbeelden',html])}}
+{const KLKEEP=new Set(["Mills: werkloosheid", "Veblen: de leisure class", "Merton: de bank die failliet gaat", "Rosenthal en Jacobson: laatbloeiers in de klas", "Merton: de regendans van de Hopi", "Goffman: de ober", "Putnam: alleen bowlen", "De Amerikaanse soldaat", "Ogburn: machines en arbeidsongevallen", "Sissons: de weg vragen in Paddington", "Merton: de American Dream"]);const byC={};KL.filter(k=>KLKEEP.has(k[1])).forEach(k=>(byC[k[0]]=byC[k[0]]||[]).push(k));
+ for(const c in byC){let last=-1;L.forEach((l,i)=>{if(l[0]===c)last=i});const html=`<p class="mut small">Bekende voorbeelden uit inleidingen tot de sociologie die niet (zo) in het handboek staan. Ze illustreren begrippen uit het boek en de slides; de bron staat telkens bij het voorbeeld.</p><ul>${byC[c].map(k=>`<li><b>${k[1]}</b> <span class="mut small">${k[2]}</span><br>${k[3]}<br><span class="mut small">Begrip: ${k[4]}</span> ${bronRef(k[1],k[2],k[3],k[4])}</li>`).join('')}</ul>`;L.splice(last+1,0,[c,'k'+c,'Klassieke voorbeelden',html])}}
 
 const lrSel=document.getElementById('lrSel');
 lrSel.innerHTML=opts();
@@ -1685,7 +1774,7 @@ h12:"handboek <i>Niemand is een eiland</i>, hoofdstuk 12; slides college 10 (her
 ex:"Feedbackweek: \"Essentie verbetersleutel proefexamen sociologie\"."
 };
 let LR_READY=false;
-function lrRender(){const c=lrSel.value;const ls=L.filter(l=>c==='all'||l[0]===c);document.getElementById('toc').innerHTML=ls.map(l=>`<a href="#leren" data-j="${l[1]}">${l[2]}</a>`).join('');let last='';document.getElementById('lessen').innerHTML=ls.map(l=>{const h=l[0]!==last?`<h2 style="margin-top:28px">${CHN[l[0]]}</h2>${CHSRC[l[0]]?`<p class="mut small" style="margin:-4px 0 14px"><b>Bron:</b> ${CHSRC[l[0]]}</p>`:''}`:'';last=l[0];return `${h}<article class="les" id="${l[1]}" data-ch="${l[0]}"><h3>${l[2]}</h3>${l[3]}</article>`}).join('')+(c!=='all'?(()=>{const ids=CH.map(x=>x[0]);const i=ids.indexOf(c);const p=ids[i-1],n=ids[i+1];return `<div class="chnav">${p?`<button data-ch="${p}">← ${CHN[p]}</button>`:'<span></span>'}${n?`<button class="pri" data-ch="${n}">${CHN[n]} →</button>`:''}</div>`})():'');document.querySelectorAll('#lessen .chnav button').forEach(bt=>bt.onclick=()=>{lrSel.value=bt.dataset.ch;lrSel.onchange()});if(LR_READY)lrExtras()}
+function lrRender(){const c=lrSel.value;const ls=L.filter(l=>c==='all'||l[0]===c);document.getElementById('toc').innerHTML=ls.map(l=>`<a href="#leren" data-j="${l[1]}">${l[2]}</a>`).join('');let last='';document.getElementById('lessen').innerHTML=ls.map(l=>{const h=l[0]!==last?`<h2 style="margin-top:28px">${CHN[l[0]]}</h2>${CHSRC[l[0]]?`<p class="mut small" style="margin:-4px 0 14px"><b>Bron:</b> ${CHSRC[l[0]]}</p>`:''}`:'';last=l[0];return `${h}<article class="les" id="${l[1]}" data-ch="${l[0]}"><h3>${l[2]}</h3>${l[3]}${/^[uk]h/.test(l[1])?'':bronRef(l[3].replace(/<[^>]+>/g,' '))}</article>`}).join('')+(c!=='all'?(()=>{const ids=CH.map(x=>x[0]);const i=ids.indexOf(c);const p=ids[i-1],n=ids[i+1];return `<div class="chnav">${p?`<button data-ch="${p}">← ${CHN[p]}</button>`:'<span></span>'}${n?`<button class="pri" data-ch="${n}">${CHN[n]} →</button>`:''}</div>`})():'');document.querySelectorAll('#lessen .chnav button').forEach(bt=>bt.onclick=()=>{lrSel.value=bt.dataset.ch;lrSel.onchange()});if(LR_READY)lrExtras()}
 {const l0=(()=>{try{const v=JSON.parse(localStorage.getItem('soc_last')||'null');return v&&v.ch}catch(e){return null}})();lrSel.value=l0&&CHN[l0]?l0:'h1'}
 lrSel.onchange=()=>{lrRender();try{localStorage.setItem('soc_last',JSON.stringify({v:'leren',ch:lrSel.value}))}catch(e){}window.scrollTo(0,0)};lrRender();
 document.getElementById('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:'smooth'})});
@@ -2402,7 +2491,7 @@ FB.push(
 FB.forEach(b=>{if(!F.some(f=>f[1]===b[1]))F.push([b[0],b[1],'']);HB[b[1]]=b[2];FX[b[1]]=[b[3],b[4]];FQ[b[1]]=b[5]});
 
 function fxSlide(t){return t.replace(/\s*Aanvulling:.*$/,'').trim()}
-function fxHTML(f){const x=FX[f[1]];if(!x)return `<span>${f[2]}</span>`;const sl=fxSlide(f[2]);return `${sl?`<span class="fxl"><b>Cursus:</b> ${sl}</span>`:''}${HB[f[1]]?`<span class="fxl"><b>Handboek:</b> ${HB[f[1]]}</span>`:''}<span class="fxl"><b>Betekenis:</b> ${x[0]}</span><span class="fxl"><b>Voorbeeld:</b> ${x[1]}</span>`}
+function fxHTML(f){const x=FX[f[1]];if(!x)return `<span>${f[2]}</span>${bronRef(f[2])}`;const sl=fxSlide(f[2]);return `${sl?`<span class="fxl"><b>Cursus:</b> ${sl}</span>`:''}${HB[f[1]]?`<span class="fxl"><b>Handboek:</b> ${HB[f[1]]}</span>`:''}<span class="fxl"><b>Betekenis:</b> ${x[0]}</span><span class="fxl"><b>Voorbeeld:</b> ${x[1]}</span>${bronRef(f[2],x[0],x[1])}`}
 function fcBuild(){const s=document.getElementById('fcSet').value;fcList=F.map((f,i)=>i).filter(i=>s==='all'||(s==='todo'?know[fkey(F[i])]!==1:F[i][0]===s));fcI=0;fcShow()}
 function fcShow(){card.classList.remove('flip');const n=fcList.length;if(!n){document.getElementById('fcFront').innerHTML='<b>Alles gekend</b><span>Kies een andere set.</span>';document.getElementById('fcBack').innerHTML='';document.getElementById('fcCount').textContent='';return}const f=F[fcList[fcI]];document.getElementById('fcFront').innerHTML=`<span class="small" style="opacity:.8">${CHN[f[0]]}</span><b>${FQ[f[1]]||f[1]}</b>`;document.getElementById('fcBack').innerHTML=`<b style="font-family:'Bricolage Grotesque',sans-serif">${f[1]}</b>${fxHTML(f)}`;card.style.height='';{const bk=document.getElementById('fcBack'),fr=document.getElementById('fcFront');const need=Math.max(bk.scrollHeight,fr.scrollHeight);if(need>card.clientHeight)card.style.height=(need+4)+'px'}const k=F.filter(x=>know[fkey(x)]===1).length;document.getElementById('fcCount').textContent=`Kaart ${fcI+1} van ${n} · ${k} van ${F.length} gekend`}
 card.addEventListener('click',()=>card.classList.toggle('flip'));
@@ -2543,14 +2632,14 @@ const QV=[
 ["h3","Vrijwilligers delen elke avond soep uit aan daklozen. Welke solidariteit?",["Structurele solidariteit","Spontane, warme solidariteit","Mechanische solidariteit","Geen solidariteit"],1,"Acties en vrijwilligerswerk zijn warme solidariteit."],
 ["h3","Van je loon gaan elke maand automatisch sociale bijdragen af. Welke solidariteit?",["Warme solidariteit","Structurele solidariteit","Bonding","Indirecte deviantie"],1,"Sociale zekerheid is structurele solidariteit."],
 ["h3","Twee buren ruziën over wie de enige parkeerplaats voor de deur mag gebruiken. Welk conflict?",["Belangenconflict","Waardenconflict","Tussengroepsconflict","Rolconflict"],0,"Het gaat om een schaars sociaal goed, niet om morele overtuigingen."],
-["h3","Een hogeschool schaft het inschrijvingsgeld af, maar jongeren uit de buurt schrijven zich nog steeds niet in omdat ze denken dat het 'niets voor hen' is. Welke drempel blijft bestaan?",["Institutionele drempel","Dispositionele drempel","Juridische drempel","Geen drempel"],1,"De institutionele drempel (geld) is weg; de drempel in houding en zelfbeeld blijft. (Uitleg is een aanvulling: de slides noemen beide drempels zonder definitie.)"],
+["h3","Een hogeschool schaft het inschrijvingsgeld af, maar jongeren uit de buurt schrijven zich nog steeds niet in omdat ze denken dat het 'niets voor hen' is. Welke drempel blijft bestaan?",["Institutionele drempel","Dispositionele drempel","Juridische drempel","Geen drempel"],1,"De institutionele drempel (geld) is weg; de drempel in houding en zelfbeeld blijft. (Eigen toelichting: de slides noemen beide drempels zonder definitie.)"],
 ["h3","Een politicus wil dat iedereen na herverdeling exact hetzelfde netto-inkomen heeft. Welk perspectief op gelijkheid?",["Gelijkheid bij de start","Gelijkheid bij aankomst","Gelijke kansen","Meritocratie"],1,"Gelijkheid als uitkomst, via continue transfers van inkomen en vermogen."],
 ["h3","Iemand zegt: 'Iedereen heeft dezelfde rechten. Wie achterop raakt, heeft pech.' Welk perspectief?",["Gelijkheid bij de start","Gelijkheid bij aankomst","Gelijke kansen","Gelijke middelen"],0,"Juridische gelijkheid: dezelfde rechten, achterstand is onvermijdelijk."],
 ["h4","Je ziet op het nieuws een jongere in een hoodie iets stelen en denkt: 'typisch'. Een man in maatpak die fraudeert, valt je niet op. Welk begrip?",["Selectieve waarneming, gestuurd door je referentiekader","Cultural lag","Bonding","Ritualisme"],0,"Je verwachting kleurt je perceptie; stereotypes maken deel uit van je referentiekader."],
 ["h4","'Vrouwen zijn van nature zorgzaam en emotioneel, mannen sterk en rationeel.' Wat is dit?",["Een wetenschappelijk feit","Een stereotype zoals in de mano- en femosfeer","Een waarde","Een sociale categorie"],1,"De slides tonen deze tegenstellingen als stereotiep keurslijf dat genderongelijkheid normaliseert."],
 ["h4","Een onderzoeker bevraagt enkel studenten van één hogeschool en trekt conclusies over alle Belgische jongeren. Welke voorwaarde schendt hij?",["Representativiteit","Betrouwbaarheid","Validiteit","Geen enkele"],0,"Zijn groep weerspiegelt de populatie niet. (Definitie is een aanvulling.)"],
 ["h4","Een leerkracht hoort dat een nieuwe leerling 'moeilijk' is, geeft hem minder kansen, en de leerling haakt af. Welk begrip?",["Pygmalioneffect","Contacthypothese","Cognitieve dissonantie","Relatieve deprivatie"],0,"Verwachtingen van leerkrachten beïnvloeden schoolprestaties: een self-fulfilling prophecy."],
-["h4","Een rokende verpleegkundige weet dat roken schadelijk is en zegt: 'Mijn grootvader rookte en werd 95.' Welk begrip?",["Cognitieve dissonantie","Pygmalioneffect","Habitus","Anomie"],0,"Informatie botst met haar gedrag; ze past de informatie aan in plaats van haar gedrag. (Uitleg is een aanvulling.)"],
+["h4","Een rokende verpleegkundige weet dat roken schadelijk is en zegt: 'Mijn grootvader rookte en werd 95.' Welk begrip?",["Cognitieve dissonantie","Pygmalioneffect","Habitus","Anomie"],0,"Informatie botst met haar gedrag; ze past de informatie aan in plaats van haar gedrag."],
 ["h5","Een onderzoeker bestudeert hoe twee studenten tijdens groepswerk betekenis geven aan elkaars stilte. Welk paradigma?",["Symbolisch interactionisme","Structuurfunctionalisme","Conflictsociologie","Sociale ruil"],0,"Actor + consensus: interpretaties en betekenisgeving in interactie."],
 ["h5","Een analyse toont hoe onderwijs, gezin en arbeidsmarkt samen zorgen voor stabiliteit in de samenleving. Welk paradigma?",["Symbolisch interactionisme","Sociale ruil","Structuurfunctionalisme","Conflictsociologie"],2,"Structuur + consensus: deelsystemen dragen bij tot het voortbestaan van het systeem."],
 ["h5","Een onderzoek naar hoe grote bedrijven via lobbywerk wetten in hun voordeel laten aanpassen. Welk paradigma?",["Conflictsociologie","Symbolisch interactionisme","Structuurfunctionalisme","Sociale ruil"],0,"Structuur + conflict: machtsprocessen, verschil in autoriteit, machtselite."],
@@ -2690,7 +2779,7 @@ const QV4=[
 ["h11","Ongelijkheid die vastligt in instituties en regels, zoals bij standen, kasten en klassen, noemt men...",["Sociale stratificatie","Sociale differentiatie","Bonding","Relatieve deprivatie"],0,"Een begrip ontleend aan de geografie: lagen."],
 ["h11","Een fabrieksdirecteur heeft geld (klasse), maar wordt in de 'oude adel' van de stad niet als gelijke aanvaard (stand). Welke denker onderscheidt die dimensies?",["Weber","Marx","Wright","Comte"],0,"Weber: klasse, stand en partij."]
 ];
-const QK=KL.map(k=>{const others=KL.filter(x=>x[4]!==k[4]).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[4]);const o=[k[4],...others].sort(()=>Math.random()-.5);return [k[0],`Klassiek voorbeeld: ${k[1]} (${k[2]}). ${k[3]} Welk begrip illustreert dit?`,o,o.indexOf(k[4]),'Dit is een veelgebruikt voorbeeld uit de sociologie; de uitleg is een aanvulling.']});
+const QK=KL.map(k=>{const others=KL.filter(x=>x[4]!==k[4]).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[4]);const o=[k[4],...others].sort(()=>Math.random()-.5);return [k[0],`Klassiek voorbeeld: ${k[1]} (${k[2]}). ${k[3]} Welk begrip illustreert dit?`,o,o.indexOf(k[4]),`${k[1]} is een bekend voorbeeld bij het begrip ${k[4]}.`]});
 
 const QA=[...Q.map(q=>[...q,'b',null]),...QV.map(q=>[...q,'v',null]),...QV2.map(q=>[...q,'v',null]),...QV3.map(q=>[...q,'v',null]),...QV4.map(q=>[...q,'v',null]),...QK.map(q=>[...q,'v',null]),...Q12.map(q=>[...q,'b',null]),...QV5.map(q=>[...q,'v',null])];
 const KIND={b:'Begripsvraag',v:'Voorbeeldvraag',o:'Verdieping'};
@@ -2700,7 +2789,7 @@ document.getElementById('qzSet').innerHTML=opts();
 const qKey=()=>document.getElementById('qzSet').value+'|'+document.getElementById('qzType').value;
 function qzStart(){const s=document.getElementById('qzSet').value,t=document.getElementById('qzType').value;qz=QA.filter(q=>(s==='all'||q[0]===s)&&(t==='all'||q[5]===t)).sort(()=>Math.random()-.5).slice(0,25);qi=0;score=0;qzShow()}
 function qzBestTxt(){const k=qKey();document.getElementById('qzBest').textContent=best[k]!=null?`Beste score: ${best[k]}%`:''}
-function qzShow(){qzBestTxt();if(!qz.length){box.innerHTML='<p class="mut">Voor deze combinatie zijn er geen vragen. Kies een ander hoofdstuk of een andere soort.</p>';document.getElementById('qzBar').style.width='0';return}document.getElementById('qzBar').style.width=(qi/qz.length*100)+'%';if(qi>=qz.length){const pct=Math.round(score/qz.length*100);const k=qKey();if(best[k]==null||pct>best[k]){best[k]=pct;st.set('best3',best)}qzBestTxt();box.innerHTML=`<div class="big">${score} / ${qz.length}</div><p style="margin-top:8px">${pct>=80?'Sterk. Probeer nu een casus en de examenoefening.':pct>=60?'Op weg. Herhaal de flashcards die je nog niet kent.':'Lees de leerstof in "Leren" nog eens en probeer opnieuw.'}</p><button class="pri" id="qzAgain">Nieuwe reeks</button>`;document.getElementById('qzAgain').onclick=qzStart;return}const q=qz[qi];box.innerHTML=`<p class="mut small">Vraag ${qi+1} van ${qz.length} · ${CHN[q[0]]} · ${KIND[q[5]]}</p><h3 style="margin-top:4px">${q[1]}</h3>${q[2].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div id="qzFb"></div>`;box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[3])x.classList.add('good')});if(i===q[3])score++;else b.classList.add('wrong');const src=q[6]?`<p class="small" style="margin:8px 0 0"><span class="add">online bron</span><a href="${q[6][1]}" target="_blank" rel="noopener">${q[6][0]}</a></p>`:'';document.getElementById('qzFb').innerHTML=`<div class="fb"><b>${i===q[3]?'Juist.':'Niet juist.'}</b> ${q[4]}${src}</div><div class="row" style="margin-top:12px"><button class="pri" id="qzNext">${qi+1<qz.length?'Volgende vraag':'Resultaat'}</button></div>`;document.getElementById('qzNext').onclick=()=>{qi++;qzShow()};document.getElementById('qzNext').focus()})}
+function qzShow(){qzBestTxt();if(!qz.length){box.innerHTML='<p class="mut">Voor deze combinatie zijn er geen vragen. Kies een ander hoofdstuk of een andere soort.</p>';document.getElementById('qzBar').style.width='0';return}document.getElementById('qzBar').style.width=(qi/qz.length*100)+'%';if(qi>=qz.length){const pct=Math.round(score/qz.length*100);const k=qKey();if(best[k]==null||pct>best[k]){best[k]=pct;st.set('best3',best)}qzBestTxt();box.innerHTML=`<div class="big">${score} / ${qz.length}</div><p style="margin-top:8px">${pct>=80?'Sterk. Probeer nu een casus en de examenoefening.':pct>=60?'Op weg. Herhaal de flashcards die je nog niet kent.':'Lees de leerstof in "Leren" nog eens en probeer opnieuw.'}</p><button class="pri" id="qzAgain">Nieuwe reeks</button>`;document.getElementById('qzAgain').onclick=qzStart;return}const q=qz[qi];box.innerHTML=`<p class="mut small">Vraag ${qi+1} van ${qz.length} · ${CHN[q[0]]} · ${KIND[q[5]]}</p><h3 style="margin-top:4px">${q[1]}</h3>${q[2].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div id="qzFb"></div>`;box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[3])x.classList.add('good')});if(i===q[3])score++;else b.classList.add('wrong');const src=q[6]?`<p class="small" style="margin:8px 0 0"><span class="add">online bron</span><a href="${q[6][1]}" target="_blank" rel="noopener">${q[6][0]}</a></p>`:'';document.getElementById('qzFb').innerHTML=`<div class="fb"><b>${i===q[3]?'Juist.':'Niet juist.'}</b> ${q[4]}${src||bronRef(q[1],q[4])}</div><div class="row" style="margin-top:12px"><button class="pri" id="qzNext">${qi+1<qz.length?'Volgende vraag':'Resultaat'}</button></div>`;document.getElementById('qzNext').onclick=()=>{qi++;qzShow()};document.getElementById('qzNext').focus()})}
 document.getElementById('qzStart').onclick=qzStart;
 document.getElementById('qzSet').onchange=qzStart;
 document.getElementById('qzType').onchange=qzStart;
@@ -2992,7 +3081,7 @@ const ans=list.filter(x=>slSt[x.id]!=null),good=ans.filter(x=>(slSt[x.id]===1)==
 document.getElementById('slScore').textContent=`${ans.length} van ${list.length} beantwoord, ${good} goed`;
 slBox.innerHTML=list.map(x=>{const a=slSt[x.id],has=a!=null,ok=has&&((a===1)===(x[2]===1));
 const bt=(v,l,ic)=>{let c='';if(has){if(x[2]===v)c='good';else if(a===v)c='wrong'}return `<button data-a="${v}" data-id="${x.id}" class="${c}" ${has?'aria-disabled="true"':''}>${has&&x[2]===v?'\u2713 ':(has&&a===v?'\u2717 ':'')}${l}</button>`};
-return `<article class="stel ${has?(ok?'ok':'no'):''}"><span class="stCh">${x[0]}</span>${x[4]==='D'?' <span class="stDoc">Van de docent</span>':''}<p class="stQ">${x[1]}</p><div class="stB">${bt(1,'Juist')}${bt(0,'Fout')}</div>${has?`<div class="stA" role="status"><p class="stV">${ok?'Goed.':'Niet juist.'} De stelling is ${x[2]===1?'juist':'fout'}.</p><p>${x[3].replace(/^(Juist|Fout)\.\s*/,'')}</p>${x[5]?`<p class="mut small" style="margin-top:8px">Bron: ${x[5]}</p>`:''}<button class="stX" data-w="${x.id}">Antwoord wissen</button></div>`:''}</article>`}).join('')||'<p class="mut">Geen stellingen voor deze keuze.</p>'}
+return `<article class="stel ${has?(ok?'ok':'no'):''}"><span class="stCh">${x[0]}</span>${x[4]==='D'?' <span class="stDoc">Van de docent</span>':''}<p class="stQ">${x[1]}</p><div class="stB">${bt(1,'Juist')}${bt(0,'Fout')}</div>${has?`<div class="stA" role="status"><p class="stV">${ok?'Goed.':'Niet juist.'} De stelling is ${x[2]===1?'juist':'fout'}.</p><p>${x[3].replace(/^(Juist|Fout)\.\s*/,'')} ${x[5]?'':bronRef(x[1],x[3])}</p>${x[5]?`<p class="mut small" style="margin-top:8px">Bron: ${x[5]}</p>`:''}<button class="stX" data-w="${x.id}">Antwoord wissen</button></div>`:''}</article>`}).join('')||'<p class="mut">Geen stellingen voor deze keuze.</p>'}
 slBox.addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(w){delete slSt[w.dataset.w];st.set('stl',slSt);slRender();return}const b=e.target.closest('button[data-a]');if(!b||slSt[b.dataset.id]!=null)return;slSt[b.dataset.id]=+b.dataset.a;st.set('stl',slSt);slRender();const art=slBox.querySelector(`button[data-id="${b.dataset.id}"]`);if(art)art.closest('.stel').scrollIntoView({block:'nearest'})});
 document.getElementById('slFil').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;slF=b.dataset.f;slRender()});
 document.getElementById('slMix').onclick=()=>{const o={};ST.map(x=>x.id).sort(()=>Math.random()-.5).forEach((id,k)=>o[id]=k);slOrd=o;slRender()};
@@ -3121,12 +3210,12 @@ txt:`[[a|In een distributiecentrum in de Kempen broeit het al maanden: werknemer
 [[d|Tijdens de staking groeit de onderlinge band: 'Zij daarboven tegen ons hier beneden'.]]
 [[e|De vakbond telt duizenden leden in het hele land, die elkaar niet kennen maar wel dezelfde belangen verdedigen.]]
 [[f|Na twee weken onderhandelen wordt een nieuw akkoord gesloten. Beide partijen zeggen achteraf dat het bedrijf er beter georganiseerd uit gekomen is.]]`,
-terms:[["Latent conflict",1,"a","Het conflict sluimert onderhuids. (Uitleg is een aanvulling.)"],
+terms:[["Latent conflict",1,"a","Het conflict sluimert onderhuids."],
 ["Manifest conflict en belangenconflict",1,"b","De staking maakt het conflict zichtbaar; het gaat om schaarse goederen (tijd, geld)."],
 ["Van klasse-an-sich naar klasse-für-sich (Marx)",1,"c","Van een gemeenschappelijke positie naar bewustzijn van gedeelde belangen."],
 ["Tussengroepsconflict verhoogt de interne solidariteit",1,"d","Een externe tegenstander versterkt de cohesie van de groep."],
 ["Collectiviteit",1,"e","Gedeelde belangen, solidariteit, geen interactie met iedereen."],
-["Functioneel conflict",1,"f","Het conflict draagt bij tot de continuïteit of groei van het bedrijf. (Uitleg is een aanvulling.)"],
+["Functioneel conflict",1,"f","Het conflict draagt bij tot de continuïteit of groei van het bedrijf."],
 ["Looking-glass self",0,"","De casus gaat niet over zelfbeeld via de ogen van anderen."],
 ["Primaire socialisatie",0,"","Er gebeurt geen cultuuroverdracht in het gezin."],
 ["Conspicuous consumption",0,"","Er wordt geen status getoond via consumptie."],
@@ -3146,7 +3235,7 @@ terms:[["Institutionele drempel",1,"a","Het sluiten van het kantoor en de beperk
 ["Bonding",1,"d","Steun uit de eigen familie: getting by."],
 ["Generatiecultuur (cultuur verschilt in de tijd)",1,"e","Waarden en gewoonten zijn tijdgebonden."],
 ["Armoede/uitsluiting als netwerk van uitsluitingen",1,"f","Uitsluiting op het ene domein (digitaal) leidt tot uitsluiting op andere (sociaal contact)."],
-["Structurele interventie op individueel niveau",1,"g","Een cursus versterkt het individu zonder het systeem zelf te veranderen. (Uitleg is een aanvulling.)"],
+["Structurele interventie op individueel niveau",1,"g","Een cursus versterkt het individu zonder het systeem zelf te veranderen."],
 ["Innovatie (Merton)",0,"","Jeanne gebruikt geen ongeoorloofde middelen."],
 ["Doxing",0,"","Er wordt niemand geïntimideerd."],
 ["Machtselite",0,"","Niet aan de orde in deze casus."]],
@@ -4015,7 +4104,7 @@ const VN=[
 ["Rolattribuut","Statussymbool","H1, H6","Uiterlijk kenmerk om iemand snel en juist in zijn positie te herkennen.","Uiterlijk kenmerk dat verwijst naar rijkdom, macht, prestige, om sociale afstand te bewaren.",[["De witte jas van een arts.",0],["Een Rolex.",1],["Het uniform van een politieagent.",0],["Een lidkaart van een luxegym die je op Instagram toont.",1]]],
 ["Subcultuur","Tegencultuur","H8","Wijkt op sommige onderdelen af van de dominante cultuur.","Een progressieve fractie van de samenleving (links of rechts) tegenover de dominante cultuur.",[["Een generatiecultuur met eigen muziek en taal.",0],["Neonazistische vechtclubs (Pano).",1],["Gamers met eigen jargon en gewoontes.",0],["Een radicale beweging die de bestaande orde wil omverwerpen.",1]]],
 ["Comparatieve referentiegroep","Normatieve referentiegroep","H7","Een groep waarmee je je vergelijkt om je eigen situatie in te schatten en te beoordelen.","Een groep waarvan de waarden en normen een richtlijn worden voor je eigen gedrag.",[["Je vergelijkt je loon met dat van je vrienden en voelt je arm.",0],["Als stagiair neem je de werkwijze van de vaste medewerkers over.",1],["Je beoordeelt je punten aan de hand van die van je klasgenoten.",0],["Je kleedt je zoals de groep waartoe je wil behoren.",1]]],
-["Institutionele drempel","Dispositionele drempel","H3","Een drempel in regels, kosten of organisaties. (Uitleg is een aanvulling.)","Een drempel in de persoon zelf: houding, zelfbeeld. (Uitleg is een aanvulling.)",[["Het inschrijvingsgeld is te hoog.",0],["'Universiteit is niets voor mensen zoals ik.'",1],["Lessen enkel overdag, terwijl je werkt.",0],["Schaamte om om hulp te vragen.",1]]],
+["Institutionele drempel","Dispositionele drempel","H3","Een drempel in regels, kosten of organisaties.","Een drempel in de persoon zelf: houding, zelfbeeld.",[["Het inschrijvingsgeld is te hoog.",0],["'Universiteit is niets voor mensen zoals ik.'",1],["Lessen enkel overdag, terwijl je werkt.",0],["Schaamte om om hulp te vragen.",1]]],
 ["Primaire deviantie","Secundaire deviantie","H9","Alle handelen tegen de (on)geschreven normen van een samenleving.","Wanneer de omgeving het niet-naleven van de norm ook expliciet als deviant bestempelt.",[["Je steekt één keer iets op zak, niemand merkt het.",0],["Na één diefstal noemt iedereen je 'de dief' en je gaat je zo gedragen.",1],["Je rijdt te snel op een lege weg.",0],["Een leerling krijgt het label 'probleemgeval' en wordt bij elk incident aangewezen.",1]]],
 ["Self-fulfilling prophecy","Self-destroying prophecy","H2, H5","De verwachting leidt tot gedrag dat de verwachting waarmaakt.","De verwachting leidt tot gedrag dat de verwachting teniet doet.",[["Gerucht over een benzinetekort: iedereen tankt, en de benzine raakt op.",0],["Voorspelde file: iedereen blijft thuis, en het is rustig.",1],["Een leerkracht verwacht weinig en de leerling haakt af.",0],["Iedereen hoort dat een studieplek rustig is, gaat erheen, en het is er druk.",1]]],
 ["Bonding","Bridging","H7","Sterke banden binnen een homogene groep, zoals familie: getting by.","Banden met andere groepen in de samenleving: getting ahead.",[["Je ouders passen elke woensdag op je kinderen.",0],["Via een taalcafé leer je mensen uit andere milieus kennen.",1],["Je landgenoten helpen je met papierwerk.",0],["Een buurtfeest brengt nieuwkomers en oude bewoners samen.",1]]],
@@ -4037,22 +4126,22 @@ const VN=[
 VN.push(
 ["Manifeste functie","Latente functie","H5","Het bedoelde, bekende gevolg van een instelling of handeling.","Een onbedoeld, vaak onopgemerkt gevolg.",[["Een school leert kinderen lezen en rekenen.",0],["Op school leer je je latere partner kennen.",1],["Een gevangenis beschermt de samenleving tegen misdadigers.",0],["In de gevangenis leren gedetineerden nieuwe criminele technieken van elkaar.",1],["Een bruiloft maakt een huwelijk officieel.",0],["Op een bruiloft verzoenen twee families die al jaren ruzie hadden.",1],["Een jeugdbeweging organiseert spel en ontspanning voor kinderen.",0],["Ouders hebben dankzij de jeugdbeweging elke zaterdagnamiddag vrij.",1]]],
 ["Frontstage","Backstage","H6","Gedrag voor een publiek, waarbij je een rol speelt.","Gedrag achter de schermen, waar de rol even wegvalt.",[["Een ober glimlacht beleefd naar de gasten.",0],["Dezelfde ober vloekt in de keuken over een lastige klant.",1],["Een leerkracht staat rustig en zelfzeker voor de klas.",0],["In de leraarskamer zucht de leerkracht dat de klas onhandelbaar is.",1],["Een influencer filmt een vrolijke 'get ready with me'.",0],["Na het filmen zit de influencer moe en ongeschminkt in de zetel.",1],["Een politicus geeft een vlotte persconferentie.",0],["Voor de persconferentie oefent de politicus nerveus met zijn medewerkers.",1]]],
-["Statusangst","Statusincongruentie","H6","Onzekerheid over het behoud van een verworven status.","Iemands posities hebben een uiteenlopende status. (Uitleg is een aanvulling.)",[["Een manager vreest bij een herstructurering zijn functie te verliezen.",0],["Een in Syrië opgeleide arts werkt hier als schoonmaker.",1],["Ouders uit de middenklasse vrezen dat hun kinderen het minder goed zullen hebben dan zij.",0],["Een professor die 's avonds als taxichauffeur bijverdient.",1],["Een zelfstandige werkt zich kapot uit schrik om failliet te gaan.",0],["Een miljonair zonder diploma die door de 'oude adel' niet serieus genomen wordt.",1],["Een topsporter vreest dat hij na een blessure zijn plaats in de ploeg verliest.",0],["Een hoogopgeleide vluchteling die in een fabriek aan de band staat.",1]]],
-["Stereotype","Vooroordeel","H4","Een vaste, vereenvoudigde voorstelling over hoe leden van een groep zijn.","Een (vaak negatief) oordeel over een groep of persoon, gevormd voor je die echt kent. (Uitleg is een aanvulling.)",[["'Vrouwen kunnen niet parkeren.'",0],["Je weigert een huurder nog voor je hem ontmoet hebt, omdat hij uit een bepaalde wijk komt.",1],["'Belgen houden van frietjes en bier.'",0],["Je vindt de nieuwe collega onsympathiek omdat ze een hoofddoek draagt, nog voor je met haar gepraat hebt.",1],["'Ingenieurs zijn sociaal onhandig.'",0],["Je denkt dat de nieuwe leerling lastig zal zijn, omdat hij uit een beroepsrichting komt.",1],["'Italianen praten met hun handen.'",0],["Je gaat er bij voorbaat van uit dat een oudere sollicitant niet met computers kan werken en nodigt hem niet uit.",1]]],
+["Statusangst","Statusincongruentie","H6","Onzekerheid over het behoud van een verworven status.","Iemands posities hebben een uiteenlopende status.",[["Een manager vreest bij een herstructurering zijn functie te verliezen.",0],["Een in Syrië opgeleide arts werkt hier als schoonmaker.",1],["Ouders uit de middenklasse vrezen dat hun kinderen het minder goed zullen hebben dan zij.",0],["Een professor die 's avonds als taxichauffeur bijverdient.",1],["Een zelfstandige werkt zich kapot uit schrik om failliet te gaan.",0],["Een miljonair zonder diploma die door de 'oude adel' niet serieus genomen wordt.",1],["Een topsporter vreest dat hij na een blessure zijn plaats in de ploeg verliest.",0],["Een hoogopgeleide vluchteling die in een fabriek aan de band staat.",1]]],
+["Stereotype","Vooroordeel","H4","Een vaste, vereenvoudigde voorstelling over hoe leden van een groep zijn.","Een (vaak negatief) oordeel over een groep of persoon, gevormd voor je die echt kent.",[["'Vrouwen kunnen niet parkeren.'",0],["Je weigert een huurder nog voor je hem ontmoet hebt, omdat hij uit een bepaalde wijk komt.",1],["'Belgen houden van frietjes en bier.'",0],["Je vindt de nieuwe collega onsympathiek omdat ze een hoofddoek draagt, nog voor je met haar gepraat hebt.",1],["'Ingenieurs zijn sociaal onhandig.'",0],["Je denkt dat de nieuwe leerling lastig zal zijn, omdat hij uit een beroepsrichting komt.",1],["'Italianen praten met hun handen.'",0],["Je gaat er bij voorbaat van uit dat een oudere sollicitant niet met computers kan werken en nodigt hem niet uit.",1]]],
 ["Pervers effect","Mattheuseffect","H3","Een gevolg dat ingaat tegen de bedoeling van een handeling of maatregel. Het mattheuseffect is één soort pervers effect.","Een specifiek pervers effect: voorzieningen komen meer terecht bij de middenklasse dan bij de groep voor wie ze bedoeld waren.",[["Een hoge boete voor te laat ophalen in de crèche doet ouders net vaker te laat komen: 'ik betaal er toch voor'.",0],["Premies voor zonnepanelen gaan vooral naar huiseigenaars met spaargeld.",1],["Een gemeente verbiedt jongeren op het plein te hangen; ze verhuizen naar een donker park waar het onveiliger is.",0],["Gratis cultuurcheques worden vooral gebruikt door hoogopgeleiden.",1],["Een strengere controle op snelheid doet bestuurders sluipwegen door woonwijken nemen.",0],["Studiebeurzen voor hoger onderwijs worden vooral aangevraagd door goed geïnformeerde gezinnen.",1],["Een verbod op plastic zakjes doet mensen meer dikke herbruikbare zakken kopen die ze niet hergebruiken.",0],["Gratis huiswerkbegeleiding raakt vol met kinderen van ouders die het nieuws volgen.",1]]],
 ["Geïncorporeerd cultureel kapitaal","Geïnstitutionaliseerd cultureel kapitaal","H8","Kennis, smaak en manieren die je verinnerlijkt hebt (Bildung).","Officieel erkend cultureel kapitaal, zoals een diploma.",[["Je weet vanzelf hoe je je gedraagt op een receptie.",0],["Je masterdiploma rechten.",1],["Je praat vlot over klassieke muziek en kunst.",0],["Een getuigschrift als erkend vertaler.",1],["Je spreekt 'schoon' Nederlands zonder dialect.",0],["Een rijbewijs C voor vrachtwagens.",1],["Je weet welke boeken 'erbij horen' om gelezen te hebben.",0],["Een getuigschrift van een EHBO-opleiding.",1]]],
 ["Socialisatie","Acculturatie","H9","Cultuuroverdracht op microniveau: een individu leert de cultuur van zijn samenleving.","Cultuuroverdracht op macroniveau: culturen nemen elementen van elkaar over.",[["Een kind leert thuis 'alstublieft' en 'dankuwel' zeggen.",0],["Kebab en sushi zijn een gewoon deel van de Belgische eetcultuur geworden.",1],["Een nieuwe werknemer leert de gewoontes van zijn bedrijf.",0],["Halloween wordt in Vlaanderen steeds meer gevierd.",1],["Een kleuter leert op school in de rij staan.",0],["Engelse woorden als 'meeting' en 'deadline' zijn in het Nederlands opgenomen.",1],["Een tiener leert via TikTok welke kleding 'in' is.",0],["Yoga, oorspronkelijk uit India, is een gewone sport in Europese sportclubs.",1]]],
 ["Klasse-an-sich","Klasse-für-sich","H11","Mensen met objectief dezelfde positie, zonder bewustzijn van gedeelde belangen.","Een klasse die zich bewust is van haar gedeelde belangen en samen handelt.",[["Fabrieksarbeiders die elk apart klagen over hun loon.",0],["Arbeiders richten een vakbond op en staken samen.",1],["Flitsbezorgers die elk voor zich werken via een app.",0],["Flitsbezorgers organiseren een gezamenlijke actie voor een minimumloon.",1],["Poetshulpen die elkaar nooit zien en elk apart werken.",0],["Poetshulpen starten een collectief en eisen samen betere voorwaarden.",1],["Kassamedewerkers die elk denken dat hun lage loon hun eigen pech is.",0],["Kassamedewerkers van verschillende winkels betogen samen in Brussel.",1]]],
 ["Uitbuiting","Onderdrukking","H11","Wright: een groep haalt voordeel uit de arbeid van een andere en heeft die groep dus nodig.","Wright: een groep sluit een andere uit van middelen zonder haar nodig te hebben.",[["Een fabriekseigenaar betaalt arbeiders minder dan wat hun werk opbrengt.",0],["Kolonisten verdrijven de oorspronkelijke bewoners van hun land.",1],["Een plantage-eigenaar laat seizoensarbeiders werken voor een hongerloon.",0],["Een groep wordt van alle landbouwgrond geweerd zonder dat iemand hun arbeid nodig heeft.",1],["Een platform houdt het grootste deel van de opbrengst van zijn koeriers.",0],["Een minderheid krijgt geen toegang tot werk of onderwijs en wordt naar de rand geduwd.",1],["Een atelier laat naaisters lange dagen werken voor een fractie van de verkoopprijs.",0],["Een etnische groep wordt systematisch uit het land verdreven.",1]]],
 ["Juridische controle","Sociale controle","H8","Via wetten, met formele sancties (boete, straf).","Via de omgeving: blikken, roddel, uitsluiting, lof.",[["Een boete voor te snel rijden.",0],["Je buren roddelen omdat je gras te hoog staat.",1],["Een werkstraf voor vandalisme.",0],["Je vrienden lachen je uit omdat je ouderwetse kleren draagt.",1],["Een GAS-boete voor wildplassen.",0],["Een collega die altijd te laat komt, wordt niet meer uitgenodigd voor de lunch.",1],["Een rijverbod na dronken rijden.",0],["Ouders van de klas spreken elkaar aan over wie zijn kind te laat ophaalt.",1]]],
-["Manifest conflict","Latent conflict","H3","Een open, zichtbaar conflict dat partijen uiten.","Een conflict dat er is, maar (nog) niet uitgesproken wordt. (Uitleg is een aanvulling.)",[["Een staking voor een hoger loon.",0],["Collega's morren al maanden onder elkaar over de werkverdeling.",1],["Een betoging tegen de sluiting van een ziekenhuis.",0],["Huisgenoten ergeren zich stil aan wie nooit afwast.",1],["Een rechtszaak tussen twee buren over een haag.",0],["Een leerling voelt zich al lang achtergesteld door een leerkracht, maar zegt niets.",1],["Een openlijke ruzie op een vergadering.",0],["In een familie praat niemand over de erfenis, maar iedereen voelt de spanning.",1]]],
-["Functioneel conflict","Disfunctioneel conflict","H3","Een conflict dat bijdraagt tot groei of een betere oplossing. (Uitleg is een aanvulling.)","Een conflict dat escaleert en het zoeken naar oplossingen blokkeert. (Uitleg is een aanvulling.)",[["Een stevige discussie in een team leidt tot een betere werkwijze.",0],["Twee collega's praten na een ruzie niet meer met elkaar en het project ligt stil.",1],["Een staking eindigt met een akkoord dat ook de productiviteit verhoogt.",0],["Een buurtconflict escaleert tot vandalisme en niemand wil nog praten.",1],["Kritiek van leerlingen leidt tot een eerlijker puntensysteem.",0],["Een ouderraad valt uit elkaar door persoonlijke verwijten.",1],["Een debat in de klas over een gevoelig thema laat iedereen beter begrijpen hoe de anderen denken.",0],["Een groepswerk mislukt omdat twee groepsleden elkaar blijven tegenwerken.",1]]],
+["Manifest conflict","Latent conflict","H3","Een open, zichtbaar conflict dat partijen uiten.","Een conflict dat er is, maar (nog) niet uitgesproken wordt.",[["Een staking voor een hoger loon.",0],["Collega's morren al maanden onder elkaar over de werkverdeling.",1],["Een betoging tegen de sluiting van een ziekenhuis.",0],["Huisgenoten ergeren zich stil aan wie nooit afwast.",1],["Een rechtszaak tussen twee buren over een haag.",0],["Een leerling voelt zich al lang achtergesteld door een leerkracht, maar zegt niets.",1],["Een openlijke ruzie op een vergadering.",0],["In een familie praat niemand over de erfenis, maar iedereen voelt de spanning.",1]]],
+["Functioneel conflict","Disfunctioneel conflict","H3","Een conflict dat bijdraagt tot groei of een betere oplossing.","Een conflict dat escaleert en het zoeken naar oplossingen blokkeert.",[["Een stevige discussie in een team leidt tot een betere werkwijze.",0],["Twee collega's praten na een ruzie niet meer met elkaar en het project ligt stil.",1],["Een staking eindigt met een akkoord dat ook de productiviteit verhoogt.",0],["Een buurtconflict escaleert tot vandalisme en niemand wil nog praten.",1],["Kritiek van leerlingen leidt tot een eerlijker puntensysteem.",0],["Een ouderraad valt uit elkaar door persoonlijke verwijten.",1],["Een debat in de klas over een gevoelig thema laat iedereen beter begrijpen hoe de anderen denken.",0],["Een groepswerk mislukt omdat twee groepsleden elkaar blijven tegenwerken.",1]]],
 ["Interne sanctie","Externe sanctie","H9","Een sanctie binnen jezelf: trots, schuldgevoel, solidariteitsgevoel.","Een sanctie van anderen: lof, beloning, straf, uitsluiting.",[["Je voelt je schuldig nadat je gelogen hebt.",0],["Je krijgt een boete van de politie.",1],["Je voelt je trots nadat je iemand geholpen hebt.",0],["Je krijgt een compliment van je baas.",1],["Je schaamt je nadat je te laat kwam.",0],["Je wordt uit de groepschat gezet.",1],["Je voelt je goed omdat je je aan je woord gehouden hebt.",0],["Je krijgt een strafstudie op school.",1]]],
 ["Traditioneel gezag","Rationeel-legaal gezag","H12","Gezag op basis van traditie: 'het is altijd zo geweest'.","Gezag op basis van regels en de functie die iemand bekleedt.",[["Een koning die de troon erft.",0],["Een burgemeester die verkozen is en volgens de wet bevoegd is.",1],["In een familiebedrijf beslist de oudste zoon, omdat dat al generaties zo gaat.",0],["Een directeur die volgens het schoolreglement beslist over een tuchtmaatregel.",1],["Een dorpsoudste die geschillen beslecht omdat dat de gewoonte is.",0],["Een rechter die een vonnis uitspreekt op basis van de wet.",1],["De grootvader die aan het hoofd van de tafel zit en altijd het laatste woord heeft.",0],["Een politieagent die je volgens de verkeerswet doet stoppen.",1]]],
 ["Doelrationeel handelen","Waarderationeel handelen","H6","Weber: je kiest het efficiëntste middel om een doel te bereiken.","Weber: je handelt vanuit een waarde of overtuiging, ongeacht het resultaat.",[["Je vergelijkt prijzen en boekt de goedkoopste vlucht.",0],["Je eet geen vlees omdat je dierenleed afwijst, ook al is het onhandig.",1],["Je kiest de studierichting met de beste jobkansen.",0],["Je weigert een goedbetaalde job bij een wapenfabrikant omdat het tegen je overtuiging ingaat.",1],["Je neemt de kortste route naar je werk.",0],["Je gaat stemmen omdat je het je plicht vindt, ook al denk je dat je stem weinig verschil maakt.",1],["Je studeert enkel de hoofdstukken die het meest op het examen komen.",0],["Je koopt alleen fairtrade, ook al is het duurder.",1]]],
 ["Innovatie","Rebellie","H9","Merton: het doel (succes) aanvaarden, maar andere, niet aanvaarde middelen gebruiken.","Merton: zowel de doelen als de middelen afwijzen en vervangen door nieuwe.",[["Rijk worden via drugshandel.",0],["Een groep die het kapitalisme wil vervangen door een samenleving zonder bezit.",1],["Belastingfraude om sneller rijk te worden.",0],["Activisten die buiten het systeem een eigen leefgemeenschap opbouwen met andere waarden.",1],["Spieken om een diploma te halen.",0],["Een revolutionaire beweging die de bestaande orde wil omverwerpen.",1],["Valse reviews schrijven om je zaak succesvol te maken.",0],["Een jongere die studie en carrière afwijst en kiest voor een leven in een kraakpand met een eigen ideaal.",1]]],
 ["Primaire groep","Samenzijn","H7","Interactie én gedeelde waarden.","Interactie, maar geen gedeelde waarden.",[["Je gezin.",0],["Mensen die samen in een lift staan.",1],["Een hechte vriendengroep.",0],["Reizigers in dezelfde treinwagon.",1],["Een sportploeg die al jaren samen speelt.",0],["Wachtenden in de rij aan de kassa.",1],["Een jeugdbewegingsgroep.",0],["Toeschouwers die toevallig naast elkaar staan bij een straatartiest.",1]]],
-["Macht","Manipulatie","H12","De handelingsmogelijkheden van anderen beperken en hen doen handelen, zelfs tegen hun wil in.","Beïnvloeden zonder dat de ander het doorheeft. (Uitleg is een aanvulling.)",[["Een werkgever dreigt met ontslag als je geen overuren doet.",0],["Een influencer prijst een product aan zonder te zeggen dat ze ervoor betaald wordt.",1],["Een regering legt een avondklok op.",0],["Een app zet de 'annuleren'-knop bewust klein en grijs, zodat je toch blijft betalen.",1],["Een multinational dreigt te verhuizen als de belasting stijgt.",0],["Een verkoper zegt dat er 'nog maar twee stuks' zijn, terwijl het magazijn vol ligt.",1],["De directie verbiedt telefoons tijdens de les.",0],["Een partner maakt je zo onzeker dat je denkt dat jij altijd het probleem bent.",1]]]
+["Macht","Manipulatie","H12","De handelingsmogelijkheden van anderen beperken en hen doen handelen, zelfs tegen hun wil in.","Beïnvloeden zonder dat de ander het doorheeft.",[["Een werkgever dreigt met ontslag als je geen overuren doet.",0],["Een influencer prijst een product aan zonder te zeggen dat ze ervoor betaald wordt.",1],["Een regering legt een avondklok op.",0],["Een app zet de 'annuleren'-knop bewust klein en grijs, zodat je toch blijft betalen.",1],["Een multinational dreigt te verhuizen als de belasting stijgt.",0],["Een verkoper zegt dat er 'nog maar twee stuks' zijn, terwijl het magazijn vol ligt.",1],["De directie verbiedt telefoons tijdens de les.",0],["Een partner maakt je zo onzeker dat je denkt dat jij altijd het probleem bent.",1]]]
 );
 
 const VNX={
@@ -4314,178 +4403,7 @@ arm('qzReset',()=>{for(const k in best)delete best[k];st.set('best3',best);qzSta
 arm('exReset',()=>{for(const k in exT)delete exT[k];st.set('ex2',exT);st.set('casus','');ct.value='';for(const k in ocAns)delete ocAns[k];st.set('oc',ocAns);exShow();ocShow()});
 const views=['start','bronnen','proefexamen','verwar','begrippen','kaart','leren','kaarten','quiz','sorteren','stellingen','oefencasus','casus','examen'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'start';document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-const SRC={
-os35:["OpenStax, Introduction to Sociology 3e, 5.3 Agents of Socialization","https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization"],
-os5k:["OpenStax, Introduction to Sociology 3e, H5 Key Terms (nature, nurture, anticipatory socialization)","https://openstax.org/books/introduction-sociology-3e/pages/5-key-terms"],
-os61:["OpenStax, Introduction to Sociology 3e, 6.1 Types of Groups","https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"],
-os71:["OpenStax, Introduction to Sociology 3e, 7.1 Deviance and Control","https://openstax.org/books/introduction-sociology-3e/pages/7-1-deviance-and-control"],
-os72:["OpenStax, Introduction to Sociology 3e, 7.2 Theoretical Perspectives on Deviance and Crime","https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"],
-os33:["OpenStax, Introduction to Sociology 3e, 3.3 High, Low, Pop, Sub, Counter-culture and Cultural Change","https://openstax.org/books/introduction-sociology-3e/pages/3-3-high-low-pop-sub-counter-culture-and-cultural-change"],
-os3k:["OpenStax, Introduction to Sociology 3e, H3 Key Terms (ethnocentrism, culture lag)","https://openstax.org/books/introduction-sociology-3e/pages/3-key-terms"],
-os91:["OpenStax, Introduction to Sociology 3e, 9.1 What Is Social Stratification?","https://openstax.org/books/introduction-sociology-3e/pages/9-1-what-is-social-stratification"],
-os9k:["OpenStax, Introduction to Sociology 3e, H9 Key Terms (endogamie, mobiliteit, conspicuous consumption)","https://openstax.org/books/introduction-sociology-3e/pages/9-key-terms"],
-os162:["OpenStax, Introduction to Sociology 3e, 16.2 Theoretical Perspectives on Education","https://openstax.org/books/introduction-sociology-3e/pages/16-2-theoretical-perspectives-on-education"],
-mills:["Simply Psychology: Sociological Imagination (Mills)","https://www.simplypsychology.org/sociological-imagination.html"],
-durk1:["Wikipedia: Suicide (Durkheim, 1897)","https://en.wikipedia.org/wiki/Suicide_(Durkheim_book)"],
-durk2:["Duke University, cursusnota's: Durkheim, Suicide","https://people.duke.edu/~jmoody77/theorynotes/durk_suicide.htm"],
-veb1:["Veblen, The Theory of the Leisure Class (1899), Project Gutenberg","https://www.gutenberg.org/etext/833"],
-veb2:["EBSCO Research Starter: The Theory of the Leisure Class","https://www.ebsco.com/research-starters/literature-and-writing/theory-leisure-class-thorstein-veblen"],
-het1:["Universiteit Leiden (NL), proefschrift over heteronormativiteit en gendernormen","https://scholarlypublications.universiteitleiden.nl/access/item%3A3674124/view"],
-het2:["EIGE (Europees Instituut voor Gendergelijkheid): Heteronormativity","https://eige.europa.eu/taxonomy/term/1384"],
-del:["Universiteit Antwerpen (IRUA): publicatie over het mattheuseffect (Deleeck)","https://repository.uantwerpen.be/link/irua/5140"],
-comte1:["Stanford Encyclopedia of Philosophy: Auguste Comte","https://plato.stanford.edu/entries/comte/"],
-comte2:["P. Arnaud (1970, FR): La «physique sociale» d'Auguste Comte, Organon","https://bazhum.muzhp.pl/media/texts/organon/1970-tom-7/organon-r1970-t7-s247-258.pdf"],
-comte3:["Encyclopedia.com: Comte (eerste gebruik van 'sociologie' in 1838)","https://www.encyclopedia.com/people/philosophy-and-religion/philosophy-biographies/auguste-comte"],
-sk1:["DBNL (NL): Op het breukvlak van twee eeuwen, over de 'sociale kwestie' rond 1900","https://www.dbnl.org/tekst/rome002ophe01_01/rome002ophe01_01_0016.php"],
-sk2:["Jan Dhondt (NL): Sociale wetgeving in België 1885-1914","https://www.marxists.org/nederlands/dhondt/1960/geschiedenis/13.htm"],
-he1:["Erasmus Universiteit Rotterdam (NL): De homo economicus is achterhaald","https://www.eur.nl/eibe/nieuws/de-homo-economicus-achterhaald-erasmus-university-rotterdam"],
-he2:["Wikipedia: Homo economicus","https://en.wikipedia.com/wiki/Economic_man"],
-ver1:["EBSCO Research Starter: Weber, Antipositivism and Verstehen","https://ebsco.com/research-starters/sociology/weber-antipositivism-and-verstehen"],
-ver2:["Simply Psychology: Verstehen","https://www.simplypsychology.org/verstehen.html"],
-fram:["Entman (1993), Framing: Toward Clarification of a Fractured Paradigm","https://dl1.cuni.cz/mod/resource/view.php?id=372804"],
-cont:["Simply Psychology: Intergroup Contact Hypothesis (Allport)","https://www.simplypsychology.org/contact-hypothesis.html"],
-cd1:["Simply Psychology: Cognitive Dissonance (Festinger)","https://www.simplypsychology.org/cognitivedissonance.html"],
-cd2:["PositivePsychology (NL): Cognitieve dissonantie","https://positivepsychology.com/nl/cognitieve-dissonantie-theorie/"],
-sis:["Open University, digitaal archief: video met het experiment van Sissons","https://www.open.ac.uk/library/digital-archive/video:NINH30093"],
-pyg1:["Wikipedia: Pygmalion in the Classroom (met kritiek)","https://en.wikipedia.org/wiki/Pygmalion_in_the_Classroom"],
-pyg2:["Simply Psychology: Pygmalion Effect","https://www.simplypsychology.org/pygmalion-effect.html"],
-pyg3:["Lee Jussim (Rutgers): The Pygmalion controversy","https://sites.rutgers.edu/lee-jussim/?p=599"],
-coo1:["Cooley (1902), The Looking-Glass Self, tekstfragment (UMD)","https://www.d.umn.edu/cla/faculty/jhamlin/4111/Blumer/Charles%20Horton%20Cooley%20-%20Looking%20Glass%20Self.htm"],
-coo2:["EBSCO Research Starter: Cooley and the Looking Glass Self","https://www.ebsco.com/research-starters/history/cooley-and-looking-glass-self"],
-garf:["Wikipedia: Breaching experiment (Garfinkel)","https://en.wikipedia.org/wiki/Breaching_experiment"],
-hopi1:["Merton (1957), Manifest and Latent Functions, tekstfragment (UMD)","https://www.d.umn.edu/cla/faculty/jhamlin/4111/Merton/Social%20Theory%20and%20Social%20Structure.htm"],
-hopi2:["Merton in zijn eigen woorden: de Hopi-ceremonie (RSU)","https://faculty.rsu.edu/users/f/felwell/www/presentations/MertWords/1968,%20pp.%20118-119.html"],
-bank1:["Wikipedia: Self-fulfilling prophecy (Merton, Last National Bank)","https://en.wikipedia.org/wiki/Self-fulfilling_prophecy"],
-bank2:["M. Biggs (Oxford): Self-Fulfilling Prophecies","https://users.ox.ac.uk/~sfos0060/prophecies.pdf"],
-mead1:["EBSCO Research Starter: Mead, Taking the Role of the Other","https://www.ebsco.com/research-starters/social-sciences-and-humanities/george-herbert-mead-taking-role-other"],
-mead2:["Mead (1934), Mind, Self and Society, sectie 25: The 'I' and the 'Me'","https://brocku.ca/MeadProject/Mead/pubs2/mindself/Mead_1934_25.html"],
-goff1:["Wikipedia: Dramaturgy (sociology), front stage en back stage","https://www.wikipedia.com/wiki/Back_region"],
-goff2:["EBSCO Research Starter: Dramaturgical Analysis (Goffman)","https://www.ebsco.com/research-starters/drama-and-theater-arts/dramaturgical-analysis"],
-stinc:["Wikipedia: Status inconsistency (Lenski)","https://en.wikipedia.org/wiki/Status_inconsistency"],
-gran:["MIT Sloan: over Granovetter en de kracht van zwakke banden","https://mitsloan.mit.edu/node/35562"],
-put1:["Beyond Intractability: samenvatting van Bowling Alone","https://www.beyondintractability.org/bksum/putnam-bowling"],
-put2:["Harvard Kennedy School: Putnam en sociaal kapitaal","https://www.hks.harvard.edu/faculty-research/policy-topics/social-policy/social-capital-predicting-epidemic-loneliness-and"],
-sto1:["EBSCO Research Starter: Studies in Social Psychology in World War II","https://www.ebsco.com/research-starters/psychology/studies-social-psychology-world-war-ii"],
-sto2:["Harvard Magazine: Samuel Stouffer en relatieve deprivatie","https://harvardmag.com/2019/02/samuel-stouffer"],
-sum1:["Bizumic (2014): Who Coined the Concept of Ethnocentrism?","https://dx.doi.org/10.5964%2Fjspp.v2i1.264"],
-sum2:["Wikipedia: Ethnocentrism (Sumner, Folkways 1906)","https://Www.Wikipedia.org/wiki/Ethnocentric"],
-ant1:["Wikipedia: Anticipatory socialization (Merton)","https://www.Wikipedia.com/wiki/Anticipatory_socialization"],
-ant2:["Simply Psychology: Anticipatory Socialisation","https://www.simplypsychology.org/anticipatory-socialisation.html"],
-bour:["Wikipedia: Distinction (Bourdieu, 1979)","https://en.wikipedia.org/wiki/Distinction_(book)"],
-ogb:["Howard Community College (open textbook): Sources of Social Change, cultural lag","https://pressbooks.howardcc.edu/soci101/chapter/20-2-sources-of-social-change/"],
-hof:["Open textbook Maricopa: Hofstede's Cultural Dimensions","https://open.maricopa.edu/culturepsychology/chapter/hofstedes-cultural-dimensions/"],
-lin:["Encyclopedia.com: Culture (Linton: universals, specialties, alternatives)","https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/culture"],
-beck1:["D. Geldof (2015, NL): terugblik op het oeuvre van Ulrich Beck, Sociologos","https://lirias.kuleuven.be/retrieve/711384"],
-beck2:["Duitsland Instituut (NL): Ulrich Beck, socioloog met hart voor Europa","https://duitslandinstituut.nl/artikel/pdf/9058"],
-sd1:["D. Geldof en R. Vanhaeren (NL): De stad van de 21ste eeuw is superdivers","https://kcgezinswetenschappen.odisee.be/media/23990"],
-sd2:["VRT NWS (2019): Vlaanderen worstelt met superdiversiteit","https://www.vrt.be/vrtnws/nl/2019/06/03/vlaanderen-worstelt-met-superdiversiteit/"],
-sd3:["D. Geldof en S. Oosterlynck (NL): Conviviaal samenleven in de superdiverse stad","https://medialibrary.uantwerpen.be/oldcontent/container30185/files/Geldof%20%26%20Oosterlynck%20-%20Convivialiteit.pdf"],
-asch:["Simply Psychology: Asch Conformity Line Experiment","https://www.simplypsychology.org/asch-conformity.html"],
-kohn1:["Weininger en Lareau (2009): Paradoxical Pathways, over Kohn","https://sociology.sas.upenn.edu/sites/default/files/Lareau2009_Kohn.pdf"],
-kohn2:["Kohn: Social Class and Parental Values (Taylor & Francis)","https://www.taylorfrancis.com/books/9781315081151/chapters/10.4324/9781315081151-9"],
-beck63a:["University of Chicago Magazine: Who's the deviant here? (Becker)","https://mag.uchicago.edu/law-policy-society/whos-deviant-here"],
-beck63b:["SAGE Encyclopedia of Social Theory: Becker, Howard","https://sk.sagepub.com/ency/edvol/embed/socialtheory/chpt/becker-howard"],
-gen:["Britannica: Arnold van Gennep (rites de passage, 1909)","https://www.britannica.com/biography/Arnold-van-Gennep"],
-seg1:["Eurofound: Segregation (horizontaal en verticaal)","https://eurofound.europa.eu/fr/node/23877"],
-seg2:["EIGE: Horizontal segregation","https://eige.europa.eu/publications-resources/thesaurus/terms/1225"],
-seg3:["Van der Lippe e.a. (2024, NL): 40 jaar genderdiversiteit op de werkvloer","https://research-portal.uu.nl/ws/files/248365051/Van_der_Lippe_et_al._2024_Van_mankracht_naar_menskracht_-_40_jaar_genderdiversiteit_op_de_werkvloer.pdf"],
-suth:["Britannica: White-collar crime (Sutherland, 1939)","https://www.britannica.com/topic/white-collar-crime"],
-ryan:["Wikipedia: Victim blaming (William Ryan, 1971)","https://en.wikipedia.org/wiki/Victim_blaming"],
-stat1:["Statbel (NL): analyse armoede met lage werkintensiteit en materiële deprivatie","https://statbel.fgov.be/sites/default/files/files/documents/Analyse/NL/analyse%20lonen%20NL_tcm325-279376.pdf"],
-stat2:["Statistiek Vlaanderen (NL): Bevolking in ernstige materiële en sociale deprivatie","https://www.vlaanderen.be/statistiek-vlaanderen/inkomen-en-armoede/bevolking-in-ernstige-materiele-en-sociale-deprivatie"],
-stat3:["Steunpunt tot bestrijding van armoede (NL): feiten en cijfers SILC 2023","https://armoedebestrijding.be/wp-content/uploads/2024/03/240305_aantalarmen-.pdf"],
-en1:["Vlaanderen.be (NL): Wat is energiearmoede","https://www.vlaanderen.be/lokaal-energie-en-klimaatbeleid/energiearmoede/wat-is-energiearmoede"],
-en2:["Koning Boudewijnstichting (NL): Barometer energiearmoede 2024","https://media.kbs-frb.be/nl/media/11815/Barometer%20Energiearmoede%202024"],
-wcsp:["Springer (2025): Weber's class, status and party","https://link.springer.com/article/10.1007/s43545-025-01183-w"],
-clos1:["EBSCO Research Starter: Weber and Social Closure","https://ebsco.com/research-starters/history/weber-and-social-closure"],
-clos2:["Wikipedia: Frank Parkin (sociale sluiting)","https://en.wikipedia.org/wiki/Frank_Parkin"],
-marx1:["Britannica: Class consciousness (klasse 'an sich' en 'für sich')","https://britannica.com/topic/class-consciousness"],
-marx2:["Encyclopedia.com: Class Consciousness","https://encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/class-consciousness"],
-wri1:["E.O. Wright (1999): Foundations of Class Analysis","https://ssc.wisc.edu/soc/faculty/pages/wright/Foundations.pdf"],
-wri2:["B. Burgis: Erik Olin Wright and the Lessons of the Shmoo","https://benburgis.substack.com/p/erik-olin-wright-and-the-lessons"],
-auth1:["Wikipedia: Tripartite classification of authority (Weber)","https://en.wikipedia.org/wiki/Tripartite_classification_of_authority"],
-auth2:["Lumen Learning: Types of Authority","https://courses.lumenlearning.com/suny-intro-to-sociology/chapter/reading-types-of-authority/"],
-mob:["EBSCO Research Starter: Types of Social Mobility","https://www.ebsco.com/research-starters/social-sciences-and-humanities/types-social-mobility"],
-inf1:["Simply Psychology: Normative en informational social influence","https://www.simplypsychology.org/?p=33746"],
-inf2:["Britannica: Conformity, normative influence","https://www.britannica.com/topic/conformity/Normative-influence"],
-mci1:["Wikipedia: White Privilege, Unpacking the Invisible Knapsack (McIntosh, 1989)","https://www.wikipedia.com/wiki/White_Privilege:_Unpacking_the_Invisible_Knapsack"],
-mci2:["TED: Peggy McIntosh, How to recognize your white privilege","https://www.ted.com/talks/peggy_mcintosh_how_to_recognize_your_white_privilege_and_use_it_to_fight_inequality"],
-whe:["University of Wisconsin: Wheel of Privilege and Power (Vanderwoerd, Duckworth)","https://kb.wisc.edu/instructional-resources/page.php?id=119380"],
-gal:["Wikipedia: Countervailing power (Galbraith, 1952)","https://en.wikipedia.org/wiki/Countervailing_power"]
-};
-const EIGEN=null;
-const BR=[
-["h1","Sociologische verbeelding en Mills' voorbeeld over werkloosheid",["mills"]],
-["h1","Durkheim: zelfdoding",["durk1","durk2"]],
-["h1","Veblen, conspicuous consumption",["veb1","veb2","os9k"]],
-["h1","Heteronormativiteit",["het1","het2"]],
-["h1","Hyperindividualisme, cultuur van de look, sport als drager van symbolische codes, contingent karakter, magische driehoek (uitleg van de drie zijden)",EIGEN],
-["h2","Comte en 'physique sociale'",["comte1","comte2","comte3"]],
-["h2","Sociale kwestie",["sk1","sk2"]],
-["h2","Homo economicus",["he1","he2"]],
-["h2","Verstehende methode (Weber)",["ver1","ver2"]],
-["h2","Nature versus nurture",["os5k"]],
-["h2","Merton: de bank die failliet gaat (self-fulfilling prophecy)",["bank1","bank2"]],
-["h3","Mattheuseffect en het onderzoek van Deleeck",["del"]],
-["h3","Pervers effect, institutionele en dispositionele drempel, manifest/latent en functioneel/disfunctioneel conflict, massificatie, vrijheid versus dwang",EIGEN],
-["h4","Framing",["fram"]],
-["h4","Contacthypothese (Allport)",["cont"]],
-["h4","Cognitieve dissonantie (Festinger)",["cd1","cd2"]],
-["h4","Sissons-experiment",["sis"]],
-["h4","Rosenthal en Jacobson, pygmalioneffect",["pyg1","pyg2","pyg3"]],
-["h4","Representativiteit, betrouwbaarheid, validiteit; vooroordeel; de factoren van selectieve waarneming; mano- en femosfeer",EIGEN],
-["h5","Looking-glass self (Cooley)",["coo1","coo2"]],
-["h5","Etnomethodologie en het huurder-experiment (Garfinkel)",["garf"]],
-["h5","Manifeste en latente functie, de regendans van de Hopi (Merton)",["hopi1","hopi2"]],
-["h5","IK en MIJ (Mead): achtergrond bij de slide",["mead1","mead2"]],
-["h5","Uitbuiting (Marx) en zero-sum game",["wri1"]],
-["h5","Equity, the personal is political, agency, consumer- en DIY-feminisme, Adorno/Bourdieu/Giddens",EIGEN],
-["h6","Frontstage en backstage, de ober (Goffman)",["goff1","goff2"]],
-["h6","Statusincongruentie",["stinc"]],
-["h6","Rol, non-verbale communicatie, cyberpesten, hyperpersonalisering, interconnectedness, algoritmes en bubbels",EIGEN],
-["h7","Strength of weak ties (Granovetter)",["gran"]],
-["h7","Sociaal kapitaal, bonding en bridging, Bowling Alone (Putnam)",["put1","put2"]],
-["h7","Relatieve deprivatie, de Amerikaanse soldaat (Stouffer)",["sto1","sto2"]],
-["h7","In-group, out-group en etnocentrisme (Sumner)",["sum1","sum2","os3k"]],
-["h7","Anticiperende socialisatie (Merton)",["ant1","ant2"]],
-["h7","Typologie van groepen",["os61"]],
-["h7","Omvang, dichtheid, diversiteit, centraliteit en gelijkaardigheid van netwerken; officiële versus feitelijke doelstellingen",EIGEN],
-["h8","Bourdieu: smaak, habitus, cultureel kapitaal (drie vormen)",["bour","os162"]],
-["h8","Cultural lag, Ogburn en de arbeidsongevallen",["ogb","os33","os3k"]],
-["h8","Hoge versus lage cultuur",["os33"]],
-["h8","Hofstede en IBM",["hof"]],
-["h8","Universals, specialties, alternatives (Linton)",["lin"]],
-["h8","Wereldrisicomaatschappij (Beck)",["beck1","beck2"]],
-["h8","Superdiversiteit en majority-minority city",["sd1","sd2","sd3"]],
-["h8","Immateriële versus materiële cultuur",["os3k"]],
-["h8","Meetbaarheidsillusie, vreemdheid als sociale constructie, instituties",EIGEN],
-["h9","Asch: de lijnstukken",["asch"]],
-["h9","Kohn: klasse en opvoeding",["kohn1","kohn2"]],
-["h9","Anomietheorie en de American Dream (Merton), deviantie als relatief",["os72","os71"]],
-["h9","Labeling, outsiders, deviant zelfbeeld (Becker)",["beck63a","beck63b","os72"]],
-["h9","Hidden curriculum",["os35","os162"]],
-["h9","Overgangsrituelen (van Gennep)",["gen"]],
-["h9","Horizontale en verticale segregatie, glazen plafond",["seg1","seg2","seg3"]],
-["h9","Witteboordencriminaliteit (Sutherland)",["suth"]],
-["h9","Blaming the victim (Ryan)",["ryan"]],
-["h9","Cultuur als tweede natuur, acculturatie, disciplinering en emancipatie, virtual peer pressure, gender als construct",EIGEN],
-["h11","Werkintensiteit en ernstige materiële (en sociale) deprivatie",["stat1","stat2","stat3"]],
-["h11","Energiearmoede",["en1","en2"]],
-["h11","Slavernij, kasten, endogaam en exogaam huwelijk",["os91","os9k"]],
-["h11","Klasse-an-sich en klasse-für-sich, klasseloze maatschappij (Marx)",["marx1","marx2"]],
-["h11","Klasse, stand en partij (Weber)",["wcsp"]],
-["h11","Sociale sluiting",["clos1","clos2"]],
-["h11","Uitbuiting versus onderdrukking (Wright)",["wri1","wri2"]],
-["h11","Breuklijnen, onderschikking",EIGEN],
-["h12","Horizontale en verticale, inter- en intragenerationele mobiliteit",["mob","os9k"]],
-["h12","Informationele versus normatieve beïnvloeding",["inf1","inf2"]],
-["h12","Drie vormen van gezag (Weber)",["auth1","auth2"]],
-["h12","Privileges, McIntosh",["mci1","mci2"]],
-["h12","Wheel of power/privilege",["whe"]],
-["h12","Galbraith, countervailing power",["gal"]],
-["h12","Machtsbronnen toegepast, manipulatie",EIGEN]
-];
-function brRender(){const el=document.getElementById('brList');if(!el)return;const by={};BR.forEach(b=>(by[b[0]]=by[b[0]]||[]).push(b));el.innerHTML=Object.keys(by).map(c=>`<h3 style="margin-top:22px">${CHN[c]}</h3><ul>${by[c].map(b=>`<li><b>${b[1]}</b><br>${b[2]?b[2].map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('<br>'):'<span class="mut small">Omschrijving op basis van algemene sociologische kennis, geen aparte online bron. Leg ze naast je handboek.</span>'}</li>`).join('')}</ul>`).join('')}
+function brRender(){const el=document.getElementById('brList');if(!el)return;const by={};BR.forEach(b=>(by[b[0]]=by[b[0]]||[]).push(b));el.innerHTML=Object.keys(by).map(c=>`<h3 style="margin-top:22px">${CHN[c]}</h3><ul>${by[c].map(b=>`<li><b>${b[1]}</b><br>${b[2]?b[2].map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('<br>'):'<span class="mut small">Begrip van de slides zonder uitleg in het handboek. De uitleg in de app is een eigen toelichting zonder aparte online bron; vraag bij twijfel je docent.</span>'}</li>`).join('')}</ul>`).join('')}
 brRender();
 
 window.addEventListener('hashchange',route);route();
@@ -4583,7 +4501,7 @@ function exInit(box){const sel=box.querySelector('.exSel');if(!sel)return;const 
 function lrExtras(){document.querySelectorAll('#lessen article.les[id]').forEach(a=>{if(!a.querySelector('.zt'))a.insertAdjacentHTML('beforeend',ztHTML(a.id))});
  const chs=[...new Set([...document.querySelectorAll('#lessen article.les[data-ch]:not(.exb)')].map(a=>a.dataset.ch))];
  chs.forEach(c=>{const arts=document.querySelectorAll(`#lessen article.les[data-ch="${c}"]:not(.exb)`);const lastA=arts[arts.length-1];if(!lastA.nextElementSibling||!lastA.nextElementSibling.classList.contains('exb')){lastA.insertAdjacentHTML('afterend',exHTML(c));const b=lastA.nextElementSibling;if(b&&b.classList.contains('exb'))exInit(b)}})}
-document.getElementById('lessen').addEventListener('click',e=>{const b=e.target.closest('.ztopts button');if(b){const q=b.closest('.ztq');if(q.classList.contains('done'))return;q.classList.add('done');const Q0=QA[+q.dataset.i];const ok=+b.dataset.j===Q0[3];q.querySelectorAll('.ztopts button').forEach(x=>{if(+x.dataset.j===Q0[3])x.classList.add('good');else if(x===b)x.classList.add('wrong')});const f=q.querySelector('.ztfb');f.hidden=false;f.innerHTML=`<b>${ok?'Juist.':'Niet juist.'}</b> ${Q0[4]}`;return}
+document.getElementById('lessen').addEventListener('click',e=>{const b=e.target.closest('.ztopts button');if(b){const q=b.closest('.ztq');if(q.classList.contains('done'))return;q.classList.add('done');const Q0=QA[+q.dataset.i];const ok=+b.dataset.j===Q0[3];q.querySelectorAll('.ztopts button').forEach(x=>{if(+x.dataset.j===Q0[3])x.classList.add('good');else if(x===b)x.classList.add('wrong')});const f=q.querySelector('.ztfb');f.hidden=false;f.innerHTML=`<b>${ok?'Juist.':'Niet juist.'}</b> ${Q0[4]} ${bronRef(Q0[1],Q0[4])}`;return}
  const o=e.target.closest('.exOc');if(o){ocLv.value='all';ocFill();ocSel.value=o.dataset.oc;ocShow();location.hash='#oefencasus'}});
 LR_READY=true;lrExtras();
 
